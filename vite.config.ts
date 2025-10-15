@@ -5,11 +5,11 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   server: {
-    host: true,
-    port: 5173,
+    host: '0.0.0.0',
+    port: 3000,
     strictPort: false,
     hmr: {
-      port: false
+      clientPort: 3000
     },
     watch: {
       usePolling: true,
@@ -20,8 +20,8 @@ export default defineConfig({
     exclude: ['lucide-react'],
   },
   preview: {
-    host: true,
-    port: 4173,
+    host: '0.0.0.0',
+    port: 3000,
     strictPort: false
   }
 });
