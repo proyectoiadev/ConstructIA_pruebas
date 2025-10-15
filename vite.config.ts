@@ -14,7 +14,12 @@ export default defineConfig({
     watch: {
       usePolling: true,
       interval: 1000
-    }
+    },
+    allowedHosts: [
+      '14b4ce13-9385-49f6-9209-445c5785241a.preview.emergentagent.com',
+      '.emergentagent.com',
+      'localhost'
+    ]
   },
   optimizeDeps: {
     exclude: ['lucide-react'],
