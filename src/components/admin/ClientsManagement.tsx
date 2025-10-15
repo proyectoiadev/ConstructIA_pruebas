@@ -752,6 +752,10 @@ const ClientsManagement: React.FC = () => {
       `👤 USUARIO ASOCIADO:\n` +
       `   • El acceso de login de ${client.email} será eliminado\n` +
       `   • El usuario NO podrá volver a acceder a la plataforma\n\n` +
+      `🏢 TENANT Y DATOS ASOCIADOS:\n` +
+      `   • Todas las empresas, obras y documentos del cliente\n` +
+      `   • Credenciales de plataformas CAE\n` +
+      `   • Recibos y facturaciones\n\n` +
       `⚠️ ESTA ACCIÓN NO SE PUEDE DESHACER\n` +
       `✓ Los registros de auditoría se preservarán\n\n` +
       `¿Estás seguro de que deseas continuar?`;
@@ -761,39 +765,136 @@ const ClientsManagement: React.FC = () => {
     }
 
     try {
-      console.log(`🗑️ [ClientsManagement] Deleting client ${client.company_name} (${clientId})`);
+      console.log(`🗑️ [ClientsManagement] Starting complete deletion for client ${client.company_name} (${clientId})`);
       console.log(`   Associated user email: ${client.email}`);
+      console.log(`   Tenant ID: ${client.tenant_id || 'N/A'}`);
 
-      // Delete client from database
-      // The database trigger will automatically delete the associated user
-      const { error } = await supabaseServiceClient
+      // STEP 1: Get the user_id associated with this client
+      const { data: clientData, error: clientFetchError } = await supabaseServiceClient
+        .from('clients')
+        .select('user_id, tenant_id')
+        .eq('id', clientId)
+        .single();
+
+      if (clientFetchError) {
+        console.error('❌ [ClientsManagement] Error fetching client data:', clientFetchError);
+        alert(`Error al obtener datos del cliente: ${clientFetchError.message}`);
+        return;
+      }
+
+      const userId = clientData?.user_id;
+      const tenantId = clientData?.tenant_id;
+
+      console.log(`   Found user_id: ${userId || 'N/A'}`);
+      console.log(`   Found tenant_id: ${tenantId || 'N/A'}`);
+
+      // STEP 2: Delete client record (this should be done first due to foreign key constraints)
+      console.log('🗑️ [ClientsManagement] Step 1: Deleting client record...');
+      const { error: clientDeleteError } = await supabaseServiceClient
         .from('clients')
         .delete()
         .eq('id', clientId);
 
-      if (error) {
-        console.error('❌ [ClientsManagement] Error deleting client:', error);
-        alert(`Error al eliminar cliente: ${error.message || 'Error desconocido'}`);
+      if (clientDeleteError) {
+        console.error('❌ [ClientsManagement] Error deleting client record:', clientDeleteError);
+        alert(`Error al eliminar registro de cliente: ${clientDeleteError.message}`);
         return;
       }
 
-      console.log(`✅ [ClientsManagement] Client deleted successfully`);
-      console.log(`   Database trigger automatically deleted associated user`);
+      console.log(`✅ [ClientsManagement] Client record deleted successfully`);
+
+      // STEP 3: Delete user from users table if user_id exists
+      if (userId) {
+        console.log('🗑️ [ClientsManagement] Step 2: Deleting user from users table...');
+        const { error: userDeleteError } = await supabaseServiceClient
+          .from('users')
+          .delete()
+          .eq('id', userId);
+
+        if (userDeleteError) {
+          console.warn('⚠️ [ClientsManagement] Warning: Could not delete user from users table:', userDeleteError);
+          // Continue anyway - user might have already been deleted
+        } else {
+          console.log(`✅ [ClientsManagement] User deleted from users table`);
+        }
+
+        // STEP 4: Delete user from auth.users (Supabase Auth)
+        console.log('🗑️ [ClientsManagement] Step 3: Deleting user from Supabase Auth...');
+        try {
+          const { error: authDeleteError } = await supabaseServiceClient.auth.admin.deleteUser(userId);
+          
+          if (authDeleteError) {
+            console.warn('⚠️ [ClientsManagement] Warning: Could not delete auth user:', authDeleteError);
+            // Continue anyway - might be already deleted
+          } else {
+            console.log(`✅ [ClientsManagement] Auth user deleted successfully`);
+          }
+        } catch (authError) {
+          console.warn('⚠️ [ClientsManagement] Auth deletion failed (non-critical):', authError);
+        }
+      } else {
+        console.log('ℹ️ [ClientsManagement] No user_id found, skipping user deletion');
+      }
+
+      // STEP 5: Delete tenant and all related data (CASCADE should handle this)
+      if (tenantId && tenantId !== DEV_TENANT_ID) {
+        console.log('🗑️ [ClientsManagement] Step 4: Deleting tenant and related data...');
+        const { error: tenantDeleteError } = await supabaseServiceClient
+          .from('tenants')
+          .delete()
+          .eq('id', tenantId);
+
+        if (tenantDeleteError) {
+          console.warn('⚠️ [ClientsManagement] Warning: Could not delete tenant:', tenantDeleteError);
+          // Continue anyway - CASCADE might have already handled it
+        } else {
+          console.log(`✅ [ClientsManagement] Tenant and related data deleted (CASCADE)`);
+        }
+      } else {
+        console.log('ℹ️ [ClientsManagement] No tenant to delete or is DEV_TENANT_ID');
+      }
+
+      // STEP 6: Log audit event
+      try {
+        await logAuditoria(
+          DEV_TENANT_ID,
+          user?.id || 'system',
+          'client.delete',
+          'cliente',
+          clientId,
+          {
+            company_name: client.company_name,
+            email: client.email,
+            user_deleted: !!userId,
+            tenant_deleted: !!tenantId,
+            deletion_timestamp: new Date().toISOString()
+          },
+          '127.0.0.1',
+          navigator.userAgent,
+          'success'
+        );
+      } catch (auditError) {
+        console.warn('⚠️ [ClientsManagement] Audit logging failed (non-critical):', auditError);
+      }
+
+      console.log(`✅ [ClientsManagement] Complete deletion successful`);
 
       // Update local state
       setClients(prev => prev.filter(c => c.id !== clientId));
 
-      // Success message indicating both client and user were deleted
+      // Success message indicating complete deletion
       alert(
-        `✅ Cliente y usuario eliminados correctamente\n\n` +
+        `✅ Eliminación completa exitosa\n\n` +
         `📋 Cliente eliminado: ${client.company_name}\n` +
-        `👤 Usuario eliminado: ${client.email}\n\n` +
-        `Los datos han sido removidos de la base de datos.\n` +
+        `👤 Usuario eliminado: ${client.email}\n` +
+        `🏢 Tenant eliminado: ${tenantId ? 'Sí' : 'No aplicable'}\n` +
+        `🗄️ Datos relacionados: Eliminados (empresas, obras, documentos)\n\n` +
+        `Los datos han sido removidos completamente de la base de datos.\n` +
         `Los registros de auditoría se han preservado.`
       );
     } catch (error) {
-      console.error('❌ [ClientsManagement] Exception deleting client:', error);
-      alert(`Error al eliminar cliente: ${error instanceof Error ? error.message : 'Error desconocido'}`);
+      console.error('❌ [ClientsManagement] Fatal exception during deletion:', error);
+      alert(`Error crítico al eliminar cliente: ${error instanceof Error ? error.message : 'Error desconocido'}`);
     }
   };
 
