@@ -291,12 +291,12 @@ export class ClientAuthService {
             currency: 'EUR',
             payment_method: 'Pendiente',
             gateway_name: 'Registro',
-            description: 'Registro inicial en la plataforma ConstructIA',
+            description: 'Registro inicial en la plataforma ConstructIA - Período de prueba',
             subscription_plan: 'Starter (Trial)',
             transaction_id: `REG-${Date.now()}-${clientRecord.id.substring(0, 8)}`,
             status: 'pending' as const,
             invoice_items: [{
-              description: 'Plan Starter - Período de prueba',
+              description: 'Plan Starter - Período de prueba gratuito',
               quantity: 1,
               unit_price: 0,
               total: 0
@@ -304,17 +304,74 @@ export class ClientAuthService {
           };
 
           registrationReceiptNumber = await ReceiptService.createReceipt(receiptData);
-          console.log('✅ [ClientAuth] Registration receipt created:', registrationReceiptNumber);
+          console.log('✅ [ClientAuth] Registration receipt created successfully:', registrationReceiptNumber);
 
           // Update client record with receipt reference
-          await supabaseServiceClient
+          const { error: updateError } = await supabaseServiceClient
             .from('clients')
             .update({ last_receipt_number: registrationReceiptNumber })
             .eq('id', clientRecord.id);
 
+          if (updateError) {
+            console.error('⚠️ [ClientAuth] Warning: Could not update client with receipt number:', updateError);
+          } else {
+            console.log('✅ [ClientAuth] Client record updated with receipt number');
+          }
+
+          // Log audit event for receipt creation
+          try {
+            await logAuditoria(
+              newTenant.id,
+              userProfile.id,
+              'receipt.created',
+              'recibo',
+              registrationReceiptNumber,
+              {
+                type: 'registration',
+                amount: 0,
+                client_company: registrationData.company_name,
+                status: 'pending'
+              },
+              '127.0.0.1',
+              'system',
+              'success'
+            );
+          } catch (auditError) {
+            console.warn('⚠️ [ClientAuth] Audit logging for receipt failed (non-critical):', auditError);
+          }
+
         } catch (receiptError) {
-          console.error('⚠️ [ClientAuth] Warning: Could not create registration receipt (non-critical):', receiptError);
-          // Don't fail registration if receipt creation fails - it can be generated later
+          console.error('❌ [ClientAuth] ERROR: Failed to create registration receipt:', receiptError);
+          console.error('   This is a critical error - receipt should be created during registration');
+          console.error('   Receipt details:', {
+            client_id: clientRecord.id,
+            company: registrationData.company_name,
+            email: registrationData.email
+          });
+          
+          // Log the failure but don't block registration
+          try {
+            await logAuditoria(
+              newTenant.id,
+              userProfile.id,
+              'receipt.creation_failed',
+              'recibo',
+              clientRecord.id,
+              {
+                error: receiptError instanceof Error ? receiptError.message : 'Unknown error',
+                client_company: registrationData.company_name,
+                timestamp: new Date().toISOString()
+              },
+              '127.0.0.1',
+              'system',
+              'error'
+            );
+          } catch (auditError) {
+            console.warn('⚠️ [ClientAuth] Could not log receipt failure to audit:', auditError);
+          }
+          
+          // Store error for later manual review but continue registration
+          console.warn('⚠️ [ClientAuth] Continuing registration - receipt can be generated manually later');
         }
 
         // STEP 7: Create subscription record in trial status (requires checkout to activate)
