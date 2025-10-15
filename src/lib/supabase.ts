@@ -768,9 +768,10 @@ export const getDocumentStats = async () => {
         upload_status: documento.estado === 'aprobado' ? 'completed' : 
                       documento.estado === 'pendiente' ? 'processing' : 'pending',
         classification_confidence: confidence,
-      created_at: documento.created_at,
-      file_size: documento.size_bytes || 1024000
-    }));
+        created_at: documento.created_at,
+        file_size: documento.size_bytes || 0 // Use 0 instead of mock value
+      };
+    });
     
     return documentStats;
   } catch (error) {
