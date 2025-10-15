@@ -16,6 +16,7 @@ import ClientCheckout from './auth/ClientCheckout';
 import AdminDashboard from './admin/Dashboard';
 import ClientsManagement from './admin/ClientsManagement';
 import FinancialModule from './admin/FinancialModule';
+import FinancialReport from './admin/FinancialReport';
 import AIIntegrationModule from './admin/AIIntegrationModule';
 import PlatformIntegrationModule from './admin/PlatformIntegrationModule';
 import DatabaseModule from './admin/DatabaseModule';
