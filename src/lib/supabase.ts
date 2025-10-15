@@ -322,29 +322,72 @@ export const getClientProjects = async (clientId: string) => {
       throw new Error('Client ID is required');
     }
 
-    // Get obras from new schema
-    const tenantId = DEV_TENANT_ID;
+    // Get tenant_id for the client
+    const { data: client, error: clientError } = await supabaseServiceClient
+      .from('clients')
+      .select('tenant_id')
+      .eq('id', clientId)
+      .single();
+
+    if (clientError || !client) {
+      console.error('Error fetching client tenant:', clientError);
+      return [];
+    }
+
+    const tenantId = client.tenant_id || DEV_TENANT_ID;
+
+    // Get obras from tenant
     const obras = await getTenantObrasNoRLS(tenantId);
 
-    // Transform obras to project format
-    const projects = obras.map(obra => ({
-      id: obra.id,
-      company_id: obra.empresa_id,
-      client_id: clientId,
-      name: obra.nombre_obra,
-      description: `Proyecto en ${obra.direccion || 'ubicación no especificada'}`,
-      status: Math.random() > 0.7 ? 'completed' : Math.random() > 0.5 ? 'active' : 'planning',
-      progress: Math.floor(Math.random() * 100),
-      start_date: obra.fecha_inicio,
-      end_date: obra.fecha_fin_estimada,
-      budget: Math.floor(Math.random() * 500000) + 50000,
-      location: obra.direccion || 'Madrid, España',
-      created_at: obra.created_at,
-      updated_at: obra.updated_at,
-      companies: {
-        name: obra.empresas?.razon_social || 'Empresa'
+    // Transform obras to project format with REAL data only
+    const projects = obras.map(obra => {
+      // Calculate real status based on dates
+      let status = 'planning';
+      let progress = 0;
+
+      if (obra.fecha_inicio) {
+        const startDate = new Date(obra.fecha_inicio);
+        const now = new Date();
+        
+        if (startDate <= now) {
+          if (obra.fecha_fin_estimada) {
+            const endDate = new Date(obra.fecha_fin_estimada);
+            if (endDate < now) {
+              status = 'completed';
+              progress = 100;
+            } else {
+              status = 'active';
+              // Calculate progress based on timeline
+              const totalDays = (endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24);
+              const elapsedDays = (now.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24);
+              progress = Math.min(Math.round((elapsedDays / totalDays) * 100), 99);
+            }
+          } else {
+            status = 'active';
+            progress = 50; // Default progress for active projects without end date
+          }
+        }
       }
-    }));
+
+      return {
+        id: obra.id,
+        company_id: obra.empresa_id,
+        client_id: clientId,
+        name: obra.nombre_obra,
+        description: obra.direccion ? `Proyecto en ${obra.direccion}` : 'Sin descripción',
+        status,
+        progress,
+        start_date: obra.fecha_inicio,
+        end_date: obra.fecha_fin_estimada,
+        budget: 0, // Budget should come from obras table or a related table
+        location: obra.direccion || 'Sin ubicación especificada',
+        created_at: obra.created_at,
+        updated_at: obra.updated_at,
+        companies: {
+          name: obra.empresas?.razon_social || 'Sin empresa asignada'
+        }
+      };
+    });
     
     return projects;
   } catch (error) {
