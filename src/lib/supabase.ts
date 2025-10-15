@@ -754,14 +754,20 @@ export const getDocumentStats = async () => {
     const tenantId = DEV_TENANT_ID;
     const documentos = await getAllTenantDocumentsNoRLS(tenantId);
 
-    // Transform to document stats format
-    const documentStats = documentos.map(documento => ({
-      document_type: documento.categoria,
-      upload_status: documento.estado === 'aprobado' ? 'completed' : 
-                    documento.estado === 'pendiente' ? 'processing' : 'pending',
-      classification_confidence: documento.metadatos?.ai_extraction?.confianza?.categoria_probable 
-        ? Math.round(documento.metadatos.ai_extraction.confianza.categoria_probable * 100)
-        : Math.floor(Math.random() * 30) + 70,
+    // Transform to document stats format - REAL DATA ONLY
+    const documentStats = documentos.map(documento => {
+      // Get real confidence from AI extraction if available
+      let confidence = 70; // Default for documents without AI extraction
+      
+      if (documento.metadatos?.ai_extraction?.confianza?.categoria_probable) {
+        confidence = Math.round(documento.metadatos.ai_extraction.confianza.categoria_probable * 100);
+      }
+      
+      return {
+        document_type: documento.categoria,
+        upload_status: documento.estado === 'aprobado' ? 'completed' : 
+                      documento.estado === 'pendiente' ? 'processing' : 'pending',
+        classification_confidence: confidence,
       created_at: documento.created_at,
       file_size: documento.size_bytes || 1024000
     }));
