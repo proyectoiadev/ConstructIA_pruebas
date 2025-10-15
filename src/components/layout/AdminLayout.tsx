@@ -14,6 +14,7 @@ import {
   Zap,
   FileText,
   Mail,
+  TrendingUp,
   Shield as ShieldIcon
 } from 'lucide-react';
 import Logo from '../common/Logo';
