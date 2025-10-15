@@ -725,20 +725,19 @@ export const getAllReceipts = async () => {
   }
 };
 
-// Helper para obtener estadísticas de clientes
+// Helper para obtener estadísticas de clientes - REMOVED MOCK DATA
 export const getClientStats = async () => {
   try {
-    // Get empresas as client stats
-    const tenantId = DEV_TENANT_ID;
-    const empresas = await getTenantEmpresasNoRLS(tenantId);
-
-    // Transform to client stats format
-    const clientStats = empresas.map((empresa, index) => ({
-      subscription_plan: index % 4 === 0 ? 'enterprise' : index % 3 === 0 ? 'professional' : 'basic',
-      subscription_status: empresa.estado_compliance === 'al_dia' ? 'active' : 'suspended',
-      created_at: empresa.created_at,
-      storage_used: Math.floor(Math.random() * 500000000),
-      storage_limit: index % 4 === 0 ? 5368709120 : index % 3 === 0 ? 1073741824 : 524288000
+    // Get all clients with their real data
+    const clients = await getAllClients();
+    
+    // Return clients array directly - no mock data
+    const clientStats = clients.map(client => ({
+      subscription_plan: client.subscription_plan || 'professional',
+      subscription_status: client.subscription_status || 'active',
+      created_at: client.created_at,
+      storage_used: client.storage_used || 0,
+      storage_limit: client.storage_limit || 1073741824
     }));
     
     return clientStats;
