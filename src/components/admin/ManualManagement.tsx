@@ -43,6 +43,7 @@ import {
 import { manualManagementService, type ManualDocument, type ClientGroup, type PlatformCredential } from '../../lib/manual-management-service';
 import { useAuth } from '../../lib/auth-context';
 import PlatformCredentialsModal from './PlatformCredentialsModal';
+import ConfirmModal from '../common/ConfirmModal';
 
 interface QueueStats {
   total: number;
