@@ -68,32 +68,46 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
       console.log('📊 [ClientReport] Generating comprehensive client report...');
 
       // Load real data from database
-      const [clients, receipts, dynamicKPIs, allDocuments] = await Promise.all([
+      const [clients, receipts, dynamicKPIs] = await Promise.all([
         getAllClients(),
         getAllReceipts(),
-        calculateDynamicKPIs(),
-        getAllTenantDocumentsNoRLS(DEV_TENANT_ID)
+        calculateDynamicKPIs()
       ]);
 
       console.log('✅ [ClientReport] Data loaded:', {
         clients: clients.length,
         receipts: receipts.length,
-        kpis: Object.keys(dynamicKPIs).length,
-        documents: allDocuments.length
+        kpis: Object.keys(dynamicKPIs).length
       });
 
-      // Calculate real storage usage per client
-      const clientsWithRealStorage = clients.map(client => {
-        // Get documents for this client's tenant
-        const clientDocuments = allDocuments.filter(doc => {
-          // Match by email or tenant relationship
-          return doc.metadatos?.user_email === client.email ||
-                 doc.metadatos?.client_id === client.id;
-        });
+      // CRITICAL FIX: Calculate real storage usage per client from their tenant documents
+      const clientsWithRealStorage = await Promise.all(clients.map(async (client) => {
+        // Get all documents for this client's tenant
+        let clientDocuments: any[] = [];
+        let realStorageUsed = 0;
         
-        const realStorageUsed = clientDocuments.reduce((sum, doc) => {
-          return sum + (doc.size_bytes || 0);
-        }, 0);
+        if (client.tenant_id) {
+          try {
+            clientDocuments = await getAllTenantDocumentsNoRLS(client.tenant_id);
+            realStorageUsed = clientDocuments.reduce((sum, doc) => {
+              return sum + (doc.size_bytes || 0);
+            }, 0);
+            
+            console.log(`📊 [ClientReport] Client "${client.company_name}":`, {
+              tenant_id: client.tenant_id.substring(0, 8),
+              documents: clientDocuments.length,
+              storage_bytes: realStorageUsed,
+              storage_mb: (realStorageUsed / 1024 / 1024).toFixed(2)
+            });
+          } catch (docError) {
+            console.error(`❌ [ClientReport] Error loading documents for ${client.company_name}:`, docError);
+            clientDocuments = [];
+            realStorageUsed = 0;
+          }
+        }
+        
+        const currentMonth = new Date().getMonth();
+        const currentYear = new Date().getFullYear();
         
         return {
           ...client,
@@ -104,7 +118,10 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
             return docDate.getMonth() === currentMonth && docDate.getFullYear() === currentYear;
           }).length
         };
-      });
+      }));
+      
+      console.log('✅ [ClientReport] Storage calculated for all clients');
+      
       // Calculate metrics
       const currentMonth = new Date().getMonth();
       const currentYear = new Date().getFullYear();
