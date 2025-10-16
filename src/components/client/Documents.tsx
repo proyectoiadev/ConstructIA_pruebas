@@ -40,6 +40,30 @@ const Documents: React.FC = () => {
         },
         (payload) => {
           console.log('📡 [ClientDocuments] Queue update received:', payload.eventType, payload.new);
+          
+          // Show notification to user
+          if (payload.eventType === 'UPDATE' && payload.new) {
+            const newStatus = (payload.new as any).status;
+            const statusText = newStatus === 'uploaded' ? '✅ Documento subido a plataforma' :
+                             newStatus === 'in_progress' ? '🔄 Documento en proceso' :
+                             newStatus === 'error' ? '❌ Error en procesamiento' :
+                             '📄 Estado actualizado';
+            
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-blue-600 text-white p-4 rounded-lg shadow-lg z-50 max-w-sm';
+            notification.innerHTML = `
+              <div class="flex items-center">
+                <div class="mr-3">📡</div>
+                <div>
+                  <div class="font-semibold">Actualización en Tiempo Real</div>
+                  <div class="text-sm">${statusText}</div>
+                </div>
+              </div>
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 5000);
+          }
+          
           // Reload documents when queue changes
           loadClientDocuments();
         }
@@ -59,6 +83,30 @@ const Documents: React.FC = () => {
         },
         (payload) => {
           console.log('📡 [ClientDocuments] Documento update received:', payload.eventType);
+          
+          // Show notification
+          if (payload.eventType === 'UPDATE' && payload.new) {
+            const newEstado = (payload.new as any).estado;
+            const estadoText = newEstado === 'aprobado' ? '✅ Documento aprobado' :
+                             newEstado === 'pendiente' ? '⏳ Documento pendiente' :
+                             newEstado === 'rechazado' ? '❌ Documento rechazado' :
+                             '📄 Documento actualizado';
+            
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-600 text-white p-4 rounded-lg shadow-lg z-50 max-w-sm';
+            notification.innerHTML = `
+              <div class="flex items-center">
+                <div class="mr-3">🔔</div>
+                <div>
+                  <div class="font-semibold">Estado Actualizado</div>
+                  <div class="text-sm">${estadoText}</div>
+                </div>
+              </div>
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 5000);
+          }
+          
           // Reload documents when documentos table changes
           loadClientDocuments();
         }
