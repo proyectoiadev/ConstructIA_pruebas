@@ -601,39 +601,78 @@ export default function DocumentUpload() {
     }
   };
 
-  // Check if file is duplicate
+  // Check if file is duplicate (against DB and currently selected files)
   const checkForDuplicates = async (files: File[]): Promise<{ duplicates: File[], unique: File[] }> => {
     const duplicates: File[] = [];
     const unique: File[] = [];
 
+    console.log(`🔍 [DocumentUpload] Checking ${files.length} files for duplicates...`);
+    console.log(`📊 [DocumentUpload] Existing documents in DB: ${existingDocuments.length}`);
+    console.log(`📊 [DocumentUpload] Currently selected files: ${selectedFiles.length}`);
+
     for (const file of files) {
-      // Check by filename first (fast)
-      const filenameDuplicate = existingDocuments.find(doc => 
+      let isDuplicate = false;
+
+      // Check 1: Against existing documents in database
+      const filenameDuplicateDB = existingDocuments.find(doc => 
         doc.metadatos?.original_filename === file.name
       );
 
-      if (filenameDuplicate) {
-        console.warn(`⚠️ [DocumentUpload] Duplicate filename detected: ${file.name}`);
+      if (filenameDuplicateDB) {
+        console.warn(`❌ [DocumentUpload] Duplicate in DB by filename: ${file.name}`);
         duplicates.push(file);
+        isDuplicate = true;
         continue;
       }
 
-      // Check by size (medium)
-      const sizeDuplicate = existingDocuments.find(doc => 
-        doc.size_bytes === file.size &&
-        doc.metadatos?.original_filename?.split('.').pop() === file.name.split('.').pop()
+      // Check 2: Against currently selected files
+      const filenameDuplicateSelected = selectedFiles.find(selectedFile => 
+        selectedFile.file.name === file.name
       );
 
-      if (sizeDuplicate) {
-        console.warn(`⚠️ [DocumentUpload] Duplicate size detected: ${file.name} (${file.size} bytes)`);
+      if (filenameDuplicateSelected) {
+        console.warn(`❌ [DocumentUpload] Duplicate in selected files: ${file.name}`);
         duplicates.push(file);
+        isDuplicate = true;
         continue;
       }
 
-      // If we've passed both checks, it's likely unique
-      unique.push(file);
+      // Check 3: By size and extension (more robust)
+      const sizeDuplicateDB = existingDocuments.find(doc => {
+        const docExtension = doc.metadatos?.original_filename?.split('.').pop()?.toLowerCase();
+        const fileExtension = file.name.split('.').pop()?.toLowerCase();
+        return doc.size_bytes === file.size && docExtension === fileExtension;
+      });
+
+      if (sizeDuplicateDB) {
+        console.warn(`❌ [DocumentUpload] Duplicate in DB by size+extension: ${file.name} (${file.size} bytes)`);
+        duplicates.push(file);
+        isDuplicate = true;
+        continue;
+      }
+
+      // Check 4: Against selected files by size
+      const sizeDuplicateSelected = selectedFiles.find(selectedFile => {
+        const selectedExtension = selectedFile.file.name.split('.').pop()?.toLowerCase();
+        const fileExtension = file.name.split('.').pop()?.toLowerCase();
+        return selectedFile.file.size === file.size && selectedExtension === fileExtension;
+      });
+
+      if (sizeDuplicateSelected) {
+        console.warn(`❌ [DocumentUpload] Duplicate in selected by size: ${file.name}`);
+        duplicates.push(file);
+        isDuplicate = true;
+        continue;
+      }
+
+      // If passed all checks, it's unique
+      if (!isDuplicate) {
+        console.log(`✅ [DocumentUpload] File is unique: ${file.name}`);
+        unique.push(file);
+      }
     }
 
+    console.log(`📊 [DocumentUpload] Duplicate check complete: ${unique.length} unique, ${duplicates.length} duplicates`);
     return { duplicates, unique };
   };
 
