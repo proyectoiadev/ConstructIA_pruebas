@@ -49,6 +49,7 @@ import { supabaseServiceClient } from '../../lib/supabase-real';
 import { geminiAI } from '../../lib/gemini';
 import type { PaymentGateway } from '../../types';
 import PaymentGatewayManager from './PaymentGatewayManager';
+import FinancialReport from './FinancialReport';
 
 interface FinancialKPI {
   id: string;
