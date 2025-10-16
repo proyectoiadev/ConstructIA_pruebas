@@ -541,7 +541,8 @@ export default function ManualManagement() {
             <div className="text-xl font-bold text-red-100">
               {allDocuments.filter(doc => {
                 const hoursInQueue = (Date.now() - new Date(doc.created_at).getTime()) / (1000 * 60 * 60);
-                return hoursInQueue > 4 && doc.status === 'pending';
+                // CRITICAL: Count ALL non-completed documents >4h
+                return hoursInQueue > 4 && !['uploaded', 'validated'].includes(doc.status);
               }).length}
             </div>
             <div className="text-xs text-red-100 font-bold">🚨 Retrasados +4h</div>
