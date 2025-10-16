@@ -654,6 +654,17 @@ export default function DocumentUpload() {
       return;
     }
 
+    // CRITICAL: Block file drop if no CAE credentials configured
+    if (!hasCaeCredentials) {
+      alert(
+        '⚠️ CONFIGURACIÓN OBLIGATORIA\n\n' +
+        'Debe configurar al menos una credencial de plataforma CAE antes de subir archivos.\n\n' +
+        'Haga clic en "Configurar Credenciales Ahora" para continuar.'
+      );
+      setShowCredentialsModal(true);
+      return;
+    }
+
     const files = Array.from(event.dataTransfer.files);
     const newFiles: SelectedFile[] = files.map(file => ({
       file,
