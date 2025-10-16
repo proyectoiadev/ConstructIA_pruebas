@@ -803,10 +803,10 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
                             <span>Uso Global:</span>
                             <span><strong>${formatBytes(reportData.totalStorageUsed || 0)} / ${formatBytes(reportData.totalStorageLimit || 0)}</strong></span>
                         </div>
-                        <div style="width: 100%; height: 12px; background: #e5e7eb; border-radius: 6px; overflow: hidden;">
-                            <div style="height: 100%; width: ${Math.min(reportData.avgStorageUsage || 0, 100)}%; background: ${(reportData.avgStorageUsage || 0) > 80 ? '#ef4444' : (reportData.avgStorageUsage || 0) > 60 ? '#f59e0b' : '#10b981'}; border-radius: 6px; transition: width 0.3s ease;"></div>
+                        <div style="width: 100%; height: 20px; background: #e5e7eb; border-radius: 8px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);">
+                            <div style="height: 100%; width: ${Math.min(reportData.avgStorageUsage || 0, 100)}%; background: ${(reportData.avgStorageUsage || 0) > 80 ? '#ef4444' : (reportData.avgStorageUsage || 0) > 60 ? '#f59e0b' : '#10b981'}; border-radius: 8px; transition: width 0.3s ease; box-shadow: 0 1px 2px rgba(0,0,0,0.1);"></div>
                         </div>
-                        <div style="text-align: center; font-size: 11px; color: #6b7280; margin-top: 5px;">
+                        <div style="text-align: center; font-size: 13px; color: ${(reportData.avgStorageUsage || 0) > 80 ? '#dc2626' : (reportData.avgStorageUsage || 0) > 60 ? '#d97706' : '#059669'}; margin-top: 8px; font-weight: 700;">
                             ${(reportData.avgStorageUsage || 0).toFixed(1)}% utilizado
                         </div>
                     </div>
