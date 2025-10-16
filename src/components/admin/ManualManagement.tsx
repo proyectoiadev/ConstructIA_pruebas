@@ -1058,6 +1058,8 @@ export default function ManualManagement() {
                                               '📋 Solo se preservarán los registros de auditoría',
                                               '⚠️ Esta acción NO se puede deshacer'
                                             ],
+                                            confirmText: 'Sí, Eliminar',
+                                            cancelText: 'No, Cancelar',
                                             onConfirm: () => handleUpdateDocumentStatus(doc.id, 'validated', doc.platform_target)
                                           });
                                         }}
