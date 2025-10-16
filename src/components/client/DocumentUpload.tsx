@@ -555,6 +555,92 @@ export default function DocumentUpload() {
     checkCaeCredentials();
   }, [user]);
 
+  // Load existing documents for duplicate detection
+  useEffect(() => {
+    loadExistingDocuments();
+  }, [user?.tenant_id, selectedObra]);
+
+  const loadExistingDocuments = async () => {
+    if (!user?.tenant_id || !selectedObra) return;
+
+    try {
+      console.log('🔍 [DocumentUpload] Loading existing documents for duplicate detection...');
+      
+      const { data: docs, error } = await supabaseServiceClient
+        .from('documentos')
+        .select('id, file, categoria, metadatos, hash_sha256, size_bytes')
+        .eq('tenant_id', user.tenant_id)
+        .eq('entidad_tipo', 'obra')
+        .eq('entidad_id', selectedObra);
+
+      if (error) {
+        console.error('❌ [DocumentUpload] Error loading existing documents:', error);
+        setExistingDocuments([]);
+        return;
+      }
+
+      setExistingDocuments(docs || []);
+      console.log(`✅ [DocumentUpload] Loaded ${docs?.length || 0} existing documents for duplicate check`);
+    } catch (error) {
+      console.error('❌ [DocumentUpload] Error loading documents:', error);
+      setExistingDocuments([]);
+    }
+  };
+
+  // Helper function to calculate file hash
+  const calculateFileHash = async (file: File): Promise<string> => {
+    try {
+      const fileBuffer = await file.arrayBuffer();
+      const hashArray = await crypto.subtle.digest('SHA-256', fileBuffer);
+      return Array.from(new Uint8Array(hashArray))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    } catch (error) {
+      console.error('Error calculating hash:', error);
+      return `hash_${Date.now()}`;
+    }
+  };
+
+  // Check if file is duplicate
+  const checkForDuplicates = async (files: File[]): Promise<{ duplicates: File[], unique: File[] }> => {
+    const duplicates: File[] = [];
+    const unique: File[] = [];
+
+    for (const file of files) {
+      // Check by filename first (fast)
+      const filenameDuplicate = existingDocuments.find(doc => 
+        doc.metadatos?.original_filename === file.name
+      );
+
+      if (filenameDuplicate) {
+        console.warn(`⚠️ [DocumentUpload] Duplicate filename detected: ${file.name}`);
+        duplicates.push(file);
+        continue;
+      }
+
+      // Check by size (medium)
+      const sizeDuplicate = existingDocuments.find(doc => 
+        doc.size_bytes === file.size &&
+        doc.metadatos?.original_filename?.split('.').pop() === file.name.split('.').pop()
+      );
+
+      if (sizeDuplicate) {
+        console.warn(`⚠️ [DocumentUpload] Duplicate size detected: ${file.name} (${file.size} bytes)`);
+        duplicates.push(file);
+        continue;
+      }
+
+      // If we've passed both checks, it's likely unique
+      unique.push(file);
+    }
+
+    return { duplicates, unique };
+  };
+
+  useEffect(() => {
+    checkCaeCredentials();
+  }, [user]);
+
   // Re-check credentials when modal closes or when navigating back to this page
   useEffect(() => {
     const handleFocus = () => {
