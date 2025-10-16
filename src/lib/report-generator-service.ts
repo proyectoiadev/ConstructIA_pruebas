@@ -30,7 +30,17 @@ interface ChartData {
 }
 
 export class ReportGeneratorService {
+  // Logo will be referenced from public folder
   private static readonly LOGO_PATH = '/Logo ConstructIA2.png';
+  private static readonly COMPANY_INFO = {
+    name: 'ConstructIA S.L.',
+    tagline: 'Plataforma de Gestión Documental Inteligente',
+    address: 'Calle Innovación 123, 28001 Madrid, España',
+    tax_id: 'B87654321',
+    phone: '+34 91 000 00 00',
+    email: 'info@constructia.com',
+    website: 'www.constructia.com'
+  };
   
   /**
    * Generate comprehensive client report with AI insights
