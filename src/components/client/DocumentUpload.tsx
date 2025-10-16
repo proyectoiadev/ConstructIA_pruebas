@@ -853,16 +853,22 @@ export default function DocumentUpload() {
   const handleUpload = async () => {
     // CRITICAL: Block upload if account is suspended
     if (isSuspended) {
-      alert(
-        'Cuenta suspendida\n\n' +
-        'No puede subir documentos mientras su cuenta esté suspendida.\n' +
-        'Por favor, contacte con la administración de ConstructIA para resolver esta situación.'
+      showAlert(
+        'No puede subir documentos mientras su cuenta esté suspendida.\n\nPor favor, contacte con la administración de ConstructIA para resolver esta situación.',
+        'Cuenta Suspendida',
+        'danger',
+        '🚫'
       );
       return;
     }
 
     if (!selectedEmpresa || !selectedObra || selectedFiles.length === 0 || !selectedCategory) {
-      alert('Por favor selecciona empresa, obra, categoría y al menos un archivo');
+      showAlert(
+        'Por favor selecciona empresa, obra, categoría y al menos un archivo antes de continuar.',
+        'Campos Requeridos',
+        'warning',
+        '📋'
+      );
       return;
     }
 
@@ -871,12 +877,11 @@ export default function DocumentUpload() {
 
     // MANDATORY VALIDATION: Cannot upload without CAE credentials
     if (!hasCaeCredentials) {
-      alert(
-        '⚠️ CONFIGURACIÓN OBLIGATORIA\n\n' +
-        'No puede subir documentos sin configurar al menos una credencial de plataforma CAE.\n\n' +
-        'Los documentos serán enviados a plataformas CAE (Nalanda, CTAIMA o Ecoordina), ' +
-        'por lo que es obligatorio configurar sus credenciales de acceso primero.\n\n' +
-        '✅ Haga clic en "Configurar Credenciales" para continuar.'
+      showAlert(
+        'No puede subir documentos sin configurar al menos una credencial de plataforma CAE.\n\nLos documentos serán enviados a plataformas CAE (Nalanda, CTAIMA o Ecoordina), por lo que es obligatorio configurar sus credenciales de acceso primero.\n\n✅ Haga clic en "Configurar Credenciales" para continuar.',
+        'Configuración Obligatoria',
+        'danger',
+        '⚠️'
       );
       
       // FORCE open credentials modal - cannot proceed without this
@@ -886,12 +891,14 @@ export default function DocumentUpload() {
 
     // CRITICAL: Validate that the selected platform has credentials configured
     if (!configuredPlatforms.includes(selectedPlatform)) {
-      alert(
-        `⚠️ PLATAFORMA NO CONFIGURADA\n\n` +
-        `La plataforma seleccionada "${platformOptions.find(p => p.id === selectedPlatform)?.name}" ` +
-        `no tiene credenciales configuradas.\n\n` +
-        `Plataformas configuradas: ${configuredPlatforms.map(p => platformOptions.find(opt => opt.id === p)?.name).join(', ')}\n\n` +
-        `Por favor, seleccione una plataforma configurada o configure las credenciales para esta plataforma primero.`
+      const platformName = platformOptions.find(p => p.id === selectedPlatform)?.name || selectedPlatform;
+      const configuredNames = configuredPlatforms.map(p => platformOptions.find(opt => opt.id === p)?.name).join(', ');
+      
+      showAlert(
+        `La plataforma seleccionada "${platformName}" no tiene credenciales configuradas.\n\nPlataformas configuradas: ${configuredNames}\n\nPor favor, seleccione una plataforma configurada o configure las credenciales para esta plataforma primero.`,
+        'Plataforma No Configurada',
+        'warning',
+        '⚠️'
       );
       
       // Open credentials modal
