@@ -744,106 +744,200 @@ export default function ManualManagement() {
                       <th className="text-left py-3 px-4 font-medium text-gray-900">Acciones</th>
                     </tr>
                   </thead>
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead className="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                      <th className="text-left py-3 px-4">
+                        <input
+                          type="checkbox"
+                          checked={filteredDocuments.length > 0 && filteredDocuments.every(doc => selectedDocuments.includes(doc.id))}
+                          onChange={() => handleSelectAll(filteredDocuments)}
+                          className="rounded text-purple-600"
+                        />
+                      </th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-900">Pos.</th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-900">Documento</th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-900">Cliente</th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-900">Empresa</th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-900">Proyecto</th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-900">Tipo</th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-900">Tamaño</th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-900">Prioridad</th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-900">Estado</th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-900">Plataforma</th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-900">Tiempo en Cola</th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-900">Acciones</th>
+                    </tr>
+                  </thead>
                   <tbody className="divide-y divide-gray-200">
-                    {filteredDocuments.map((doc) => (
-                      <tr key={doc.id} className="hover:bg-gray-50">
-                        <td className="py-3 px-4">
-                          <input
-                            type="checkbox"
-                            checked={selectedDocuments.includes(doc.id)}
-                            onChange={(e) => handleDocumentSelection(doc.id, e.target.checked)}
-                            className="rounded text-purple-600"
-                          />
-                        </td>
-                        <td className="py-3 px-4 text-sm font-medium text-gray-900">
-                          #{doc.queue_position}
-                        </td>
-                        <td className="py-3 px-4">
-                          <div className="flex items-center gap-3">
-                            <FileText className="w-5 h-5 text-gray-400" />
-                            <div>
-                              <div className="font-medium text-gray-900">{doc.original_name}</div>
-                              <div className="text-sm text-gray-500">{doc.file_type}</div>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="py-3 px-4 text-sm text-gray-600">
-                          {doc.client_name}
-                        </td>
-                        <td className="py-3 px-4 text-sm text-gray-600">
-                          {doc.company_name}
-                        </td>
-                        <td className="py-3 px-4 text-sm text-gray-600">
-                          {doc.project_name}
-                        </td>
-                        <td className="py-3 px-4">
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                            {doc.classification}
-                          </span>
-                        </td>
-                        <td className="py-3 px-4 text-sm text-gray-600">
-                          {formatFileSize(doc.file_size)}
-                        </td>
-                        <td className="py-3 px-4">
-                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getPriorityColor(doc.priority)}`}>
-                            {getPriorityText(doc.priority)}
-                          </span>
-                        </td>
-                        <td className="py-3 px-4">
-                          <div className="flex items-center gap-2">
-                            {getStatusIcon(doc.status)}
-                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getStatusColor(doc.status)}`}>
-                              {getStatusText(doc.status)}
-                            </span>
-                          </div>
-                        </td>
-                        <td className="py-3 px-4">
-                          {editingDocument === doc.id ? (
-                            <div className="flex items-center space-x-2">
-                              <select
-                                value={documentPlatforms[doc.id] || doc.platform_target}
-                                onChange={(e) => setDocumentPlatforms(prev => ({ ...prev, [doc.id]: e.target.value }))}
-                                className="text-xs border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-purple-500"
+                    {(() => {
+                      // Group documents by date
+                      const groupedByDate = groupDocumentsByDate(filteredDocuments);
+                      const dates = Object.keys(groupedByDate).sort((a, b) => {
+                        return new Date(b.split('/').reverse().join('-')).getTime() - 
+                               new Date(a.split('/').reverse().join('-')).getTime();
+                      });
+
+                      return dates.map(date => (
+                        <React.Fragment key={date}>
+                          {/* Date Separator Row */}
+                          <tr className="bg-gradient-to-r from-blue-50 to-purple-50 border-t-2 border-b-2 border-blue-300">
+                            <td colSpan={13} className="py-4 px-6">
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-3">
+                                  <Calendar className="w-5 h-5 text-blue-600" />
+                                  <span className="font-bold text-blue-900 text-base">
+                                    📅 {date}
+                                  </span>
+                                  <span className="text-sm text-blue-700 font-medium">
+                                    ({groupedByDate[date].length} documento{groupedByDate[date].length > 1 ? 's' : ''})
+                                  </span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  {groupedByDate[date].some(doc => {
+                                    const hoursInQueue = (Date.now() - new Date(doc.created_at).getTime()) / (1000 * 60 * 60);
+                                    return hoursInQueue > 4 && doc.status === 'pending';
+                                  }) && (
+                                    <div className="flex items-center gap-2 bg-red-100 border border-red-400 px-3 py-1 rounded-full">
+                                      <AlertTriangle className="w-4 h-4 text-red-600" />
+                                      <span className="text-xs font-bold text-red-700">
+                                        ⚠️ Documentos pendientes +4h
+                                      </span>
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+
+                          {/* Documents for this date */}
+                          {groupedByDate[date].map((doc) => {
+                            // Calculate time in queue
+                            const hoursInQueue = (Date.now() - new Date(doc.created_at).getTime()) / (1000 * 60 * 60);
+                            const isOverdue = hoursInQueue > 4 && doc.status === 'pending';
+                            
+                            return (
+                              <tr 
+                                key={doc.id} 
+                                className={`hover:bg-gray-50 ${
+                                  isOverdue ? 'bg-red-50 border-l-4 border-l-red-500' : ''
+                                }`}
                               >
-                                {platformOptions.map(platform => (
-                                  <option key={platform.id} value={platform.id}>
-                                    {platform.name}
-                                  </option>
-                                ))}
-                              </select>
-                              <button
-                                onClick={() => handleSavePlatformChange(doc.id)}
-                                className="p-1 text-green-600 hover:text-green-700"
-                                title="Guardar cambio"
-                              >
-                                <CheckCircle className="w-3 h-3" />
-                              </button>
-                              <button
-                                onClick={() => handleCancelPlatformEdit(doc.id)}
-                                className="p-1 text-gray-400 hover:text-gray-600"
-                                title="Cancelar"
-                              >
-                                <X className="w-3 h-3" />
-                              </button>
-                            </div>
-                          ) : (
-                            <div className="flex items-center space-x-2">
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
-                                {platformOptions.find(p => p.id === doc.platform_target)?.name || doc.platform_target}
-                              </span>
-                              <button
-                                onClick={() => handleEditDocumentPlatform(doc.id, doc.platform_target)}
-                                className="p-1 text-gray-400 hover:text-purple-600"
-                                title="Cambiar plataforma"
-                              >
-                                <Edit3 className="w-3 h-3" />
-                              </button>
-                            </div>
-                          )}
-                        </td>
-                        <td className="py-3 px-4 text-sm text-gray-600">
-                          {new Date(doc.created_at).toLocaleDateString('es-ES')}
-                        </td>
+                                <td className="py-3 px-4">
+                                  <input
+                                    type="checkbox"
+                                    checked={selectedDocuments.includes(doc.id)}
+                                    onChange={(e) => handleDocumentSelection(doc.id, e.target.checked)}
+                                    className="rounded text-purple-600"
+                                  />
+                                </td>
+                                <td className="py-3 px-4 text-sm font-medium text-gray-900">
+                                  #{doc.queue_position}
+                                </td>
+                                <td className="py-3 px-4">
+                                  <div className="flex items-center gap-3">
+                                    <FileText className="w-5 h-5 text-gray-400" />
+                                    <div>
+                                      <div className="font-medium text-gray-900">{doc.original_name}</div>
+                                      <div className="text-sm text-gray-500">{doc.file_type}</div>
+                                    </div>
+                                  </div>
+                                </td>
+                                <td className="py-3 px-4 text-sm text-gray-600">
+                                  {doc.client_name}
+                                </td>
+                                <td className="py-3 px-4 text-sm text-gray-600">
+                                  {doc.company_name}
+                                </td>
+                                <td className="py-3 px-4 text-sm text-gray-600">
+                                  {doc.project_name}
+                                </td>
+                                <td className="py-3 px-4">
+                                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                    {doc.classification}
+                                  </span>
+                                </td>
+                                <td className="py-3 px-4 text-sm text-gray-600">
+                                  {formatFileSize(doc.file_size)}
+                                </td>
+                                <td className="py-3 px-4">
+                                  <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getPriorityColor(doc.priority)}`}>
+                                    {getPriorityText(doc.priority)}
+                                  </span>
+                                </td>
+                                <td className="py-3 px-4">
+                                  <div className="flex items-center gap-2">
+                                    {getStatusIcon(doc.status)}
+                                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getStatusColor(doc.status)}`}>
+                                      {getStatusText(doc.status)}
+                                    </span>
+                                  </div>
+                                </td>
+                                <td className="py-3 px-4">
+                                  {editingDocument === doc.id ? (
+                                    <div className="flex items-center space-x-2">
+                                      <select
+                                        value={documentPlatforms[doc.id] || doc.platform_target}
+                                        onChange={(e) => setDocumentPlatforms(prev => ({ ...prev, [doc.id]: e.target.value }))}
+                                        className="text-xs border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-purple-500"
+                                      >
+                                        {platformOptions.map(platform => (
+                                          <option key={platform.id} value={platform.id}>
+                                            {platform.name}
+                                          </option>
+                                        ))}
+                                      </select>
+                                      <button
+                                        onClick={() => handleSavePlatformChange(doc.id)}
+                                        className="p-1 text-green-600 hover:text-green-700"
+                                        title="Guardar cambio"
+                                      >
+                                        <CheckCircle className="w-3 h-3" />
+                                      </button>
+                                      <button
+                                        onClick={() => handleCancelPlatformEdit(doc.id)}
+                                        className="p-1 text-gray-400 hover:text-gray-600"
+                                        title="Cancelar"
+                                      >
+                                        <X className="w-3 h-3" />
+                                      </button>
+                                    </div>
+                                  ) : (
+                                    <div className="flex items-center space-x-2">
+                                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                                        {platformOptions.find(p => p.id === doc.platform_target)?.name || doc.platform_target}
+                                      </span>
+                                      <button
+                                        onClick={() => handleEditDocumentPlatform(doc.id, doc.platform_target)}
+                                        className="p-1 text-gray-400 hover:text-purple-600"
+                                        title="Cambiar plataforma"
+                                      >
+                                        <Edit3 className="w-3 h-3" />
+                                      </button>
+                                    </div>
+                                  )}
+                                </td>
+                                <td className="py-3 px-4">
+                                  <div className="flex flex-col">
+                                    <span className={`text-sm font-medium ${
+                                      isOverdue ? 'text-red-600' : 'text-gray-600'
+                                    }`}>
+                                      {calculateQueueTime(doc.created_at)}
+                                    </span>
+                                    {isOverdue && (
+                                      <div className="flex items-center gap-1 mt-1">
+                                        <AlertTriangle className="w-3 h-3 text-red-600" />
+                                        <span className="text-xs font-bold text-red-600">
+                                          +4 horas
+                                        </span>
+                                      </div>
+                                    )}
+                                    <span className="text-xs text-gray-500 mt-0.5">
+                                      {new Date(doc.created_at).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}
+                                    </span>
+                                  </div>
+                                </td>
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-1">
                             <button
