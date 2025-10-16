@@ -446,7 +446,7 @@ En JSON:
   private static buildMetricsSection(metrics: any): string {
     return `
       <div class="metrics-grid">
-        <div class="metric-card">
+        <div class="metric-card highlight">
           <div class="metric-icon">📄</div>
           <div class="metric-value">${metrics.documentCount}</div>
           <div class="metric-label">Documentos Procesados</div>
