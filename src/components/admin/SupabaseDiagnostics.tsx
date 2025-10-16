@@ -319,57 +319,74 @@ export default function SupabaseDiagnostics() {
     }
   };
 
-  const testTableExistence = async (): DiagnosticResult => {
+  const testTableExistence = async (): Promise<DiagnosticResult> => {
     try {
       console.log('🔍 [Diagnostics] Verificando existencia de tablas...');
       
       // CRITICAL: Use centralized client to avoid multiple instances
       const { supabaseServiceClient } = await import('../../lib/supabase-real');
 
-      // Check what tables actually exist
-      const { data: existingTables, error: schemaError } = await supabaseServiceClient
-        .from('information_schema.tables')
-        .select('table_name')
-        .eq('table_schema', 'public')
-        .in('table_name', ['tenants', 'users', 'empresas', 'obras', 'documentos']);
-      
-      if (schemaError) {
-        return {
-          status: 'error',
-          message: 'No se puede acceder al esquema de la base de datos',
-          details: schemaError.message,
-          recommendation: 'Verifica que el service role key sea correcto'
-        };
-      }
-      
-      const existingTableNames = existingTables?.map(t => t.table_name) || [];
-      console.log('📊 [Diagnostics] Tablas encontradas:', existingTableNames);
-
-      const requiredTables = ['tenants', 'users', 'empresas', 'obras', 'documentos'];
+      // CORRECTED: Test tables by trying to query them directly instead of information_schema
+      const requiredTables = ['tenants', 'users', 'empresas', 'obras', 'documentos', 'credenciales_plataforma', 'manual_upload_queue', 'receipts', 'clients'];
       const tableResults = [];
       const missingTables = [];
+      let successCount = 0;
 
-      for (const table of requiredTables) {
-        if (existingTableNames.includes(table)) {
-          tableResults.push(`✅ ${table}: Existe`);
-        } else {
-          tableResults.push(`❌ ${table}: No existe`);
-          missingTables.push(table);
+      console.log('🔍 [Diagnostics] Testing', requiredTables.length, 'required tables...');
+
+      for (const tableName of requiredTables) {
+        try {
+          // Try to query each table with limit 0 (fast, no data transfer)
+          const { error } = await supabaseServiceClient
+            .from(tableName)
+            .select('*', { count: 'exact', head: true })
+            .limit(0);
+
+          if (error) {
+            if (error.message.includes('does not exist') || error.code === '42P01') {
+              tableResults.push(`❌ ${tableName}: No existe`);
+              missingTables.push(tableName);
+              console.log(`❌ [Diagnostics] Table ${tableName}: NOT FOUND`);
+            } else {
+              // Table exists but might have permission issues
+              tableResults.push(`⚠️ ${tableName}: Existe con advertencias`);
+              console.log(`⚠️ [Diagnostics] Table ${tableName}: Exists with warnings`);
+              successCount++;
+            }
+          } else {
+            tableResults.push(`✅ ${tableName}: Existe y accesible`);
+            console.log(`✅ [Diagnostics] Table ${tableName}: OK`);
+            successCount++;
+          }
+        } catch (tableError) {
+          tableResults.push(`❌ ${tableName}: Error de acceso`);
+          missingTables.push(tableName);
+          console.log(`❌ [Diagnostics] Table ${tableName}: Error`);
         }
       }
+
+      console.log(`📊 [Diagnostics] Table check complete: ${successCount}/${requiredTables.length} tables OK`);
 
       if (missingTables.length === 0) {
         return {
           status: 'success',
-          message: 'Todas las tablas existen',
-          details: tableResults.join('\n')
+          message: `✅ Todas las tablas verificadas (${successCount}/${requiredTables.length})`,
+          details: tableResults.join('\n'),
+          recommendation: 'Base de datos configurada correctamente'
+        };
+      } else if (missingTables.length < requiredTables.length) {
+        return {
+          status: 'warning',
+          message: `⚠️ ${missingTables.length} tabla(s) faltante(s) de ${requiredTables.length}`,
+          details: tableResults.join('\n'),
+          recommendation: `Tablas faltantes: ${missingTables.join(', ')}. Ejecuta las migraciones SQL en Supabase Dashboard > SQL Editor.`
         };
       } else {
         return {
           status: 'error',
-          message: `${missingTables.length} tabla(s) faltante(s)`,
+          message: '❌ No se encontraron las tablas principales',
           details: tableResults.join('\n'),
-          recommendation: `Faltan tablas: ${missingTables.join(', ')}. Ve a Supabase Dashboard > SQL Editor y ejecuta las migraciones.`
+          recommendation: 'La base de datos no está inicializada. Ve a Supabase Dashboard > SQL Editor y ejecuta el script database-schema-complete.sql completo.'
         };
       }
 
