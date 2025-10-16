@@ -1043,40 +1043,114 @@ export default function DocumentUpload() {
         </div>
       )}
 
-      {/* Platform Selection */}
+      {/* Platform Selection - ONLY SHOW CONFIGURED PLATFORMS */}
       {selectedEmpresa && selectedObra && selectedCategory && (
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Plataforma de Destino</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {platformOptions.map((platform) => {
-              const Icon = platform.icon;
-              const isSelected = selectedPlatform === platform.id;
-              
-              return (
+          <h3 className="text-lg font-semibold text-gray-900 mb-2">Plataforma de Destino</h3>
+          <p className="text-sm text-gray-600 mb-4">
+            ⚠️ Solo se muestran las plataformas para las que tiene credenciales configuradas
+          </p>
+          
+          {configuredPlatforms.length === 0 ? (
+            <div className="bg-red-50 border-2 border-red-500 rounded-lg p-6 text-center">
+              <AlertCircle className="w-12 h-12 text-red-600 mx-auto mb-3" />
+              <p className="text-red-900 font-bold mb-2">
+                No hay plataformas configuradas
+              </p>
+              <p className="text-red-700 text-sm mb-4">
+                Configure al menos una credencial de plataforma para continuar
+              </p>
+              <button
+                onClick={() => setShowCredentialsModal(true)}
+                className="px-6 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold"
+              >
+                Configurar Credenciales
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {platformOptions.map((platform) => {
+                const Icon = platform.icon;
+                const isSelected = selectedPlatform === platform.id;
+                const isConfigured = configuredPlatforms.includes(platform.id);
+                
+                return (
+                  <button
+                    key={platform.id}
+                    type="button"
+                    onClick={() => {
+                      if (isConfigured) {
+                        setSelectedPlatform(platform.id);
+                      } else {
+                        alert(
+                          `⚠️ Plataforma ${platform.name} no configurada\n\n` +
+                          `No tiene credenciales configuradas para ${platform.name}.\n\n` +
+                          `Por favor, configure las credenciales primero antes de seleccionar esta plataforma.`
+                        );
+                        setShowCredentialsModal(true);
+                      }
+                    }}
+                    disabled={!isConfigured}
+                    className={`flex items-center p-4 border-2 rounded-lg transition-all relative ${
+                      !isConfigured
+                        ? 'border-gray-200 bg-gray-50 opacity-50 cursor-not-allowed'
+                        : isSelected 
+                        ? 'border-green-500 bg-green-50 shadow-lg' 
+                        : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50 cursor-pointer'
+                    }`}
+                  >
+                    {!isConfigured && (
+                      <div className="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full font-bold">
+                        🔒 No configurada
+                      </div>
+                    )}
+                    {isConfigured && isSelected && (
+                      <div className="absolute top-2 right-2 bg-green-500 text-white text-xs px-2 py-1 rounded-full font-bold">
+                        ✓ Seleccionada
+                      </div>
+                    )}
+                    <div className={`w-10 h-10 ${platform.color} rounded-lg flex items-center justify-center mr-3 ${!isConfigured ? 'opacity-40' : ''}`}>
+                      <Icon className="w-5 h-5 text-white" />
+                    </div>
+                    <div className="text-left flex-1">
+                      <h4 className={`font-semibold ${!isConfigured ? 'text-gray-400' : 'text-gray-900'}`}>
+                        {platform.name}
+                      </h4>
+                      <p className={`text-sm ${!isConfigured ? 'text-gray-400' : 'text-gray-600'}`}>
+                        {platform.description}
+                      </p>
+                      {isConfigured && (
+                        <div className="flex items-center mt-1">
+                          <CheckCircle className="w-3 h-3 text-green-600 mr-1" />
+                          <span className="text-xs text-green-600 font-semibold">Credenciales OK</span>
+                        </div>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          
+          {/* Quick Access to Configure More Platforms */}
+          {configuredPlatforms.length > 0 && configuredPlatforms.length < 3 && (
+            <div className="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center">
+                  <Key className="w-5 h-5 text-blue-600 mr-2" />
+                  <span className="text-sm text-blue-800">
+                    ¿Necesita configurar otra plataforma? ({3 - configuredPlatforms.length} disponibles)
+                  </span>
+                </div>
                 <button
-                  key={platform.id}
-                  type="button"
-                  onClick={() => setSelectedPlatform(platform.id)}
-                  className={`flex items-center p-4 border-2 rounded-lg transition-all ${
-                    isSelected 
-                      ? 'border-green-500 bg-green-50' 
-                      : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
-                  }`}
+                  onClick={() => setShowCredentialsModal(true)}
+                  className="text-blue-600 hover:text-blue-700 text-sm font-semibold underline"
                 >
-                  <div className={`w-10 h-10 ${platform.color} rounded-lg flex items-center justify-center mr-3`}>
-                    <Icon className="w-5 h-5 text-white" />
-                  </div>
-                  <div className="text-left">
-                    <h4 className="font-semibold text-gray-900">{platform.name}</h4>
-                    <p className="text-sm text-gray-600">{platform.description}</p>
-                  </div>
-                  {isSelected && (
-                    <CheckCircle className="w-5 h-5 text-green-600 ml-auto" />
-                  )}
+                  Configurar más plataformas
                 </button>
-              );
-            })}
-          </div>
+              </div>
+            </div>
+          )}
         </div>
       )}
       {/* File Upload Area */}
