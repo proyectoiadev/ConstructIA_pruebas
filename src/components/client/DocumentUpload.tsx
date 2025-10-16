@@ -855,15 +855,24 @@ export default function DocumentUpload() {
     // CRITICAL: Check for duplicates
     const { duplicates, unique } = await checkForDuplicates(files);
 
-    if (duplicates.length > 0) {
+    // Show alert if there are duplicates
+    if (duplicates.length > 0 && unique.length === 0) {
       showAlert(
-        `Se detectaron ${duplicates.length} archivo(s) duplicado(s) que no se agregarán.\n\nArchivos duplicados:\n${duplicates.map(f => `• ${f.name}`).join('\n')}`,
-        'Archivos Duplicados',
+        `Todos los archivos ya existen en esta obra.\n\nLos duplicados no se agregarán.\n\nArchivos duplicados:\n${duplicates.map(f => `• ${f.name}`).join('\n')}`,
+        '🚫 Archivos Duplicados',
+        'warning',
+        '⚠️'
+      );
+    } else if (duplicates.length > 0 && unique.length > 0) {
+      showAlert(
+        `${unique.length} nuevo(s), ${duplicates.length} duplicado(s) omitido(s).\n\nArchivos duplicados:\n${duplicates.map(f => `• ${f.name}`).join('\n')}`,
+        'Duplicados Detectados',
         'warning',
         '⚠️'
       );
     }
 
+    // Add only unique files
     if (unique.length > 0) {
       const newFiles: SelectedFile[] = unique.map(file => ({
         file,
@@ -871,6 +880,7 @@ export default function DocumentUpload() {
       }));
 
       setSelectedFiles(prev => [...prev, ...newFiles]);
+      console.log(`✅ [DocumentUpload] Added ${unique.length} unique files via drag & drop`);
     }
   };
 
