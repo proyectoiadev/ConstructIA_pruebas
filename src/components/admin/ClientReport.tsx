@@ -193,12 +193,14 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
         .sort((a, b) => b.storage_used - a.storage_used)
         .slice(0, 5);
       // Generate AI insights (simulated)
+      const totalDocumentsCount = clientsWithRealStorage.reduce((sum, c) => sum + c.documents_count, 0);
+      
       const aiInsights = [
         `El crecimiento de clientes muestra una tendencia positiva del ${((newClientsThisMonth / Math.max(clients.length - newClientsThisMonth, 1)) * 100).toFixed(1)}% este mes.`,
         `La tasa de abandono del ${churnRate.toFixed(1)}% está ${churnRate < 5 ? 'por debajo' : 'por encima'} del promedio de la industria.`,
         `Los clientes del plan ${Object.keys(clientsByPlan).reduce((a, b) => clientsByPlan[a] > clientsByPlan[b] ? a : b)} representan el segmento más grande.`,
         `El ingreso promedio por cliente de €${avgRevenuePerClient.toFixed(0)} indica ${avgRevenuePerClient > 100 ? 'una buena' : 'una oportunidad de mejora en la'} monetización.`,
-        `El uso promedio de almacenamiento es del ${avgStorageUsage.toFixed(1)}% con ${allDocuments.length} documentos totales procesados.`,
+        `El uso promedio de almacenamiento es del ${avgStorageUsage.toFixed(1)}% con ${totalDocumentsCount} documentos totales procesados.`,
         `${highStorageClients.length} cliente(s) están cerca del límite de almacenamiento y podrían necesitar upgrade.`
       ];
 
