@@ -266,7 +266,23 @@ export default function FinancialReport() {
             Análisis detallado de ingresos, facturación y suscripciones
           </p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex gap-3 flex-wrap">
+          <button
+            onClick={handleGenerateFinancialReport}
+            disabled={generatingReport}
+            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+          >
+            <Printer className="w-4 h-4" />
+            {generatingReport ? 'Generando...' : 'Reporte Financiero A4'}
+          </button>
+          <button
+            onClick={handleGeneratePlatformReport}
+            disabled={generatingReport}
+            className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 disabled:opacity-50"
+          >
+            <BarChart3 className="w-4 h-4" />
+            {generatingReport ? 'Generando...' : 'Reporte Plataforma A4'}
+          </button>
           <button
             onClick={() => setShowRecurringModal(true)}
             className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700"
