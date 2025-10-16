@@ -715,12 +715,15 @@ En JSON:
   }
 
   /**
-   * Generate A4 HTML with professional BI styling
+   * Generate A4 HTML with professional BI styling and ConstructIA logo
    */
   private static generateA4HTML(reportData: ReportData): string {
     const sectionsHtml = reportData.sections.map(section => `
       <div class="report-section">
-        <h2 class="section-title">${section.title}</h2>
+        <h2 class="section-title">
+          <span class="section-title-line"></span>
+          ${section.title}
+        </h2>
         <div class="section-content">
           ${section.content}
         </div>
@@ -730,16 +733,24 @@ En JSON:
     const aiInsightsHtml = reportData.aiInsights ? `
       <div class="ai-insights-box">
         <div class="ai-header">
-          <span class="ai-icon">🤖</span>
-          <span class="ai-title">Análisis con IA</span>
+          <div class="ai-icon-wrapper">
+            <span class="ai-icon">🤖</span>
+          </div>
+          <div>
+            <h3 class="ai-title">Análisis Inteligente con IA</h3>
+            <p class="ai-subtitle">Insights generados automáticamente por Gemini AI</p>
+          </div>
         </div>
         <p class="ai-content">${reportData.aiInsights}</p>
       </div>
     ` : '';
 
-    const recommendationsHtml = reportData.recommendations ? `
+    const recommendationsHtml = reportData.recommendations && reportData.recommendations.length > 0 ? `
       <div class="recommendations-box">
-        <h3 class="recommendations-title">💡 Recomendaciones</h3>
+        <h3 class="recommendations-title">
+          <span class="rec-icon">💡</span>
+          Recomendaciones Estratégicas
+        </h3>
         <ul class="recommendations-list">
           ${reportData.recommendations.map(rec => `<li>${rec}</li>`).join('')}
         </ul>
@@ -754,25 +765,36 @@ En JSON:
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${reportData.title}</title>
   <style>
-    /* A4 Page Setup */
+    /* ===================================
+       A4 PAGE SETUP FOR PRINTING
+       =================================== */
     @page {
       size: A4;
-      margin: 20mm;
+      margin: 15mm;
     }
 
     @media print {
       body {
         width: 210mm;
         height: 297mm;
+        margin: 0;
+        padding: 0;
       }
       .no-print {
-        display: none;
+        display: none !important;
       }
       .page-break {
         page-break-after: always;
       }
+      .report-container {
+        box-shadow: none;
+        padding: 0;
+      }
     }
 
+    /* ===================================
+       GLOBAL STYLES
+       =================================== */
     * {
       margin: 0;
       padding: 0;
@@ -780,141 +802,270 @@ En JSON:
     }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
       line-height: 1.6;
-      color: #333;
-      background: #f5f5f5;
+      color: #1e293b;
+      background: #f8fafc;
       padding: 20px;
     }
 
     .report-container {
       max-width: 210mm;
+      min-height: 297mm;
       margin: 0 auto;
       background: white;
-      box-shadow: 0 0 20px rgba(0,0,0,0.1);
-      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+      position: relative;
     }
 
-    /* Header */
+    /* ===================================
+       PROFESSIONAL BI HEADER
+       =================================== */
     .report-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+      color: white;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .report-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .report-header::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 30px;
-      padding-bottom: 20px;
-      border-bottom: 3px solid #10b981;
     }
 
     .logo-section {
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 20px;
     }
 
-    .logo {
-      width: 60px;
-      height: 60px;
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      border-radius: 12px;
+    .logo-container {
+      width: 100px;
+      height: 100px;
+      background: white;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: white;
-      font-weight: bold;
-      font-size: 24px;
+    }
+
+    .logo-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .company-info h1 {
-      font-size: 20px;
-      color: #10b981;
-      margin-bottom: 5px;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+      color: white;
     }
 
     .company-info p {
-      font-size: 12px;
-      color: #666;
+      font-size: 14px;
+      color: #cbd5e1;
+      font-weight: 400;
     }
 
     .report-meta {
       text-align: right;
-    }
-
-    .report-meta p {
-      font-size: 12px;
-      color: #666;
-      margin-bottom: 3px;
-    }
-
-    .report-meta .date {
-      font-weight: bold;
-      color: #333;
-    }
-
-    /* Title Section */
-    .report-title-section {
-      margin-bottom: 30px;
-      padding: 30px;
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
       border-radius: 12px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .report-meta-label {
+      font-size: 11px;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .report-meta-value {
+      font-size: 14px;
+      font-weight: 600;
       color: white;
+      margin-bottom: 12px;
+    }
+
+    .report-meta-value:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ===================================
+       TITLE SECTION - BI STYLE
+       =================================== */
+    .report-title-section {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      padding: 50px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .report-title-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -10%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .title-content {
+      position: relative;
+      z-index: 1;
     }
 
     .report-title {
-      font-size: 28px;
-      font-weight: bold;
-      margin-bottom: 10px;
+      font-size: 36px;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 12px;
+      letter-spacing: -1px;
+      line-height: 1.2;
     }
 
     .report-subtitle {
-      font-size: 16px;
-      opacity: 0.9;
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 400;
     }
 
-    /* AI Insights Box */
+    /* ===================================
+       CONTENT AREA
+       =================================== */
+    .content-area {
+      padding: 40px;
+    }
+
+    /* ===================================
+       AI INSIGHTS - PREMIUM BI BOX
+       =================================== */
     .ai-insights-box {
       background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-      border-left: 4px solid #3b82f6;
-      padding: 20px;
-      margin-bottom: 30px;
-      border-radius: 8px;
+      border-left: 6px solid #3b82f6;
+      padding: 30px;
+      margin-bottom: 35px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+      position: relative;
+    }
+
+    .ai-insights-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+      border-radius: 50%;
     }
 
     .ai-header {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 15px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ai-icon-wrapper {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
     }
 
     .ai-icon {
-      font-size: 24px;
+      font-size: 28px;
     }
 
     .ai-title {
-      font-weight: bold;
+      font-weight: 700;
       color: #1e40af;
-      font-size: 16px;
+      font-size: 18px;
+      margin-bottom: 2px;
+    }
+
+    .ai-subtitle {
+      font-size: 12px;
+      color: #60a5fa;
+      font-weight: 500;
     }
 
     .ai-content {
       color: #1e3a8a;
-      line-height: 1.7;
-      font-size: 14px;
+      line-height: 1.8;
+      font-size: 15px;
+      position: relative;
+      z-index: 1;
     }
 
-    /* Recommendations Box */
+    /* ===================================
+       RECOMMENDATIONS BOX - BI STYLE
+       =================================== */
     .recommendations-box {
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      border-left: 4px solid #f59e0b;
-      padding: 20px;
-      margin-bottom: 30px;
-      border-radius: 8px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-left: 6px solid #f59e0b;
+      padding: 30px;
+      margin-bottom: 35px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.1);
     }
 
     .recommendations-title {
       color: #92400e;
-      margin-bottom: 15px;
-      font-size: 16px;
+      margin-bottom: 20px;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rec-icon {
+      font-size: 24px;
     }
 
     .recommendations-list {
@@ -923,290 +1074,455 @@ En JSON:
     }
 
     .recommendations-list li {
-      padding: 8px 0;
-      padding-left: 25px;
+      padding: 14px 20px;
+      padding-left: 50px;
       position: relative;
       color: #78350f;
+      background: white;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+      border: 1px solid #fde68a;
+      transition: all 0.2s;
+    }
+
+    .recommendations-list li:hover {
+      transform: translateX(5px);
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.15);
     }
 
     .recommendations-list li:before {
       content: '▸';
       position: absolute;
-      left: 0;
+      left: 20px;
       color: #f59e0b;
       font-weight: bold;
+      font-size: 18px;
     }
 
-    /* Report Sections */
+    /* ===================================
+       REPORT SECTIONS
+       =================================== */
     .report-section {
-      margin-bottom: 40px;
+      margin-bottom: 45px;
     }
 
     .section-title {
-      font-size: 20px;
-      color: #111827;
-      margin-bottom: 20px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #e5e7eb;
+      font-size: 22px;
+      color: #0f172a;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid #e2e8f0;
+      font-weight: 700;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title-line {
+      width: 4px;
+      height: 24px;
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      border-radius: 2px;
     }
 
     .section-content {
       font-size: 14px;
     }
 
-    /* Metrics Grid */
+    /* ===================================
+       METRICS GRID - ADVANCED BI DESIGN
+       =================================== */
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 20px;
-      margin-bottom: 20px;
+      margin-bottom: 30px;
     }
 
     .metric-card {
-      background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
-      padding: 20px;
-      border-radius: 12px;
-      text-align: center;
-      border: 2px solid #e5e7eb;
-      transition: transform 0.2s;
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      border: 2px solid #e2e8f0;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      transform: translate(30%, -30%);
     }
 
     .metric-card.highlight {
-      background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
       border-color: #10b981;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.15);
+    }
+
+    .metric-card.highlight::before {
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
     }
 
     .metric-icon {
-      font-size: 32px;
-      margin-bottom: 10px;
+      font-size: 36px;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
     }
 
     .metric-value {
-      font-size: 28px;
-      font-weight: bold;
-      color: #111827;
-      margin-bottom: 5px;
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+      letter-spacing: -1px;
+    }
+
+    .metric-card.highlight .metric-value {
+      color: #065f46;
     }
 
     .metric-label {
       font-size: 12px;
-      color: #6b7280;
+      color: #64748b;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
+      font-weight: 600;
     }
 
-    /* Info Grid */
+    /* ===================================
+       INFO GRID - BI STYLE
+       =================================== */
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 15px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
     }
 
     .info-item {
       display: flex;
       flex-direction: column;
-      padding: 15px;
-      background: #f9fafb;
-      border-radius: 8px;
-      border-left: 3px solid #10b981;
+      padding: 20px;
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-radius: 12px;
+      border-left: 4px solid #10b981;
+      transition: all 0.2s;
+    }
+
+    .info-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
 
     .info-label {
-      font-size: 12px;
-      color: #6b7280;
-      margin-bottom: 5px;
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 8px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.8px;
+      font-weight: 600;
     }
 
     .info-value {
-      font-size: 16px;
-      font-weight: 600;
-      color: #111827;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
     }
 
     .info-value.success {
-      color: #10b981;
+      color: #059669;
     }
 
     .info-value.warning {
-      color: #f59e0b;
+      color: #d97706;
     }
 
     .info-value.error {
-      color: #ef4444;
+      color: #dc2626;
     }
 
-    /* Badges */
+    /* ===================================
+       BADGES - MODERN DESIGN
+       =================================== */
     [class^="badge-"] {
       display: inline-block;
-      padding: 4px 12px;
-      border-radius: 12px;
+      padding: 6px 14px;
+      border-radius: 20px;
       font-size: 12px;
       font-weight: 600;
       text-transform: capitalize;
+      letter-spacing: 0.3px;
     }
 
     .badge-active, .badge-paid, .badge-aprobado, .badge-completed {
-      background: #d1fae5;
+      background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
       color: #065f46;
+      border: 1px solid #10b981;
     }
 
     .badge-pending, .badge-pendiente, .badge-processing {
-      background: #fef3c7;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
       color: #92400e;
+      border: 1px solid #f59e0b;
     }
 
     .badge-suspended, .badge-failed, .badge-rechazado {
-      background: #fee2e2;
+      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
       color: #991b1b;
+      border: 1px solid #ef4444;
     }
 
-    .badge-professional, .badge-enterprise, .badge-basic {
-      background: #dbeafe;
+    .badge-professional, .badge-enterprise, .badge-basic, .badge-custom {
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
       color: #1e40af;
+      border: 1px solid #3b82f6;
     }
 
-    /* Data Table */
+    /* ===================================
+       DATA TABLE - PROFESSIONAL BI
+       =================================== */
     .data-table {
       width: 100%;
-      border-collapse: collapse;
-      margin-top: 15px;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 20px;
       font-size: 13px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
 
     .data-table thead {
-      background: #f9fafb;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
     }
 
     .data-table th {
-      padding: 12px;
+      padding: 16px;
       text-align: left;
-      font-weight: 600;
-      color: #374151;
-      border-bottom: 2px solid #e5e7eb;
+      font-weight: 700;
+      color: #334155;
       text-transform: uppercase;
       font-size: 11px;
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    .data-table th:first-child {
+      border-top-left-radius: 12px;
+    }
+
+    .data-table th:last-child {
+      border-top-right-radius: 12px;
     }
 
     .data-table td {
-      padding: 12px;
-      border-bottom: 1px solid #f3f4f6;
-      color: #4b5563;
+      padding: 16px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #475569;
+      background: white;
+    }
+
+    .data-table tbody tr {
+      transition: all 0.2s;
     }
 
     .data-table tbody tr:hover {
-      background: #f9fafb;
+      background: #f8fafc;
+      transform: scale(1.01);
     }
 
-    /* Styled Lists */
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ===================================
+       STYLED LISTS - BI DESIGN
+       =================================== */
     .styled-list {
       list-style: none;
       padding: 0;
     }
 
     .styled-list li {
-      padding: 12px 15px;
-      margin-bottom: 8px;
-      border-radius: 8px;
+      padding: 16px 20px;
+      padding-left: 55px;
+      margin-bottom: 12px;
+      border-radius: 10px;
       position: relative;
-      padding-left: 40px;
+      font-size: 14px;
+      line-height: 1.6;
+      transition: all 0.2s;
     }
 
     .styled-list.success li {
-      background: #d1fae5;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
       color: #065f46;
+      border: 1px solid #a7f3d0;
     }
 
     .styled-list.success li:before {
       content: '✓';
       position: absolute;
-      left: 15px;
+      left: 20px;
+      width: 24px;
+      height: 24px;
+      background: #10b981;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: bold;
-      color: #10b981;
+      font-size: 14px;
     }
 
     .styled-list.warning li {
-      background: #fef3c7;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
       color: #92400e;
+      border: 1px solid #fde68a;
     }
 
     .styled-list.warning li:before {
       content: '⚠';
       position: absolute;
-      left: 15px;
-      font-weight: bold;
+      left: 20px;
+      font-size: 20px;
       color: #f59e0b;
     }
 
-    /* Trends Section */
+    /* ===================================
+       TRENDS SECTION - BI ANALYTICS
+       =================================== */
     .trends-section h4 {
-      color: #374151;
-      margin-bottom: 15px;
+      color: #1e293b;
+      margin-bottom: 20px;
       font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
     }
 
     .trend-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 15px;
-      margin-bottom: 8px;
-      border-radius: 8px;
+      gap: 15px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      transition: all 0.2s;
     }
 
     .trend-item.success {
-      background: #d1fae5;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
       color: #065f46;
+      border: 1px solid #a7f3d0;
     }
 
     .trend-item.warning {
-      background: #fef3c7;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
       color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .trend-item:hover {
+      transform: translateX(5px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
     .trend-icon {
-      font-size: 20px;
+      font-size: 24px;
+      flex-shrink: 0;
     }
 
-    /* Empty State */
+    /* ===================================
+       EMPTY STATE
+       =================================== */
     .empty-state {
       text-align: center;
-      padding: 40px;
-      color: #9ca3af;
+      padding: 60px 40px;
+      color: #94a3b8;
+      font-style: italic;
+      font-size: 14px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 2px dashed #cbd5e1;
+    }
+
+    /* ===================================
+       FOOTER - PROFESSIONAL
+       =================================== */
+    .report-footer {
+      margin-top: 60px;
+      padding: 30px 40px;
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-top: 3px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .footer-logo-small {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 15px;
+      opacity: 0.6;
+    }
+
+    .report-footer p {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .report-footer .confidential {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 11px;
+      color: #94a3b8;
       font-style: italic;
     }
 
-    /* Footer */
-    .report-footer {
-      margin-top: 50px;
-      padding-top: 20px;
-      border-top: 2px solid #e5e7eb;
-      text-align: center;
-      font-size: 12px;
-      color: #9ca3af;
-    }
-
-    /* Print Button */
+    /* ===================================
+       PRINT BUTTON - MODERN DESIGN
+       =================================== */
     .print-button {
       position: fixed;
-      top: 20px;
-      right: 20px;
-      background: #10b981;
+      top: 30px;
+      right: 30px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
       color: white;
       border: none;
-      padding: 12px 24px;
-      border-radius: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
       cursor: pointer;
-      font-weight: 600;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
       z-index: 1000;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .print-button:hover {
-      background: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.4);
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    }
+
+    .print-button:active {
+      transform: translateY(0);
     }
 
     @media print {
@@ -1214,65 +1530,104 @@ En JSON:
         display: none;
       }
     }
+
+    /* ===================================
+       RESPONSIVE ADJUSTMENTS
+       =================================== */
+    @media (max-width: 768px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-  <button onclick="window.print()" class="print-button no-print">🖨️ Imprimir / PDF</button>
+  <button onclick="window.print()" class="print-button no-print">
+    🖨️ Imprimir / Guardar como PDF
+  </button>
 
   <div class="report-container">
-    <!-- Header -->
+    <!-- Professional BI Header with Logo -->
     <div class="report-header">
-      <div class="logo-section">
-        <div class="logo">🏗️</div>
-        <div class="company-info">
-          <h1>ConstructIA</h1>
-          <p>Plataforma de Gestión Documental Inteligente</p>
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="logo-container">
+            <img src="${this.LOGO_PATH}" alt="ConstructIA Logo" class="logo-image" />
+          </div>
+          <div class="company-info">
+            <h1>${this.COMPANY_INFO.name}</h1>
+            <p>${this.COMPANY_INFO.tagline}</p>
+          </div>
         </div>
-      </div>
-      <div class="report-meta">
-        <p class="date">${reportData.date}</p>
-        <p>${reportData.generatedBy}</p>
+        <div class="report-meta">
+          <div>
+            <p class="report-meta-label">Fecha de Generación</p>
+            <p class="report-meta-value">${reportData.date}</p>
+          </div>
+          <div>
+            <p class="report-meta-label">Generado por</p>
+            <p class="report-meta-value">${reportData.generatedBy}</p>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Title -->
+    <!-- Title Section with BI Gradient -->
     <div class="report-title-section">
-      <h1 class="report-title">${reportData.title}</h1>
-      ${reportData.subtitle ? `<p class="report-subtitle">${reportData.subtitle}</p>` : ''}
+      <div class="title-content">
+        <h1 class="report-title">${reportData.title}</h1>
+        ${reportData.subtitle ? `<p class="report-subtitle">${reportData.subtitle}</p>` : ''}
+      </div>
     </div>
 
-    <!-- AI Insights -->
-    ${aiInsightsHtml}
+    <!-- Content Area -->
+    <div class="content-area">
+      <!-- AI Insights -->
+      ${aiInsightsHtml}
 
-    <!-- Summary -->
-    ${reportData.summary ? `
-      <div class="report-section">
-        <h2 class="section-title">Resumen Ejecutivo</h2>
-        <div class="section-content">
-          <p style="font-size: 15px; line-height: 1.8;">${reportData.summary}</p>
+      <!-- Summary -->
+      ${reportData.summary ? `
+        <div class="report-section">
+          <h2 class="section-title">
+            <span class="section-title-line"></span>
+            Resumen Ejecutivo
+          </h2>
+          <div class="section-content">
+            <p style="font-size: 15px; line-height: 1.9; color: #334155;">${reportData.summary}</p>
+          </div>
         </div>
-      </div>
-    ` : ''}
+      ` : ''}
 
-    <!-- Sections -->
-    ${sectionsHtml}
+      <!-- Report Sections -->
+      ${sectionsHtml}
 
-    <!-- Recommendations -->
-    ${recommendationsHtml}
+      <!-- Recommendations -->
+      ${recommendationsHtml}
+    </div>
 
-    <!-- Footer -->
+    <!-- Professional Footer -->
     <div class="report-footer">
-      <p>Reporte generado automáticamente por ConstructIA</p>
-      <p>© ${new Date().getFullYear()} ConstructIA - Todos los derechos reservados</p>
-      <p style="margin-top: 10px; font-size: 11px;">
-        Este documento contiene información confidencial. Su distribución sin autorización está prohibida.
+      <div class="footer-logo-small">
+        <img src="${this.LOGO_PATH}" alt="ConstructIA" style="width: 100%; height: 100%; object-fit: contain; opacity: 0.5;" />
+      </div>
+      <p><strong>${this.COMPANY_INFO.name}</strong></p>
+      <p>${this.COMPANY_INFO.address}</p>
+      <p>CIF: ${this.COMPANY_INFO.tax_id} | Tel: ${this.COMPANY_INFO.phone} | Email: ${this.COMPANY_INFO.email}</p>
+      <p class="confidential">
+        🔒 Este documento contiene información confidencial y está destinado únicamente para uso interno de ${this.COMPANY_INFO.name}.<br>
+        Su distribución, reproducción o divulgación sin autorización expresa está estrictamente prohibida.<br>
+        © ${new Date().getFullYear()} ${this.COMPANY_INFO.name} - Todos los derechos reservados
       </p>
     </div>
   </div>
 
   <script>
-    // Auto-print functionality can be added here if needed
-    console.log('✅ Reporte generado correctamente');
+    console.log('✅ Reporte BI generado correctamente por ConstructIA');
+    console.log('📊 Datos actualizados al:', '${reportData.date}');
   </script>
 </body>
 </html>
