@@ -542,6 +542,56 @@ export default function FinancialReport() {
           </div>
         </div>
       )}
+
+      {/* Report Preview Modal */}
+      {showReportModal && reportHTML && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg w-full max-w-6xl h-[90vh] flex flex-col">
+            <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+              <h3 className="text-lg font-bold text-gray-900">
+                Vista Previa del Reporte A4
+              </h3>
+              <div className="flex gap-2">
+                <button
+                  onClick={downloadReportAsHTML}
+                  className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                >
+                  <FileDown className="w-4 h-4" />
+                  Descargar HTML
+                </button>
+                <button
+                  onClick={() => {
+                    const printWindow = window.open('', '_blank');
+                    if (printWindow) {
+                      printWindow.document.write(reportHTML);
+                      printWindow.document.close();
+                      printWindow.focus();
+                      setTimeout(() => printWindow.print(), 500);
+                    }
+                  }}
+                  className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700"
+                >
+                  <Printer className="w-4 h-4" />
+                  Imprimir/PDF
+                </button>
+                <button
+                  onClick={() => setShowReportModal(false)}
+                  className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200"
+                >
+                  Cerrar
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 overflow-auto p-4">
+              <iframe
+                srcDoc={reportHTML}
+                className="w-full h-full border-0 bg-white"
+                title="Report Preview"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
