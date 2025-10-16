@@ -624,6 +624,18 @@ export default function DocumentUpload() {
       return;
     }
 
+    // CRITICAL: Block file selection if no CAE credentials configured
+    if (!hasCaeCredentials) {
+      alert(
+        '⚠️ CONFIGURACIÓN OBLIGATORIA\n\n' +
+        'Debe configurar al menos una credencial de plataforma CAE antes de seleccionar archivos.\n\n' +
+        'Haga clic en "Configurar Credenciales Ahora" para continuar.'
+      );
+      event.target.value = '';
+      setShowCredentialsModal(true);
+      return;
+    }
+
     const files = Array.from(event.target.files || []);
     const newFiles: SelectedFile[] = files.map(file => ({
       file,
