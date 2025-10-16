@@ -1177,6 +1177,7 @@ export default function DocumentUpload() {
                 onClick={handleUpload}
                 disabled={
                   isSuspended ||
+                  !hasCaeCredentials ||
                   !selectedEmpresa ||
                   !selectedObra ||
                   !selectedCategory ||
@@ -1185,7 +1186,13 @@ export default function DocumentUpload() {
                   uploading
                 }
                 className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center"
-                title={isSuspended ? 'Cuenta suspendida - No puede subir documentos' : ''}
+                title={
+                  isSuspended 
+                    ? 'Cuenta suspendida - No puede subir documentos' 
+                    : !hasCaeCredentials
+                    ? 'Configure credenciales CAE primero'
+                    : ''
+                }
               >
                 {uploading ? (
                   <>
@@ -1196,6 +1203,11 @@ export default function DocumentUpload() {
                   <>
                     <AlertCircle className="w-5 h-5 mr-2" />
                     Cuenta Suspendida
+                  </>
+                ) : !hasCaeCredentials ? (
+                  <>
+                    <Lock className="w-5 h-5 mr-2" />
+                    Bloqueado - Configure Credenciales
                   </>
                 ) : (
                   <>
