@@ -872,11 +872,11 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
                                     <td>${client.company_name}</td>
                                     <td>${formatBytes(client.storage_used)}</td>
                                     <td>
-                                        <div style="display: flex; align-items: center; width: 100%;">
-                                            <div style="flex: 1; height: 20px; background: #e5e7eb; border-radius: 8px; overflow: hidden; margin-right: 15px; min-width: 150px; max-width: 250px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);">
+                                        <div style="display: flex; align-items: center; width: 100%; gap: 10px;">
+                                            <div style="width: 120px; height: 18px; background: #e5e7eb; border-radius: 8px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);">
                                                 <div style="height: 100%; width: ${Math.min(client.storage_percentage, 100)}%; background: ${client.storage_percentage > 80 ? '#ef4444' : client.storage_percentage > 60 ? '#f59e0b' : '#10b981'}; border-radius: 8px; transition: width 0.3s ease; box-shadow: 0 1px 2px rgba(0,0,0,0.1);"></div>
                                             </div>
-                                            <span style="font-size: 13px; font-weight: 700; min-width: 50px; color: ${client.storage_percentage > 80 ? '#dc2626' : client.storage_percentage > 60 ? '#d97706' : '#059669'};">${client.storage_percentage.toFixed(1)}%</span>
+                                            <span style="font-size: 12px; font-weight: 700; color: ${client.storage_percentage > 80 ? '#dc2626' : client.storage_percentage > 60 ? '#d97706' : '#059669'}; white-space: nowrap;">${client.storage_percentage.toFixed(1)}%</span>
                                         </div>
                                     </td>
                                 </tr>
