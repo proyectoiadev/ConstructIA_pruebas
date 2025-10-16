@@ -938,68 +938,72 @@ export default function ManualManagement() {
                                     </span>
                                   </div>
                                 </td>
-                        <td className="py-3 px-4">
-                          <div className="flex items-center gap-1">
-                            <button
-                              onClick={() => handleViewDocument(doc.id, doc.original_name)}
-                              className="p-1 text-gray-400 hover:text-blue-600 transition-colors"
-                              title="Ver documento en nueva pestaña"
-                            >
-                              <Eye className="w-4 h-4" />
-                            </button>
-                            <button
-                              onClick={() => handleDownloadDocument(doc.id, doc.original_name)}
-                              className="p-1 text-gray-400 hover:text-blue-600 transition-colors"
-                              title="Descargar documento"
-                            >
-                              <Download className="w-4 h-4" />
-                            </button>
-                            
-                            {doc.status === 'pending' && (
-                              <button
-                                onClick={() => handleUpdateDocumentStatus(doc.id, 'uploading', doc.platform_target)}
-                                className="p-1 text-gray-400 hover:text-blue-600 transition-colors"
-                                title="Marcar como subiendo"
-                              >
-                                <Upload className="w-4 h-4" />
-                              </button>
-                            )}
-                            
-                            {doc.status === 'uploading' && (
-                              <button
-                                onClick={() => handleUpdateDocumentStatus(doc.id, 'uploaded', doc.platform_target)}
-                                className="p-1 text-gray-400 hover:text-green-600 transition-colors"
-                                title="Marcar como subido"
-                              >
-                                <CheckCircle className="w-4 h-4" />
-                              </button>
-                            )}
-                            
-                            {doc.status === 'uploaded' && (
-                              <button
-                                onClick={() => {
-                                  if (confirm('⚠️ ATENCIÓN: Al marcar como validado, el archivo será ELIMINADO permanentemente de la base de datos.\n\n¿Confirmas que el documento ha sido subido correctamente a la plataforma externa y deseas eliminarlo?')) {
-                                    handleUpdateDocumentStatus(doc.id, 'validated', doc.platform_target);
-                                  }
-                                }}
-                                className="p-1 text-gray-400 hover:text-emerald-600 transition-colors"
-                                title="Marcar como validado (ELIMINARÁ el archivo)"
-                              >
-                                <Target className="w-4 h-4" />
-                              </button>
-                            )}
-                            
-                            <button
-                              onClick={() => handleUpdateDocumentStatus(doc.id, 'error', doc.platform_target)}
-                              className="p-1 text-gray-400 hover:text-red-600 transition-colors"
-                              title="Marcar como error"
-                            >
-                              <XCircle className="w-4 h-4" />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
+                                <td className="py-3 px-4">
+                                  <div className="flex items-center gap-1">
+                                    <button
+                                      onClick={() => handleViewDocument(doc.id, doc.original_name)}
+                                      className="p-1 text-gray-400 hover:text-blue-600 transition-colors"
+                                      title="Ver documento en nueva pestaña"
+                                    >
+                                      <Eye className="w-4 h-4" />
+                                    </button>
+                                    <button
+                                      onClick={() => handleDownloadDocument(doc.id, doc.original_name)}
+                                      className="p-1 text-gray-400 hover:text-blue-600 transition-colors"
+                                      title="Descargar documento"
+                                    >
+                                      <Download className="w-4 h-4" />
+                                    </button>
+                                    
+                                    {doc.status === 'pending' && (
+                                      <button
+                                        onClick={() => handleUpdateDocumentStatus(doc.id, 'uploading', doc.platform_target)}
+                                        className="p-1 text-gray-400 hover:text-blue-600 transition-colors"
+                                        title="Marcar como subiendo"
+                                      >
+                                        <Upload className="w-4 h-4" />
+                                      </button>
+                                    )}
+                                    
+                                    {doc.status === 'uploading' && (
+                                      <button
+                                        onClick={() => handleUpdateDocumentStatus(doc.id, 'uploaded', doc.platform_target)}
+                                        className="p-1 text-gray-400 hover:text-green-600 transition-colors"
+                                        title="Marcar como subido"
+                                      >
+                                        <CheckCircle className="w-4 h-4" />
+                                      </button>
+                                    )}
+                                    
+                                    {doc.status === 'uploaded' && (
+                                      <button
+                                        onClick={() => {
+                                          if (confirm('⚠️ ATENCIÓN: Al marcar como validado, el archivo será ELIMINADO permanentemente de la base de datos.\n\n¿Confirmas que el documento ha sido subido correctamente a la plataforma externa y deseas eliminarlo?')) {
+                                            handleUpdateDocumentStatus(doc.id, 'validated', doc.platform_target);
+                                          }
+                                        }}
+                                        className="p-1 text-gray-400 hover:text-emerald-600 transition-colors"
+                                        title="Marcar como validado (ELIMINARÁ el archivo)"
+                                      >
+                                        <Target className="w-4 h-4" />
+                                      </button>
+                                    )}
+                                    
+                                    <button
+                                      onClick={() => handleUpdateDocumentStatus(doc.id, 'error', doc.platform_target)}
+                                      className="p-1 text-gray-400 hover:text-red-600 transition-colors"
+                                      title="Marcar como error"
+                                    >
+                                      <XCircle className="w-4 h-4" />
+                                    </button>
+                                  </div>
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </React.Fragment>
+                      ));
+                    })()}
                   </tbody>
                 </table>
               </div>
