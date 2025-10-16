@@ -96,7 +96,7 @@ async function initializeSystem() {
     const { error: profileError } = await supabase
       .from('users')
       .upsert({
-        id: adminAuthUser.id,
+        id: adminAuthUserId,
         tenant_id: DEV_TENANT_ID,
         email: 'admin@constructia.com',
         name: 'SuperAdmin',
