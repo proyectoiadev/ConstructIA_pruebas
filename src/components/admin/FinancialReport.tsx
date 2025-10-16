@@ -16,10 +16,14 @@ import {
   BarChart3,
   PieChart,
   ArrowUp,
-  ArrowDown
+  ArrowDown,
+  Printer,
+  FileDown,
+  Eye
 } from 'lucide-react';
 import { getAllReceipts, getAllClients, calculateDynamicKPIs } from '../../lib/supabase';
 import { RecurringReceiptsService } from '../../lib/recurring-receipts-service';
+import { ReportGeneratorService } from '../../lib/report-generator-service';
 
 interface FinancialMetrics {
   totalRevenue: number;
