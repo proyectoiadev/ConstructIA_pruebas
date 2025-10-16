@@ -264,7 +264,7 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
           report_type: 'client_analysis',
           total_clients: clientsWithRealStorage.length,
           active_clients: reportData.activeClients,
-          total_documents: allDocuments.length,
+          total_documents: totalDocumentsCount,
           total_storage_used: totalStorageUsed,
           ai_insights_generated: aiInsights.length,
           recommendations_provided: recommendations.length
