@@ -871,7 +871,7 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
                                 <tr>
                                     <td>${client.company_name}</td>
                                     <td>${formatBytes(client.storage_used)}</td>
-                                    <td>
+                                    <td style="min-width: 180px;">
                                         <div style="display: flex; align-items: center; width: 100%; gap: 10px;">
                                             <div style="width: 120px; height: 18px; background: #e5e7eb; border-radius: 8px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);">
                                                 <div style="height: 100%; width: ${Math.min(client.storage_percentage, 100)}%; background: ${client.storage_percentage > 80 ? '#ef4444' : client.storage_percentage > 60 ? '#f59e0b' : '#10b981'}; border-radius: 8px; transition: width 0.3s ease; box-shadow: 0 1px 2px rgba(0,0,0,0.1);"></div>
