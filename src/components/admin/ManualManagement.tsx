@@ -749,32 +749,6 @@ export default function ManualManagement() {
                       <th className="text-left py-3 px-4 font-medium text-gray-900">Prioridad</th>
                       <th className="text-left py-3 px-4 font-medium text-gray-900">Estado</th>
                       <th className="text-left py-3 px-4 font-medium text-gray-900">Plataforma</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-900">Fecha</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-900">Acciones</th>
-                    </tr>
-                  </thead>
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead className="bg-gray-50 border-b border-gray-200">
-                    <tr>
-                      <th className="text-left py-3 px-4">
-                        <input
-                          type="checkbox"
-                          checked={filteredDocuments.length > 0 && filteredDocuments.every(doc => selectedDocuments.includes(doc.id))}
-                          onChange={() => handleSelectAll(filteredDocuments)}
-                          className="rounded text-purple-600"
-                        />
-                      </th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-900">Pos.</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-900">Documento</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-900">Cliente</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-900">Empresa</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-900">Proyecto</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-900">Tipo</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-900">Tamaño</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-900">Prioridad</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-900">Estado</th>
-                      <th className="text-left py-3 px-4 font-medium text-gray-900">Plataforma</th>
                       <th className="text-left py-3 px-4 font-medium text-gray-900">Tiempo en Cola</th>
                       <th className="text-left py-3 px-4 font-medium text-gray-900">Acciones</th>
                     </tr>
