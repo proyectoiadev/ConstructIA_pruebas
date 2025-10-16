@@ -221,6 +221,8 @@ export default function ManualManagement() {
         message: 'Debes seleccionar al menos un documento para procesar.',
         type: 'warning',
         emoji: '📋',
+        confirmText: 'Entendido',
+        cancelText: '',
         onConfirm: () => {}
       });
       return;
