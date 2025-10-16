@@ -588,6 +588,7 @@ export default function DocumentUpload() {
       if (error) {
         console.error('❌ [DocumentUpload] Error checking CAE credentials:', error);
         setHasCaeCredentials(false);
+        setConfiguredPlatforms([]);
         return;
       }
 
@@ -609,11 +610,22 @@ export default function DocumentUpload() {
       const hasCredentials = validCredentials.length > 0;
       setHasCaeCredentials(hasCredentials);
 
+      // CRITICAL: Track which specific platforms have credentials
+      const platformsWithCredentials = validCredentials.map(c => c.platform_type);
+      setConfiguredPlatforms(platformsWithCredentials);
+
+      // CRITICAL: Auto-select the first configured platform
+      if (platformsWithCredentials.length > 0 && !platformsWithCredentials.includes(selectedPlatform)) {
+        console.log('🔄 [DocumentUpload] Auto-selecting first configured platform:', platformsWithCredentials[0]);
+        setSelectedPlatform(platformsWithCredentials[0]);
+      }
+
       console.log(`${hasCredentials ? '✅' : '❌'} [DocumentUpload] CAE credentials check:`,
-        hasCredentials ? `PASS (${validCredentials.length} platform(s))` : 'FAIL');
+        hasCredentials ? `PASS (${validCredentials.length} platform(s): ${platformsWithCredentials.join(', ')})` : 'FAIL');
     } catch (error) {
       console.error('❌ [DocumentUpload] Error checking CAE credentials:', error);
       setHasCaeCredentials(false);
+      setConfiguredPlatforms([]);
     } finally {
       setCheckingCredentials(false);
     }
