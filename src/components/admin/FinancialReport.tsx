@@ -45,6 +45,9 @@ export default function FinancialReport() {
   const [selectedPeriod, setSelectedPeriod] = useState<'month' | 'quarter' | 'year'>('month');
   const [showRecurringModal, setShowRecurringModal] = useState(false);
   const [generatingReceipts, setGeneratingReceipts] = useState(false);
+  const [reportHTML, setReportHTML] = useState<string | null>(null);
+  const [showReportModal, setShowReportModal] = useState(false);
+  const [generatingReport, setGeneratingReport] = useState(false);
 
   useEffect(() => {
     loadFinancialData();
