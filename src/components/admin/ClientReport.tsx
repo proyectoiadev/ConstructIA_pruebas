@@ -874,11 +874,10 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
                                     <td>${formatBytes(client.storage_used)}</td>
                                     <td>
                                         <div style="display: flex; align-items: center;">
-                                            <div class="storage-bar" style="width: 40px; height: 6px; margin-right: 8px;">
-                                                <div class="storage-fill ${client.storage_percentage > 80 ? 'storage-high' : client.storage_percentage > 60 ? 'storage-medium' : 'storage-low'}" 
-                                                     style="width: ${Math.min(client.storage_percentage, 100)}%"></div>
+                                            <div style="flex: 1; height: 12px; background: #e5e7eb; border-radius: 6px; overflow: hidden; margin-right: 12px; min-width: 100px;">
+                                                <div style="height: 100%; width: ${Math.min(client.storage_percentage, 100)}%; background: ${client.storage_percentage > 80 ? '#ef4444' : client.storage_percentage > 60 ? '#f59e0b' : '#10b981'}; border-radius: 6px; transition: width 0.3s ease;"></div>
                                             </div>
-                                            <span style="font-size: 10px;">${client.storage_percentage.toFixed(1)}%</span>
+                                            <span style="font-size: 11px; font-weight: 600; min-width: 40px;">${client.storage_percentage.toFixed(1)}%</span>
                                         </div>
                                     </td>
                                 </tr>
