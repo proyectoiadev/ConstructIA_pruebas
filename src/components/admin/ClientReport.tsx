@@ -243,7 +243,7 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
         totalStorageLimit,
         avgStorageUsage,
         highStorageClients: highStorageClients.length,
-        totalDocuments: allDocuments.length,
+        totalDocuments: totalDocumentsCount,
         growthTrend,
         aiInsights,
         recommendations,
