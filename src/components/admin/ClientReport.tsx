@@ -803,9 +803,8 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
                             <span>Uso Global:</span>
                             <span><strong>${formatBytes(reportData.totalStorageUsed || 0)} / ${formatBytes(reportData.totalStorageLimit || 0)}</strong></span>
                         </div>
-                        <div class="storage-bar">
-                            <div class="storage-fill ${(reportData.avgStorageUsage || 0) > 80 ? 'storage-high' : (reportData.avgStorageUsage || 0) > 60 ? 'storage-medium' : 'storage-low'}" 
-                                 style="width: ${Math.min(reportData.avgStorageUsage || 0, 100)}%"></div>
+                        <div style="width: 100%; height: 12px; background: #e5e7eb; border-radius: 6px; overflow: hidden;">
+                            <div style="height: 100%; width: ${Math.min(reportData.avgStorageUsage || 0, 100)}%; background: ${(reportData.avgStorageUsage || 0) > 80 ? '#ef4444' : (reportData.avgStorageUsage || 0) > 60 ? '#f59e0b' : '#10b981'}; border-radius: 6px; transition: width 0.3s ease;"></div>
                         </div>
                         <div style="text-align: center; font-size: 11px; color: #6b7280; margin-top: 5px;">
                             ${(reportData.avgStorageUsage || 0).toFixed(1)}% utilizado
