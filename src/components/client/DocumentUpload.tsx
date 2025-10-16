@@ -516,6 +516,7 @@ export default function DocumentUpload() {
   const [hasCaeCredentials, setHasCaeCredentials] = useState<boolean>(false);
   const [checkingCredentials, setCheckingCredentials] = useState<boolean>(true);
   const [showCredentialsModal, setShowCredentialsModal] = useState<boolean>(false);
+  const [configuredPlatforms, setConfiguredPlatforms] = useState<string[]>([]); // Track which platforms have credentials
 
   const platformOptions: PlatformOption[] = [
     {
