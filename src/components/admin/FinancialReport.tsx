@@ -365,6 +365,90 @@ export default function FinancialReport() {
         </div>
       )}
 
+      {/* Reportes Imprimibles A4 con IA */}
+      <div className="bg-gradient-to-br from-blue-50 to-purple-50 p-6 rounded-lg shadow-sm border border-blue-200">
+        <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+          <Printer className="w-5 h-5 text-blue-600" />
+          Reportes Profesionales A4 con Análisis de IA
+        </h3>
+        <p className="text-sm text-gray-600 mb-6">
+          Genera reportes imprimibles en formato A4 con análisis automático de IA, gráficos profesionales y diseño BI. 
+          Perfectos para presentaciones ejecutivas e informes de gestión.
+        </p>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* Reporte Financiero */}
+          <div className="bg-white p-6 rounded-lg border-2 border-blue-200 hover:border-blue-400 transition-all cursor-pointer"
+               onClick={handleGenerateFinancialReport}>
+            <div className="flex items-center gap-3 mb-3">
+              <div className="p-3 bg-blue-100 rounded-lg">
+                <DollarSign className="w-6 h-6 text-blue-600" />
+              </div>
+              <h4 className="font-semibold text-gray-900">Reporte Financiero</h4>
+            </div>
+            <p className="text-sm text-gray-600 mb-4">
+              Análisis completo de ingresos, MRR, facturación y tendencias con insights de IA.
+            </p>
+            <button
+              disabled={generatingReport}
+              className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 text-sm font-medium"
+            >
+              {generatingReport ? 'Generando con IA...' : 'Generar Reporte'}
+            </button>
+          </div>
+
+          {/* Reporte de Plataforma */}
+          <div className="bg-white p-6 rounded-lg border-2 border-purple-200 hover:border-purple-400 transition-all cursor-pointer"
+               onClick={handleGeneratePlatformReport}>
+            <div className="flex items-center gap-3 mb-3">
+              <div className="p-3 bg-purple-100 rounded-lg">
+                <BarChart3 className="w-6 h-6 text-purple-600" />
+              </div>
+              <h4 className="font-semibold text-gray-900">Reporte de Plataforma</h4>
+            </div>
+            <p className="text-sm text-gray-600 mb-4">
+              KPIs generales, análisis de clientes, fortalezas y áreas de mejora con IA.
+            </p>
+            <button
+              disabled={generatingReport}
+              className="w-full px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 disabled:opacity-50 text-sm font-medium"
+            >
+              {generatingReport ? 'Generando con IA...' : 'Generar Reporte'}
+            </button>
+          </div>
+
+          {/* Reportes por Cliente */}
+          <div className="bg-white p-6 rounded-lg border-2 border-emerald-200">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="p-3 bg-emerald-100 rounded-lg">
+                <Users className="w-6 h-6 text-emerald-600" />
+              </div>
+              <h4 className="font-semibold text-gray-900">Reportes por Cliente</h4>
+            </div>
+            <p className="text-sm text-gray-600 mb-4">
+              Selecciona un cliente para generar su reporte individual con métricas y análisis de IA.
+            </p>
+            <select
+              onChange={(e) => {
+                if (e.target.value) {
+                  handleGenerateClientReport(e.target.value);
+                  e.target.value = ''; // Reset select
+                }
+              }}
+              disabled={generatingReport || clients.length === 0}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 disabled:opacity-50 text-sm"
+            >
+              <option value="">Seleccionar cliente...</option>
+              {clients.map(client => (
+                <option key={client.id} value={client.id}>
+                  {client.company_name} - {client.subscription_plan}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </div>
+
       {/* Generation Stats */}
       {generationStats && (
         <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
