@@ -160,6 +160,72 @@ export default function FinancialReport() {
     }
   };
 
+  const handleGenerateFinancialReport = async () => {
+    try {
+      setGeneratingReport(true);
+      console.log('📊 Generating financial report with AI...');
+      
+      const html = await ReportGeneratorService.generateFinancialReport();
+      setReportHTML(html);
+      setShowReportModal(true);
+      
+      console.log('✅ Report generated successfully');
+    } catch (error) {
+      console.error('Error generating report:', error);
+      alert(`Error al generar reporte: ${error instanceof Error ? error.message : 'Error desconocido'}`);
+    } finally {
+      setGeneratingReport(false);
+    }
+  };
+
+  const handleGeneratePlatformReport = async () => {
+    try {
+      setGeneratingReport(true);
+      console.log('📊 Generating platform report with AI...');
+      
+      const html = await ReportGeneratorService.generatePlatformReport();
+      setReportHTML(html);
+      setShowReportModal(true);
+      
+      console.log('✅ Report generated successfully');
+    } catch (error) {
+      console.error('Error generating report:', error);
+      alert(`Error al generar reporte: ${error instanceof Error ? error.message : 'Error desconocido'}`);
+    } finally {
+      setGeneratingReport(false);
+    }
+  };
+
+  const handleGenerateClientReport = async (clientId: string) => {
+    try {
+      setGeneratingReport(true);
+      console.log('📊 Generating client report with AI for:', clientId);
+      
+      const html = await ReportGeneratorService.generateClientReport(clientId);
+      setReportHTML(html);
+      setShowReportModal(true);
+      
+      console.log('✅ Report generated successfully');
+    } catch (error) {
+      console.error('Error generating report:', error);
+      alert(`Error al generar reporte: ${error instanceof Error ? error.message : 'Error desconocido'}`);
+    } finally {
+      setGeneratingReport(false);
+    }
+  };
+
+  const downloadReportAsHTML = () => {
+    if (!reportHTML) return;
+    
+    const blob = new Blob([reportHTML], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `reporte-constructia-${new Date().toISOString().slice(0, 10)}.html`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const exportToCSV = () => {
     const csv = [
       ['Número', 'Cliente', 'Fecha', 'Monto', 'Estado', 'Plan', 'Método de Pago'].join(','),
