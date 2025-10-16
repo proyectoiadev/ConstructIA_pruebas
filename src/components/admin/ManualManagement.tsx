@@ -778,17 +778,37 @@ export default function ManualManagement() {
                                   </span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                  {groupedByDate[date].some(doc => {
-                                    const hoursInQueue = (Date.now() - new Date(doc.created_at).getTime()) / (1000 * 60 * 60);
-                                    return hoursInQueue > 4 && doc.status === 'pending';
-                                  }) && (
-                                    <div className="flex items-center gap-2 bg-red-100 border border-red-400 px-3 py-1 rounded-full">
-                                      <AlertTriangle className="w-4 h-4 text-red-600" />
-                                      <span className="text-xs font-bold text-red-700">
-                                        ⚠️ Documentos pendientes +4h
-                                      </span>
-                                    </div>
-                                  )}
+                                  {(() => {
+                                    // Count overdue documents for this date
+                                    const overdueCount = groupedByDate[date].filter(doc => {
+                                      const hoursInQueue = (Date.now() - new Date(doc.created_at).getTime()) / (1000 * 60 * 60);
+                                      return hoursInQueue > 4 && doc.status === 'pending';
+                                    }).length;
+
+                                    const hasOverdue = overdueCount > 0;
+
+                                    // ALWAYS show the badge, but style it differently
+                                    return (
+                                      <div className={`flex items-center gap-2 px-3 py-1 rounded-full border-2 ${
+                                        hasOverdue 
+                                          ? 'bg-red-100 border-red-500 animate-pulse' 
+                                          : 'bg-gray-100 border-gray-300'
+                                      }`}>
+                                        <AlertTriangle className={`w-4 h-4 ${
+                                          hasOverdue ? 'text-red-600' : 'text-gray-400'
+                                        }`} />
+                                        <span className={`text-xs font-bold ${
+                                          hasOverdue ? 'text-red-700' : 'text-gray-500'
+                                        }`}>
+                                          {hasOverdue ? (
+                                            <>🚨 {overdueCount} pendiente{overdueCount > 1 ? 's' : ''} +4h</>
+                                          ) : (
+                                            <>✓ Sin retrasos (+4h)</>
+                                          )}
+                                        </span>
+                                      </div>
+                                    );
+                                  })()}
                                 </div>
                               </div>
                             </td>
