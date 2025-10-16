@@ -782,33 +782,54 @@ export default function DocumentUpload() {
     event.target.value = ''; // Reset input
   };
 
-  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+  const handleDrop = async (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
 
     // Block file drop if account is suspended
     if (isSuspended) {
-      alert('Cuenta suspendida: No puede subir documentos. Contacte con la administración de ConstructIA.');
+      showAlert(
+        'No puede subir documentos mientras su cuenta esté suspendida.',
+        'Cuenta Suspendida',
+        'warning',
+        '🚫'
+      );
       return;
     }
 
     // CRITICAL: Block file drop if no CAE credentials configured
     if (!hasCaeCredentials) {
-      alert(
-        '⚠️ CONFIGURACIÓN OBLIGATORIA\n\n' +
-        'Debe configurar al menos una credencial de plataforma CAE antes de subir archivos.\n\n' +
-        'Haga clic en "Configurar Credenciales Ahora" para continuar.'
+      showAlert(
+        'Debe configurar al menos una credencial de plataforma CAE antes de subir archivos.',
+        'Configuración Obligatoria',
+        'warning',
+        '⚠️'
       );
       setShowCredentialsModal(true);
       return;
     }
 
     const files = Array.from(event.dataTransfer.files);
-    const newFiles: SelectedFile[] = files.map(file => ({
-      file,
-      id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
-    }));
+    
+    // CRITICAL: Check for duplicates
+    const { duplicates, unique } = await checkForDuplicates(files);
 
-    setSelectedFiles(prev => [...prev, ...newFiles]);
+    if (duplicates.length > 0) {
+      showAlert(
+        `Se detectaron ${duplicates.length} archivo(s) duplicado(s) que no se agregarán.\n\nArchivos duplicados:\n${duplicates.map(f => `• ${f.name}`).join('\n')}`,
+        'Archivos Duplicados',
+        'warning',
+        '⚠️'
+      );
+    }
+
+    if (unique.length > 0) {
+      const newFiles: SelectedFile[] = unique.map(file => ({
+        file,
+        id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
+      }));
+
+      setSelectedFiles(prev => [...prev, ...newFiles]);
+    }
   };
 
   const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
