@@ -721,20 +721,26 @@ export default function DocumentUpload() {
     }
   };
 
-  const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileSelect = async (event: React.ChangeEvent<HTMLInputElement>) => {
     // Block file selection if account is suspended
     if (isSuspended) {
-      alert('Cuenta suspendida: No puede subir documentos. Contacte con la administración de ConstructIA.');
+      showAlert(
+        'No puede subir documentos mientras su cuenta esté suspendida. Contacte con la administración de ConstructIA.',
+        'Cuenta Suspendida',
+        'warning',
+        '🚫'
+      );
       event.target.value = '';
       return;
     }
 
     // CRITICAL: Block file selection if no CAE credentials configured
     if (!hasCaeCredentials) {
-      alert(
-        '⚠️ CONFIGURACIÓN OBLIGATORIA\n\n' +
-        'Debe configurar al menos una credencial de plataforma CAE antes de seleccionar archivos.\n\n' +
-        'Haga clic en "Configurar Credenciales Ahora" para continuar.'
+      showAlert(
+        'Debe configurar al menos una credencial de plataforma CAE antes de seleccionar archivos.\n\nHaga clic en "Configurar Credenciales Ahora" para continuar.',
+        'Configuración Obligatoria',
+        'warning',
+        '⚠️'
       );
       event.target.value = '';
       setShowCredentialsModal(true);
@@ -742,12 +748,38 @@ export default function DocumentUpload() {
     }
 
     const files = Array.from(event.target.files || []);
-    const newFiles: SelectedFile[] = files.map(file => ({
-      file,
-      id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
-    }));
+    
+    // CRITICAL: Check for duplicates
+    const { duplicates, unique } = await checkForDuplicates(files);
 
-    setSelectedFiles(prev => [...prev, ...newFiles]);
+    if (duplicates.length > 0) {
+      showAlert(
+        `Se detectaron ${duplicates.length} archivo(s) duplicado(s). Los duplicados no se agregarán para prevenir errores en las plataformas.\n\nArchivos duplicados:\n${duplicates.map(f => `• ${f.name}`).join('\n')}`,
+        'Archivos Duplicados Detectados',
+        'warning',
+        '⚠️'
+      );
+    }
+
+    if (unique.length > 0) {
+      const newFiles: SelectedFile[] = unique.map(file => ({
+        file,
+        id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
+      }));
+
+      setSelectedFiles(prev => [...prev, ...newFiles]);
+      
+      if (duplicates.length > 0) {
+        showAlert(
+          `${unique.length} archivo(s) nuevo(s) agregado(s). ${duplicates.length} duplicado(s) omitido(s).`,
+          'Archivos Agregados',
+          'success',
+          '✅'
+        );
+      }
+    }
+
+    event.target.value = ''; // Reset input
   };
 
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
