@@ -47,15 +47,29 @@ async function initializeSystem() {
     }
 
     // STEP 2: Get or use existing admin user ID
-    const { data: authUsers } = await supabase.auth.admin.listUsers();
-    const adminAuthUser = authUsers?.users.find(u => u.email === 'admin@constructia.com');
+    let adminAuthUserId = null;
     
-    if (!adminAuthUser) {
-      console.error('   ❌ Could not find admin user after creation');
-      throw new Error('Admin user not found');
+    if (authUser && authUser.user) {
+      adminAuthUserId = authUser.user.id;
+      console.log('   ✅ Using newly created user ID:', adminAuthUserId);
+    } else {
+      // User already exists, try to get from users table
+      console.log('   ℹ️ User already exists, fetching from database...');
+      const { data: existingUsers } = await supabase
+        .from('users')
+        .select('id, email')
+        .eq('email', 'admin@constructia.com')
+        .eq('role', 'SuperAdmin')
+        .limit(1);
+      
+      if (existingUsers && existingUsers.length > 0) {
+        adminAuthUserId = existingUsers[0].id;
+        console.log('   ✅ Found existing admin user ID:', adminAuthUserId);
+      } else {
+        console.error('   ❌ Could not find admin user');
+        throw new Error('Admin user not found');
+      }
     }
-
-    console.log('   ✅ Admin auth user ID:', adminAuthUser.id);
 
     // STEP 3: Ensure DEV_TENANT exists
     console.log('\n2️⃣ Creating dev tenant...');
