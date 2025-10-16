@@ -21,6 +21,60 @@ const Documents: React.FC = () => {
     loadClientDocuments();
   }, [user?.tenant_id]);
 
+  // CRITICAL: Real-time subscription for document updates
+  useEffect(() => {
+    if (!user?.tenant_id) return;
+
+    console.log('🔄 [ClientDocuments] Setting up real-time subscription for tenant:', user.tenant_id);
+
+    // Subscribe to changes in manual_upload_queue for this tenant
+    const queueChannel = supabaseServiceClient
+      .channel(`queue-changes-${user.tenant_id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'manual_upload_queue',
+          filter: `tenant_id=eq.${user.tenant_id}`
+        },
+        (payload) => {
+          console.log('📡 [ClientDocuments] Queue update received:', payload.eventType, payload.new);
+          // Reload documents when queue changes
+          loadClientDocuments();
+        }
+      )
+      .subscribe();
+
+    // Subscribe to changes in documentos table for this tenant
+    const docsChannel = supabaseServiceClient
+      .channel(`docs-changes-${user.tenant_id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'documentos',
+          filter: `tenant_id=eq.${user.tenant_id}`
+        },
+        (payload) => {
+          console.log('📡 [ClientDocuments] Documento update received:', payload.eventType);
+          // Reload documents when documentos table changes
+          loadClientDocuments();
+        }
+      )
+      .subscribe();
+
+    console.log('✅ [ClientDocuments] Real-time subscriptions established');
+
+    // Cleanup on unmount
+    return () => {
+      console.log('🔌 [ClientDocuments] Cleaning up real-time subscriptions');
+      supabaseServiceClient.removeChannel(queueChannel);
+      supabaseServiceClient.removeChannel(docsChannel);
+    };
+  }, [user?.tenant_id]);
+
   useEffect(() => {
     const handleDocumentsUploaded = () => {
       console.log('📄 [Documents] Received documentsUploaded event, refreshing...');
