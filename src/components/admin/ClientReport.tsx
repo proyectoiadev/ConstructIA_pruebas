@@ -872,11 +872,11 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
                                     <td>${client.company_name}</td>
                                     <td>${formatBytes(client.storage_used)}</td>
                                     <td>
-                                        <div style="display: flex; align-items: center;">
-                                            <div style="flex: 1; height: 12px; background: #e5e7eb; border-radius: 6px; overflow: hidden; margin-right: 12px; min-width: 100px;">
-                                                <div style="height: 100%; width: ${Math.min(client.storage_percentage, 100)}%; background: ${client.storage_percentage > 80 ? '#ef4444' : client.storage_percentage > 60 ? '#f59e0b' : '#10b981'}; border-radius: 6px; transition: width 0.3s ease;"></div>
+                                        <div style="display: flex; align-items: center; width: 100%;">
+                                            <div style="flex: 1; height: 20px; background: #e5e7eb; border-radius: 8px; overflow: hidden; margin-right: 15px; min-width: 150px; max-width: 250px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);">
+                                                <div style="height: 100%; width: ${Math.min(client.storage_percentage, 100)}%; background: ${client.storage_percentage > 80 ? '#ef4444' : client.storage_percentage > 60 ? '#f59e0b' : '#10b981'}; border-radius: 8px; transition: width 0.3s ease; box-shadow: 0 1px 2px rgba(0,0,0,0.1);"></div>
                                             </div>
-                                            <span style="font-size: 11px; font-weight: 600; min-width: 40px;">${client.storage_percentage.toFixed(1)}%</span>
+                                            <span style="font-size: 13px; font-weight: 700; min-width: 50px; color: ${client.storage_percentage > 80 ? '#dc2626' : client.storage_percentage > 60 ? '#d97706' : '#059669'};">${client.storage_percentage.toFixed(1)}%</span>
                                         </div>
                                     </td>
                                 </tr>
