@@ -820,7 +820,8 @@ export default function ManualManagement() {
                           {groupedByDate[date].map((doc) => {
                             // Calculate time in queue
                             const hoursInQueue = (Date.now() - new Date(doc.created_at).getTime()) / (1000 * 60 * 60);
-                            const isOverdue = hoursInQueue > 4 && doc.status === 'pending';
+                            // CRITICAL: Alert for any non-completed status, not just 'pending'
+                            const isOverdue = hoursInQueue > 4 && !['uploaded', 'validated'].includes(doc.status);
                             
                             return (
                               <tr 
