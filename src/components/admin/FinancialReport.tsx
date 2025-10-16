@@ -50,6 +50,8 @@ export default function FinancialReport() {
     try {
       setLoading(true);
       
+      console.log('📊 [FinancialReport] Loading financial data...');
+      
       const [receiptsData, clientsData, kpis, recGenStats] = await Promise.all([
         getAllReceipts(),
         getAllClients(),
@@ -57,23 +59,29 @@ export default function FinancialReport() {
         RecurringReceiptsService.getGenerationStats(6)
       ]);
 
-      setReceipts(receiptsData);
-      setClients(clientsData);
+      console.log('📊 [FinancialReport] Data loaded:', {
+        receipts: receiptsData?.length || 0,
+        clients: clientsData?.length || 0,
+        stats: recGenStats
+      });
+
+      setReceipts(receiptsData || []);
+      setClients(clientsData || []);
       setGenerationStats(recGenStats);
 
       // Calculate metrics
       const now = new Date();
       const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
       
-      const monthlyReceipts = receiptsData.filter(r => 
+      const monthlyReceipts = (receiptsData || []).filter(r => 
         new Date(r.created_at) >= startOfMonth
       );
 
-      const totalRevenue = receiptsData
+      const totalRevenue = (receiptsData || [])
         .filter(r => r.status === 'paid')
         .reduce((sum, r) => sum + (r.amount || 0), 0);
 
-      const pendingPayments = receiptsData
+      const pendingPayments = (receiptsData || [])
         .filter(r => r.status === 'pending')
         .reduce((sum, r) => sum + (r.amount || 0), 0);
 
