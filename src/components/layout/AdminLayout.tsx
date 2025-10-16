@@ -23,7 +23,6 @@ const navigation = [
   { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
   { name: 'Clientes', href: '/admin/clients', icon: Users },
   { name: 'Financiero', href: '/admin/financial', icon: CreditCard },
-  { name: 'Reporte Financiero', href: '/admin/financial-report', icon: TrendingUp },
   { name: 'IA & Integraciones', href: '/admin/ai', icon: Brain },
   { name: 'Integraciones', href: '/admin/integrations', icon: Zap },
   { name: 'Base de Datos', href: '/admin/database', icon: Database },
