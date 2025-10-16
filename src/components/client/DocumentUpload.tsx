@@ -685,18 +685,21 @@ export default function DocumentUpload() {
       return;
     }
 
-    // Re-check credentials before upload to ensure they're current
+    // CRITICAL: Re-check credentials before upload to ensure they're current
     await checkCaeCredentials();
 
+    // MANDATORY VALIDATION: Cannot upload without CAE credentials
     if (!hasCaeCredentials) {
-      const shouldConfigure = confirm(
-        '⚠️ ATENCIÓN: Debe configurar al menos una credencial de plataforma CAE (Nalanda, CTAIMA o Ecoordina) antes de subir documentos.\n\n' +
-        '¿Desea configurar las credenciales ahora?'
+      alert(
+        '⚠️ CONFIGURACIÓN OBLIGATORIA\n\n' +
+        'No puede subir documentos sin configurar al menos una credencial de plataforma CAE.\n\n' +
+        'Los documentos serán enviados a plataformas CAE (Nalanda, CTAIMA o Ecoordina), ' +
+        'por lo que es obligatorio configurar sus credenciales de acceso primero.\n\n' +
+        '✅ Haga clic en "Configurar Credenciales" para continuar.'
       );
-
-      if (shouldConfigure) {
-        setShowCredentialsModal(true);
-      }
+      
+      // FORCE open credentials modal - cannot proceed without this
+      setShowCredentialsModal(true);
       return;
     }
 
