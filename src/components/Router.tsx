@@ -77,7 +77,6 @@ export default function Router() {
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="clients" element={<ClientsManagement />} />
         <Route path="financial" element={<FinancialModule />} />
-        <Route path="financial-report" element={<FinancialReport />} />
         <Route path="ai" element={<AIIntegrationModule />} />
         <Route path="integrations" element={<PlatformIntegrationModule />} />
         <Route path="database" element={<DatabaseModule />} />
