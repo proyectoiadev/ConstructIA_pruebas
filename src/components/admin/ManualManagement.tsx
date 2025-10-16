@@ -780,9 +780,11 @@ export default function ManualManagement() {
                                 <div className="flex items-center gap-2">
                                   {(() => {
                                     // Count overdue documents for this date
+                                    // CRITICAL: Include ALL non-completed statuses (pending, uploading, error, corrupted)
                                     const overdueCount = groupedByDate[date].filter(doc => {
                                       const hoursInQueue = (Date.now() - new Date(doc.created_at).getTime()) / (1000 * 60 * 60);
-                                      return hoursInQueue > 4 && doc.status === 'pending';
+                                      // Alert if >4h and NOT uploaded or validated
+                                      return hoursInQueue > 4 && !['uploaded', 'validated'].includes(doc.status);
                                     }).length;
 
                                     const hasOverdue = overdueCount > 0;
@@ -792,16 +794,16 @@ export default function ManualManagement() {
                                       <div className={`flex items-center gap-2 px-3 py-1 rounded-full border-2 ${
                                         hasOverdue 
                                           ? 'bg-red-100 border-red-500 animate-pulse' 
-                                          : 'bg-gray-100 border-gray-300'
+                                          : 'bg-green-50 border-green-500'
                                       }`}>
                                         <AlertTriangle className={`w-4 h-4 ${
-                                          hasOverdue ? 'text-red-600' : 'text-gray-400'
+                                          hasOverdue ? 'text-red-600' : 'text-green-600'
                                         }`} />
                                         <span className={`text-xs font-bold ${
-                                          hasOverdue ? 'text-red-700' : 'text-gray-500'
+                                          hasOverdue ? 'text-red-700' : 'text-green-700'
                                         }`}>
                                           {hasOverdue ? (
-                                            <>🚨 {overdueCount} pendiente{overdueCount > 1 ? 's' : ''} +4h</>
+                                            <>🚨 {overdueCount} retrasado{overdueCount > 1 ? 's' : ''} +4h</>
                                           ) : (
                                             <>✓ Sin retrasos (+4h)</>
                                           )}
