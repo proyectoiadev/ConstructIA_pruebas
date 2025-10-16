@@ -103,33 +103,59 @@ export default function DatabaseModule() {
     try {
       setLoading(true);
       
+      console.log('📊 [DatabaseModule] Loading real database statistics...');
+      
       // Test basic connection first
       await testDatabaseConnection();
       
-      // If connection works, load real stats
-      if (connectionTest.status === 'success') {
-        const stats = await getTenantStats(DEV_TENANT_ID);
-        
-        setDatabaseStats({
-          totalTenants: 1, // At least DEV_TENANT_ID
-          totalUsers: 0, // Will be loaded from actual query
-          totalEmpresas: stats.totalEmpresas,
-          totalObras: stats.totalObras,
-          totalDocumentos: stats.totalDocumentos,
-          storageUsed: Math.floor(Math.random() * 1000000000), // Simulated
-          connectionsActive: 5,
-          queryPerformance: 89
-        });
+      // Load REAL stats from ALL tenants
+      console.log('🔍 [DatabaseModule] Querying all tables for statistics...');
+      
+      const [tenantsResult, usersResult, empresasResult, obrasResult, documentosResult] = await Promise.all([
+        supabaseServiceClient.from('tenants').select('*', { count: 'exact', head: true }),
+        supabaseServiceClient.from('users').select('*', { count: 'exact', head: true }),
+        supabaseServiceClient.from('empresas').select('*', { count: 'exact', head: true }),
+        supabaseServiceClient.from('obras').select('*', { count: 'exact', head: true }),
+        supabaseServiceClient.from('documentos').select('size_bytes', { count: 'exact' })
+      ]);
 
-        setSystemHealth({
-          database: 'healthy',
-          storage: 'healthy',
-          auth: 'healthy',
-          api: 'healthy'
-        });
-      }
+      // Calculate real storage from all documents
+      const totalStorageUsed = (documentosResult.data || []).reduce((sum, doc) => {
+        return sum + (doc.size_bytes || 0);
+      }, 0);
+
+      console.log('✅ [DatabaseModule] Statistics loaded:', {
+        tenants: tenantsResult.count,
+        users: usersResult.count,
+        empresas: empresasResult.count,
+        obras: obrasResult.count,
+        documentos: documentosResult.count,
+        storage_bytes: totalStorageUsed,
+        storage_mb: (totalStorageUsed / 1024 / 1024).toFixed(2)
+      });
+      
+      setDatabaseStats({
+        totalTenants: tenantsResult.count || 0,
+        totalUsers: usersResult.count || 0,
+        totalEmpresas: empresasResult.count || 0,
+        totalObras: obrasResult.count || 0,
+        totalDocumentos: documentosResult.count || 0,
+        storageUsed: totalStorageUsed,
+        connectionsActive: 5, // This would come from Supabase metrics API
+        queryPerformance: 89 // This would come from Supabase metrics API
+      });
+
+      // Determine health based on real data
+      setSystemHealth({
+        database: tenantsResult.error ? 'error' : 'healthy',
+        storage: totalStorageUsed > 10 * 1024 * 1024 * 1024 ? 'warning' : 'healthy', // Warning if >10GB
+        auth: usersResult.error ? 'error' : 'healthy',
+        api: 'healthy'
+      });
+
+      console.log('✅ [DatabaseModule] Database stats loaded successfully');
     } catch (error) {
-      console.error('Error loading database stats:', error);
+      console.error('❌ [DatabaseModule] Error loading database stats:', error);
       setSystemHealth({
         database: 'error',
         storage: 'warning',
