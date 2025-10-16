@@ -6,7 +6,7 @@ import Logo from '../common/Logo';
 
 export default function ClientLogin() {
   const navigate = useNavigate();
-  const { signIn } = useAuth();
+  const { signIn, user } = useAuth(); // Get user from hook at component level
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
