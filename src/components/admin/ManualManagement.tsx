@@ -1001,9 +1001,21 @@ export default function ManualManagement() {
                                     {doc.status === 'uploaded' && (
                                       <button
                                         onClick={() => {
-                                          if (confirm('⚠️ ATENCIÓN: Al marcar como validado, el archivo será ELIMINADO permanentemente de la base de datos.\n\n¿Confirmas que el documento ha sido subido correctamente a la plataforma externa y deseas eliminarlo?')) {
-                                            handleUpdateDocumentStatus(doc.id, 'validated', doc.platform_target);
-                                          }
+                                          setConfirmModal({
+                                            isOpen: true,
+                                            title: 'Validar y Eliminar Documento',
+                                            message: 'Al marcar como validado, el archivo será ELIMINADO permanentemente de la base de datos.',
+                                            type: 'danger',
+                                            emoji: '🗑️',
+                                            details: [
+                                              '📄 El documento será eliminado de la tabla "documentos"',
+                                              '🗄️ El registro se eliminará de la cola de procesamiento',
+                                              '💾 El archivo físico se eliminará del almacenamiento',
+                                              '📋 Solo se preservarán los registros de auditoría',
+                                              '⚠️ Esta acción NO se puede deshacer'
+                                            ],
+                                            onConfirm: () => handleUpdateDocumentStatus(doc.id, 'validated', doc.platform_target)
+                                          });
                                         }}
                                         className="p-1 text-gray-400 hover:text-emerald-600 transition-colors"
                                         title="Marcar como validado (ELIMINARÁ el archivo)"
