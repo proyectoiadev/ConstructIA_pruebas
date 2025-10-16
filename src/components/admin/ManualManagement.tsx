@@ -512,7 +512,7 @@ export default function ManualManagement() {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-6 gap-3 mt-6">
+        <div className="grid grid-cols-7 gap-3 mt-6">
           <div className="bg-white/20 backdrop-blur-sm rounded-lg p-3 text-center">
             <div className="text-xl font-bold text-yellow-200">{queueStats.pending}</div>
             <div className="text-xs text-purple-100">⏳ Pendientes</div>
@@ -536,6 +536,15 @@ export default function ManualManagement() {
           <div className="bg-white/20 backdrop-blur-sm rounded-lg p-3 text-center">
             <div className="text-xl font-bold text-emerald-200">{queueStats.validated}</div>
             <div className="text-xs text-purple-100">🎯 Validados</div>
+          </div>
+          <div className="bg-red-500/30 backdrop-blur-sm rounded-lg p-3 text-center border-2 border-red-300">
+            <div className="text-xl font-bold text-red-100">
+              {allDocuments.filter(doc => {
+                const hoursInQueue = (Date.now() - new Date(doc.created_at).getTime()) / (1000 * 60 * 60);
+                return hoursInQueue > 4 && doc.status === 'pending';
+              }).length}
+            </div>
+            <div className="text-xs text-red-100 font-bold">🚨 Retrasados +4h</div>
           </div>
         </div>
       </div>
