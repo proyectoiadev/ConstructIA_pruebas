@@ -407,36 +407,36 @@ En JSON:
   private static buildClientInfoSection(client: any): string {
     return `
       <div class="info-grid">
-        <div class="info-item">
-          <span class="info-label">Empresa</span>
+        <div class="info-item" style="border-left-color: #10b981;">
+          <span class="info-label">🏢 Empresa</span>
           <span class="info-value">${client.company_name}</span>
         </div>
-        <div class="info-item">
-          <span class="info-label">Contacto</span>
+        <div class="info-item" style="border-left-color: #3b82f6;">
+          <span class="info-label">👤 Contacto</span>
           <span class="info-value">${client.contact_name || 'N/A'}</span>
         </div>
-        <div class="info-item">
-          <span class="info-label">Email</span>
+        <div class="info-item" style="border-left-color: #8b5cf6;">
+          <span class="info-label">✉️ Email</span>
           <span class="info-value">${client.email}</span>
         </div>
-        <div class="info-item">
-          <span class="info-label">Teléfono</span>
+        <div class="info-item" style="border-left-color: #f59e0b;">
+          <span class="info-label">📞 Teléfono</span>
           <span class="info-value">${client.phone || 'N/A'}</span>
         </div>
-        <div class="info-item">
-          <span class="info-label">Plan</span>
-          <span class="info-value badge-${client.subscription_plan}">${client.subscription_plan}</span>
+        <div class="info-item" style="border-left-color: #06b6d4;">
+          <span class="info-label">📦 Plan</span>
+          <span class="info-value"><span class="badge-${client.subscription_plan}">${client.subscription_plan}</span></span>
         </div>
-        <div class="info-item">
-          <span class="info-label">Estado</span>
-          <span class="info-value badge-${client.subscription_status}">${client.subscription_status}</span>
+        <div class="info-item" style="border-left-color: ${client.subscription_status === 'active' ? '#10b981' : '#ef4444'};">
+          <span class="info-label">📊 Estado</span>
+          <span class="info-value"><span class="badge-${client.subscription_status}">${client.subscription_status}</span></span>
         </div>
-        <div class="info-item">
-          <span class="info-label">Fecha de Registro</span>
+        <div class="info-item" style="border-left-color: #64748b;">
+          <span class="info-label">📅 Fecha de Registro</span>
           <span class="info-value">${new Date(client.created_at).toLocaleDateString('es-ES')}</span>
         </div>
-        <div class="info-item">
-          <span class="info-label">Dirección</span>
+        <div class="info-item" style="border-left-color: #64748b;">
+          <span class="info-label">📍 Dirección</span>
           <span class="info-value">${client.address || 'N/A'}</span>
         </div>
       </div>
