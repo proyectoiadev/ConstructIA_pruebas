@@ -924,36 +924,51 @@ export default function DocumentUpload() {
           </div>
         </div>
       ) : !hasCaeCredentials ? (
-        <div className="bg-orange-50 border-l-4 border-orange-500 rounded-lg p-4">
+        <div className="bg-red-50 border-2 border-red-500 rounded-xl p-6 shadow-lg">
           <div className="flex items-start">
-            <AlertCircle className="w-6 h-6 text-orange-600 mr-3 flex-shrink-0 mt-0.5" />
+            <div className="flex-shrink-0 w-12 h-12 bg-red-600 rounded-full flex items-center justify-center mr-4">
+              <AlertCircle className="w-7 h-7 text-white" />
+            </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-orange-900 mb-1">
-                ⚠️ Configuración Requerida: Credenciales CAE
+              <h3 className="font-bold text-red-900 mb-2 text-lg">
+                🚫 CONFIGURACIÓN OBLIGATORIA: Credenciales CAE Requeridas
               </h3>
-              <p className="text-orange-800 text-sm mb-3">
-                Debe configurar al menos una credencial de plataforma CAE (Nalanda, CTAIMA o Ecoordina) antes de poder subir documentos.
-                Esta es una directiva obligatoria de la plataforma.
+              <p className="text-red-800 mb-3 leading-relaxed">
+                <strong>No puede subir documentos sin configurar credenciales de plataforma CAE.</strong>
               </p>
-              <div className="flex space-x-3">
-                <button
-                  onClick={() => setShowCredentialsModal(true)}
-                  className="inline-flex items-center px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-sm font-medium rounded-lg transition-colors"
-                >
-                  <Globe className="w-4 h-4 mr-2" />
-                  Ir a Configuración de Credenciales
-                </button>
+              <p className="text-red-700 text-sm mb-4 leading-relaxed">
+                Los documentos serán enviados a plataformas externas (Nalanda/Obralia, CTAIMA o Ecoordina), 
+                por lo que es <strong>obligatorio</strong> configurar al menos una credencial de acceso antes de continuar.
+              </p>
+              <div className="bg-red-100 border border-red-300 rounded-lg p-3 mb-4">
+                <p className="text-red-900 text-sm font-semibold">
+                  📋 Requisito: Al menos 1 plataforma configurada (Nalanda, CTAIMA o Ecoordina)
+                </p>
               </div>
+              <button
+                onClick={() => setShowCredentialsModal(true)}
+                className="inline-flex items-center px-6 py-3 bg-red-600 hover:bg-red-700 text-white text-base font-bold rounded-lg transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+              >
+                <Key className="w-5 h-5 mr-2" />
+                Configurar Credenciales Ahora (Obligatorio)
+              </button>
             </div>
           </div>
         </div>
       ) : (
-        <div className="bg-green-50 border-l-4 border-green-500 rounded-lg p-3">
+        <div className="bg-green-50 border-2 border-green-500 rounded-lg p-4 shadow-sm">
           <div className="flex items-center">
-            <CheckCircle className="w-5 h-5 text-green-600 mr-2" />
-            <span className="text-green-800 text-sm font-medium">
-              Credenciales CAE configuradas correctamente
-            </span>
+            <div className="flex-shrink-0 w-10 h-10 bg-green-600 rounded-full flex items-center justify-center mr-3">
+              <CheckCircle className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <span className="text-green-900 text-base font-bold">
+                ✅ Credenciales CAE configuradas correctamente
+              </span>
+              <p className="text-green-700 text-sm mt-1">
+                Puede proceder a subir documentos
+              </p>
+            </div>
           </div>
         </div>
       )}
