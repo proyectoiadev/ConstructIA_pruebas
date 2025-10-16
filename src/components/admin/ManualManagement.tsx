@@ -453,6 +453,29 @@ export default function ManualManagement() {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
   };
 
+  const calculateQueueTime = (createdAt: string): string => {
+    const now = new Date();
+    const created = new Date(createdAt);
+    const diffMs = now.getTime() - created.getTime();
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMins / 60);
+    const diffDays = Math.floor(diffHours / 24);
+
+    if (diffDays > 0) return `${diffDays}d ${diffHours % 24}h`;
+    if (diffHours > 0) return `${diffHours}h ${diffMins % 60}m`;
+    return `${diffMins}m`;
+  };
+
+  const groupDocumentsByDate = (documents: typeof allDocuments) => {
+    const grouped: { [key: string]: typeof allDocuments } = {};
+    documents.forEach(doc => {
+      const date = new Date(doc.created_at).toLocaleDateString('es-ES');
+      if (!grouped[date]) grouped[date] = [];
+      grouped[date].push(doc);
+    });
+    return grouped;
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
