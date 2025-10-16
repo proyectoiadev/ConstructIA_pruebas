@@ -505,6 +505,7 @@ function HierarchicalSelector({ onSelectionChange, selectedEmpresa, selectedObra
 export default function DocumentUpload() {
   const { user } = useAuth();
   const { isSuspended, suspensionReason, checkingSuspension } = useSuspensionStatus();
+  const { modalConfig, showAlert, showConfirm, closeModal } = useModal();
   const [selectedFiles, setSelectedFiles] = useState<SelectedFile[]>([]);
   const [selectedEmpresa, setSelectedEmpresa] = useState<string | null>(null);
   const [selectedObra, setSelectedObra] = useState<string | null>(null);
@@ -519,6 +520,7 @@ export default function DocumentUpload() {
   const [checkingCredentials, setCheckingCredentials] = useState<boolean>(true);
   const [showCredentialsModal, setShowCredentialsModal] = useState<boolean>(false);
   const [configuredPlatforms, setConfiguredPlatforms] = useState<string[]>([]); // Track which platforms have credentials
+  const [existingDocuments, setExistingDocuments] = useState<any[]>([]); // Track existing documents for duplicate detection
 
   const platformOptions: PlatformOption[] = [
     {
