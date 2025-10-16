@@ -287,13 +287,37 @@ export default function ManualManagement() {
       setSelectedDocuments([]);
       await refreshData();
 
-      alert(`✅ Procesamiento completado:\n- Exitosos: ${results.success}\n- Errores: ${results.errors}`);
+      // Show success modal instead of alert
+      setConfirmModal({
+        isOpen: true,
+        title: 'Procesamiento Completado',
+        message: `Los documentos se han procesado exitosamente.`,
+        type: 'success',
+        emoji: '✅',
+        details: [
+          `✅ Documentos exitosos: ${results.success}`,
+          `❌ Documentos con errores: ${results.errors}`,
+          `📊 Total procesados: ${selectedDocuments.length}`
+        ],
+        confirmText: 'Entendido',
+        cancelText: '',
+        onConfirm: () => {}
+      });
     } catch (error) {
       console.error('Error processing batch:', error);
-      alert('❌ Error al procesar documentos');
+      setConfirmModal({
+        isOpen: true,
+        title: 'Error de Procesamiento',
+        message: 'Ocurrió un error al procesar los documentos seleccionados.',
+        type: 'danger',
+        emoji: '❌',
+        onConfirm: () => {}
+      });
     } finally {
       setProcessingBatch(false);
     }
+      }
+    });
   };
 
   const handleEndSession = async () => {
