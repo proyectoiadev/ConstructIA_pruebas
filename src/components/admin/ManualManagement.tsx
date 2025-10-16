@@ -215,19 +215,36 @@ export default function ManualManagement() {
 
   const handleProcessBatch = async () => {
     if (selectedDocuments.length === 0) {
-      alert('Selecciona al menos un documento para procesar');
+      setConfirmModal({
+        isOpen: true,
+        title: 'Sin Documentos Seleccionados',
+        message: 'Debes seleccionar al menos un documento para procesar.',
+        type: 'warning',
+        emoji: '📋',
+        onConfirm: () => {}
+      });
       return;
     }
 
-    if (!confirm(`¿Procesar ${selectedDocuments.length} documento(s) seleccionado(s)?`)) {
-      return;
-    }
-
-    try {
-      setProcessingBatch(true);
-      
-      // Start session if not active
-      let sessionId = currentSession?.id;
+    setConfirmModal({
+      isOpen: true,
+      title: 'Procesar Documentos',
+      message: `¿Deseas procesar ${selectedDocuments.length} documento(s) seleccionado(s)?`,
+      type: 'info',
+      emoji: '🔄',
+      details: [
+        `📊 Total de documentos: ${selectedDocuments.length}`,
+        '🔄 Los documentos se marcarán como "Subiendo"',
+        '📝 Se registrará en el historial de sesión',
+        '✅ Podrás marcarlos como completados después'
+      ],
+      confirmText: 'Procesar',
+      onConfirm: async () => {
+        try {
+          setProcessingBatch(true);
+          
+          // Start session if not active
+          let sessionId = currentSession?.id;
       if (!sessionId) {
         sessionId = await manualManagementService.startUploadSession(user?.id || 'admin');
         if (sessionId) {
