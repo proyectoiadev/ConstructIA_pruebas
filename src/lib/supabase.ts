@@ -697,8 +697,10 @@ export const updateSystemSetting = async (key: string, value: any, description?:
 // Helper para obtener todos los recibos (admin)
 export const getAllReceipts = async () => {
   try {
-    // Get all receipts with client information from the clients table
-    const { data, error } = await supabaseClient
+    console.log('📄 [getAllReceipts] Fetching all receipts from database...');
+    
+    // CRITICAL: Use service client to bypass RLS for admin access
+    const { data, error } = await supabaseServiceClient
       .from('receipts')
       .select(`
         *,
@@ -710,14 +712,26 @@ export const getAllReceipts = async () => {
           subscription_plan
         )
       `)
-      .order('payment_date', { ascending: false });
+      .order('created_at', { ascending: false });
 
     if (error) {
-      console.warn('⚠️ Error getting all receipts:', error);
+      console.error('❌ [getAllReceipts] Error getting receipts:', error);
       return [];
     }
 
     console.log('✅ [getAllReceipts] Loaded', data?.length || 0, 'receipts from database');
+    
+    // Log sample data for debugging
+    if (data && data.length > 0) {
+      console.log('📋 [getAllReceipts] Sample receipt:', {
+        receipt_number: data[0].receipt_number,
+        client: data[0].client_company_name,
+        amount: data[0].amount,
+        status: data[0].status,
+        date: data[0].created_at
+      });
+    }
+    
     return data || [];
   } catch (error) {
     console.error('❌ Error getting all receipts:', error);
