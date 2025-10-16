@@ -791,15 +791,26 @@ export default function DocumentUpload() {
     // CRITICAL: Check for duplicates
     const { duplicates, unique } = await checkForDuplicates(files);
 
-    if (duplicates.length > 0) {
+    // Show alert if there are duplicates
+    if (duplicates.length > 0 && unique.length === 0) {
+      // All files are duplicates
       showAlert(
-        `Se detectaron ${duplicates.length} archivo(s) duplicado(s). Los duplicados no se agregarán para prevenir errores en las plataformas.\n\nArchivos duplicados:\n${duplicates.map(f => `• ${f.name}`).join('\n')}`,
-        'Archivos Duplicados Detectados',
+        `Todos los archivos seleccionados ya existen en esta obra.\n\nLos duplicados no se agregarán para prevenir errores en las plataformas CAE.\n\nArchivos duplicados:\n${duplicates.map(f => `• ${f.name}`).join('\n')}`,
+        '🚫 Archivos Duplicados',
+        'warning',
+        '⚠️'
+      );
+    } else if (duplicates.length > 0 && unique.length > 0) {
+      // Some duplicates, some unique
+      showAlert(
+        `Se detectaron ${duplicates.length} archivo(s) duplicado(s).\n\n✅ ${unique.length} archivo(s) nuevo(s) se agregarán.\n❌ ${duplicates.length} duplicado(s) se omitirán.\n\nArchivos duplicados:\n${duplicates.map(f => `• ${f.name}`).join('\n')}`,
+        'Duplicados Detectados',
         'warning',
         '⚠️'
       );
     }
 
+    // Add only unique files
     if (unique.length > 0) {
       const newFiles: SelectedFile[] = unique.map(file => ({
         file,
@@ -807,15 +818,7 @@ export default function DocumentUpload() {
       }));
 
       setSelectedFiles(prev => [...prev, ...newFiles]);
-      
-      if (duplicates.length > 0) {
-        showAlert(
-          `${unique.length} archivo(s) nuevo(s) agregado(s). ${duplicates.length} duplicado(s) omitido(s).`,
-          'Archivos Agregados',
-          'success',
-          '✅'
-        );
-      }
+      console.log(`✅ [DocumentUpload] Added ${unique.length} unique files`);
     }
 
     event.target.value = ''; // Reset input
