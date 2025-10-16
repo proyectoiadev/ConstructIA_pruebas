@@ -741,6 +741,21 @@ export default function DocumentUpload() {
       return;
     }
 
+    // CRITICAL: Validate that the selected platform has credentials configured
+    if (!configuredPlatforms.includes(selectedPlatform)) {
+      alert(
+        `⚠️ PLATAFORMA NO CONFIGURADA\n\n` +
+        `La plataforma seleccionada "${platformOptions.find(p => p.id === selectedPlatform)?.name}" ` +
+        `no tiene credenciales configuradas.\n\n` +
+        `Plataformas configuradas: ${configuredPlatforms.map(p => platformOptions.find(opt => opt.id === p)?.name).join(', ')}\n\n` +
+        `Por favor, seleccione una plataforma configurada o configure las credenciales para esta plataforma primero.`
+      );
+      
+      // Open credentials modal
+      setShowCredentialsModal(true);
+      return;
+    }
+
     setUploading(true);
     const localResults: { [fileId: string]: { success: boolean; message: string } } = {};
 
