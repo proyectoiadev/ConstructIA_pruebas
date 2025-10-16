@@ -1089,18 +1089,28 @@ export default function DocumentUpload() {
               onChange={handleFileSelect}
               className="hidden"
               id="file-upload"
-              disabled={isSuspended}
+              disabled={isSuspended || !hasCaeCredentials}
             />
             <label
-              htmlFor={isSuspended ? undefined : "file-upload"}
+              htmlFor={isSuspended || !hasCaeCredentials ? undefined : "file-upload"}
               className={`px-6 py-2 rounded-lg transition-colors inline-block ${
-                isSuspended
+                isSuspended || !hasCaeCredentials
                   ? 'bg-gray-400 text-gray-200 cursor-not-allowed'
                   : 'bg-green-600 hover:bg-green-700 text-white cursor-pointer'
               }`}
-              title={isSuspended ? 'Cuenta suspendida - No disponible' : 'Seleccionar archivos'}
+              title={
+                isSuspended 
+                  ? 'Cuenta suspendida - No disponible' 
+                  : !hasCaeCredentials
+                  ? 'Configure credenciales CAE primero'
+                  : 'Seleccionar archivos'
+              }
             >
-              {isSuspended ? 'No Disponible - Cuenta Suspendida' : 'Seleccionar Archivos'}
+              {isSuspended 
+                ? 'No Disponible - Cuenta Suspendida' 
+                : !hasCaeCredentials
+                ? '🔒 Bloqueado - Configure Credenciales Primero'
+                : 'Seleccionar Archivos'}
             </label>
           </div>
 
