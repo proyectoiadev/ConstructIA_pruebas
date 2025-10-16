@@ -240,7 +240,7 @@ export default function SupabaseDiagnostics() {
     };
   };
 
-  const testSupabaseConnection = async (): DiagnosticResult => {
+  const testSupabaseConnection = async (): Promise<DiagnosticResult> => {
     try {
       console.log('🔌 [Diagnostics] Probando conexión básica a Supabase...');
       
@@ -251,14 +251,14 @@ export default function SupabaseDiagnostics() {
       console.log('   VITE_SUPABASE_SERVICE_ROLE_KEY:', import.meta.env.VITE_SUPABASE_SERVICE_ROLE_KEY ? 'SET' : 'MISSING');
 
       // CRITICAL: Use centralized client to avoid multiple instances
-      const { supabaseClient } = await import('../../lib/supabase-real');
+      const { supabaseServiceClient } = await import('../../lib/supabase-real');
 
       const startTime = Date.now();
 
-      // Test with a simple query that should always work
-      const { data, error } = await supabaseClient
-        .from('information_schema.tables')
-        .select('table_name')
+      // CORRECTED: Test with a query to a real table instead of information_schema
+      const { data, error, count } = await supabaseServiceClient
+        .from('tenants')
+        .select('id', { count: 'exact', head: true })
         .limit(1);
 
       const responseTime = Date.now() - startTime;
