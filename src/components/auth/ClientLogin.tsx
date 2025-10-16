@@ -19,22 +19,19 @@ export default function ClientLogin() {
     setSubmitting(true);
 
     try {
-      // Check if this is demo credentials and auto-create if needed
+      console.log('🔐 [ClientLogin] Attempting client login:', email);
+
+      // Check if this is demo credentials
       if (email === 'demo@construcciones.com' && password === 'password123') {
         console.log('🔧 [ClientLogin] Demo credentials detected, ensuring demo user exists...');
         
         try {
-          // Try to create demo user if it doesn't exist
+          // Try to sign in
           await signIn(email, password);
+          console.log('✅ [ClientLogin] Demo user authenticated successfully');
           
-          // CRITICAL: Check if user needs to complete checkout
-          // Use the user from the hook, not calling useAuth again
-          if (user?.subscription_status === 'trial') {
-            console.log('🔒 [ClientLogin] Demo user in trial - redirecting to checkout');
-            navigate('/client-checkout', { replace: true });
-          } else {
-            navigate('/client/dashboard', { replace: true });
-          }
+          // Navigate to dashboard - ProtectedRoute will handle any checkout redirection if needed
+          navigate('/client/dashboard', { replace: true });
           return;
         } catch (demoError: any) {
           if (demoError?.message?.includes('Invalid login credentials')) {
@@ -69,7 +66,7 @@ export default function ClientLogin() {
               // Now try to sign in again
               await signIn(email, password);
               
-              // CRITICAL: Demo user starts in trial - must complete checkout
+              // Demo user starts in trial - redirect to checkout
               console.log('🔒 [ClientLogin] Demo user created in trial - redirecting to checkout');
               navigate('/client-checkout', { 
                 replace: true,
@@ -98,10 +95,10 @@ export default function ClientLogin() {
         }
       }
       
+      // Regular login for non-demo users
       await signIn(email, password);
       
-      // CRITICAL: Check subscription status after login
-      // ProtectedRoute will handle redirection to checkout if needed
+      // Navigate to dashboard - ProtectedRoute will handle any redirection needed
       navigate('/client/dashboard', { replace: true });
     } catch (err: any) {
       console.error('Client login error:', err);
