@@ -94,10 +94,17 @@ export default function DatabaseModule() {
   }>({ status: 'idle', message: 'No probado' });
 
   useEffect(() => {
+    // Load stats on mount and when switching to estadisticas tab
     if (activeTab === 'estadisticas') {
       loadDatabaseStats();
     }
   }, [activeTab]);
+
+  // CRITICAL: Also load on component mount
+  useEffect(() => {
+    console.log('🔄 [DatabaseModule] Component mounted, loading initial stats...');
+    loadDatabaseStats();
+  }, []);
 
   const loadDatabaseStats = async () => {
     try {
