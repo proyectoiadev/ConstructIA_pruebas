@@ -1244,22 +1244,56 @@ export default function DocumentUpload() {
         </div>
       )}
 
-      {/* Platform Credentials Configuration Modal */}
+      {/* Platform Credentials Configuration Modal - MANDATORY */}
       {showCredentialsModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
-            <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-              <h2 className="text-xl font-bold text-gray-900">Configurar Credenciales de Plataforma</h2>
+        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border-4 border-red-500">
+            {/* MANDATORY Header */}
+            <div className="sticky top-0 bg-gradient-to-r from-red-600 to-red-700 text-white px-6 py-5 flex items-center justify-between">
+              <div className="flex items-center">
+                <div className="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                  <Key className="w-7 h-7" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold">⚠️ Configuración Obligatoria de Credenciales</h2>
+                  <p className="text-sm text-red-100 mt-1">
+                    Debe configurar al menos una plataforma para poder subir documentos
+                  </p>
+                </div>
+              </div>
               <button
                 onClick={() => {
+                  if (!hasCaeCredentials) {
+                    if (!confirm('⚠️ Aún no ha configurado ninguna credencial.\n\nSin credenciales CAE no podrá subir documentos.\n\n¿Está seguro que desea cerrar?')) {
+                      return;
+                    }
+                  }
                   setShowCredentialsModal(false);
                   checkCaeCredentials();
                 }}
-                className="text-gray-400 hover:text-gray-600 transition-colors"
+                className="text-white hover:bg-white hover:bg-opacity-20 transition-colors p-2 rounded-lg"
               >
                 <X className="w-6 h-6" />
               </button>
             </div>
+            
+            {/* Mandatory Notice */}
+            <div className="bg-amber-50 border-b-2 border-amber-400 px-6 py-4">
+              <div className="flex items-start">
+                <AlertCircle className="w-6 h-6 text-amber-600 mr-3 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-amber-900 font-semibold mb-1">
+                    📋 Requisito Obligatorio de la Plataforma
+                  </p>
+                  <p className="text-amber-800 text-sm leading-relaxed">
+                    Los documentos que suba serán procesados y enviados automáticamente a plataformas CAE externas 
+                    (Nalanda/Obralia, CTAIMA o Ecoordina). Por coherencia del sistema, <strong>debe tener configuradas 
+                    credenciales de acceso</strong> a al menos una de estas plataformas antes de subir documentos.
+                  </p>
+                </div>
+              </div>
+            </div>
+            
             <div className="p-6">
               <PlatformCredentialsManager
                 onCredentialsSaved={() => {
@@ -1268,6 +1302,39 @@ export default function DocumentUpload() {
                   setShowCredentialsModal(false);
                 }}
               />
+            </div>
+            
+            {/* Footer with action button */}
+            <div className="sticky bottom-0 bg-gray-50 border-t border-gray-200 px-6 py-4">
+              <div className="flex items-center justify-between">
+                <div className="text-sm text-gray-600">
+                  {hasCaeCredentials ? (
+                    <span className="flex items-center text-green-700 font-semibold">
+                      <CheckCircle className="w-4 h-4 mr-2" />
+                      Credenciales configuradas - Puede cerrar y continuar
+                    </span>
+                  ) : (
+                    <span className="flex items-center text-red-700 font-semibold">
+                      <AlertCircle className="w-4 h-4 mr-2" />
+                      Configure al menos una plataforma para continuar
+                    </span>
+                  )}
+                </div>
+                <button
+                  onClick={() => {
+                    if (!hasCaeCredentials) {
+                      alert('⚠️ Debe configurar al menos una credencial antes de cerrar');
+                      return;
+                    }
+                    setShowCredentialsModal(false);
+                    checkCaeCredentials();
+                  }}
+                  disabled={!hasCaeCredentials}
+                  className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-semibold disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+                >
+                  {hasCaeCredentials ? 'Continuar' : 'Configure Credenciales Primero'}
+                </button>
+              </div>
             </div>
           </div>
         </div>
