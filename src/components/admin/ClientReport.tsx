@@ -861,9 +861,9 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
                     <table class="table">
                         <thead>
                             <tr>
-                                <th>Empresa</th>
-                                <th>Usado</th>
-                                <th>% Uso</th>
+                                <th style="width: 40%;">Empresa</th>
+                                <th style="width: 25%;">Usado</th>
+                                <th style="width: 35%; min-width: 180px;">% Uso</th>
                             </tr>
                         </thead>
                         <tbody>
