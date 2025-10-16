@@ -13,7 +13,9 @@ import {
   Save,
   Loader2,
   Globe,
-  Target
+  Target,
+  Key,
+  Lock
 } from 'lucide-react';
 import {
   getTenantEmpresas,
