@@ -1065,6 +1065,15 @@ const FinancialModule: React.FC = () => {
           Recibos
         </button>
         <button
+          onClick={() => setActiveTab('reports')}
+          className={`flex-1 px-4 py-3 rounded-md font-medium transition-colors ${
+            activeTab === 'reports' ? 'bg-green-600 text-white' : 'text-gray-600 hover:text-gray-900'
+          }`}
+        >
+          <TrendingUp className="w-5 h-5 inline mr-2" />
+          Reportes IA
+        </button>
+        <button
           onClick={() => setActiveTab('gateways')}
           className={`flex-1 px-4 py-3 rounded-md font-medium transition-colors ${
             activeTab === 'gateways' ? 'bg-green-600 text-white' : 'text-gray-600 hover:text-gray-900'
