@@ -28,8 +28,8 @@ export default function ClientLogin() {
           await signIn(email, password);
           
           // CRITICAL: Check if user needs to complete checkout
-          const { user: currentUser } = useAuth();
-          if (currentUser?.subscription_status === 'trial') {
+          // Use the user from the hook, not calling useAuth again
+          if (user?.subscription_status === 'trial') {
             console.log('🔒 [ClientLogin] Demo user in trial - redirecting to checkout');
             navigate('/client-checkout', { replace: true });
           } else {
