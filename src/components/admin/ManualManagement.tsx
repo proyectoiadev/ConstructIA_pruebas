@@ -239,6 +239,7 @@ export default function ManualManagement() {
         '✅ Podrás marcarlos como completados después'
       ],
       confirmText: 'Procesar',
+      cancelText: 'Cancelar',
       onConfirm: async () => {
         try {
           setProcessingBatch(true);
