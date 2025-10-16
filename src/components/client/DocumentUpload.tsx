@@ -33,6 +33,8 @@ import { manualManagementService } from '../../lib/manual-management-service';
 import PlatformCredentialsManager from './PlatformCredentialsManager';
 import { useSuspensionStatus } from '../../hooks/useSuspensionStatus';
 import SuspensionBlocker from '../common/SuspensionBlocker';
+import ConfirmModal from '../common/ConfirmModal';
+import { useModal } from '../../hooks/useModal';
 
 interface Empresa {
   id: string;
