@@ -92,6 +92,21 @@ export default function ManualManagement() {
   const [selectedClientForCredentials, setSelectedClientForCredentials] = useState<ClientGroup | null>(null);
   const [editingDocument, setEditingDocument] = useState<string | null>(null);
   const [documentPlatforms, setDocumentPlatforms] = useState<{[docId: string]: string}>({});
+  const [confirmModal, setConfirmModal] = useState<{
+    isOpen: boolean;
+    title: string;
+    message: string;
+    type: 'warning' | 'danger' | 'info' | 'success';
+    emoji?: string;
+    details?: string[];
+    onConfirm: () => void;
+  }>({
+    isOpen: false,
+    title: '',
+    message: '',
+    type: 'warning',
+    onConfirm: () => {}
+  });
 
   const handleEditDocumentPlatform = (docId: string, currentPlatform: string) => {
     setEditingDocument(docId);
