@@ -1355,6 +1355,20 @@ export default function ManualManagement() {
           client={selectedClientForCredentials}
         />
       )}
+
+      {/* Confirm Modal - Centralized */}
+      <ConfirmModal
+        isOpen={confirmModal.isOpen}
+        onClose={() => setConfirmModal(prev => ({ ...prev, isOpen: false }))}
+        onConfirm={confirmModal.onConfirm}
+        title={confirmModal.title}
+        message={confirmModal.message}
+        type={confirmModal.type}
+        emoji={confirmModal.emoji}
+        details={confirmModal.details}
+        confirmText={confirmModal.confirmText}
+        cancelText={confirmModal.cancelText}
+      />
     </div>
   );
 }
