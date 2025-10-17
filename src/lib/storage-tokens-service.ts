@@ -1,0 +1,356 @@
+// ConstructIA - Storage Tokens Service
+// Handles storage token purchases and storage limit enforcement
+
+import { supabaseServiceClient, logAuditoria } from './supabase-real';
+import { ReceiptService, ReceiptData } from './receipt-service';
+
+export interface StoragePlan {
+  name: string;
+  monthly_price: number;
+  storage_limit_gb: number;
+  storage_limit_bytes: number;
+}
+
+export interface StorageToken {
+  id: string;
+  size_gb: number;
+  price: number;
+  name: string;
+}
+
+export class StorageTokensService {
+  // Storage plans with strict limits
+  static readonly STORAGE_PLANS: { [key: string]: StoragePlan } = {
+    'basic': {
+      name: 'Básico',
+      monthly_price: 89,
+      storage_limit_gb: 1,
+      storage_limit_bytes: 1 * 1024 * 1024 * 1024 // 1GB
+    },
+    'professional': {
+      name: 'Profesional',
+      monthly_price: 169,
+      storage_limit_gb: 3,
+      storage_limit_bytes: 3 * 1024 * 1024 * 1024 // 3GB
+    },
+    'enterprise': {
+      name: 'Empresarial',
+      monthly_price: 299,
+      storage_limit_gb: 5,
+      storage_limit_bytes: 5 * 1024 * 1024 * 1024 // 5GB
+    },
+    'asesorias': {
+      name: 'Asesorías',
+      monthly_price: 399,
+      storage_limit_gb: 10,
+      storage_limit_bytes: 10 * 1024 * 1024 * 1024 // 10GB
+    }
+  };
+
+  // Available storage tokens
+  static readonly STORAGE_TOKENS: StorageToken[] = [
+    {
+      id: 'token_3gb',
+      size_gb: 3,
+      price: 29,
+      name: 'Token 3GB'
+    },
+    {
+      id: 'token_8gb',
+      size_gb: 8,
+      price: 39,
+      name: 'Token 8GB'
+    }
+  ];
+
+  /**
+   * Get current storage usage and limit for a client
+   */
+  static async getClientStorageInfo(clientId: string, tenantId: string): Promise<{
+    used: number;
+    limit: number;
+    available: number;
+    percentage: number;
+    plan: string;
+    tokens_purchased: number;
+  }> {
+    try {
+      // Get client subscription plan
+      const { data: client, error: clientError } = await supabaseServiceClient
+        .from('clients')
+        .select('subscription_plan, storage_limit')
+        .eq('id', clientId)
+        .single();
+
+      if (clientError || !client) {
+        throw new Error('Client not found');
+      }
+
+      // Get actual storage used from documents
+      const { data: documents, error: docsError } = await supabaseServiceClient
+        .from('documentos')
+        .select('size_bytes')
+        .eq('tenant_id', tenantId);
+
+      if (docsError) {
+        throw new Error(`Error fetching documents: ${docsError.message}`);
+      }
+
+      const usedBytes = (documents || []).reduce((sum, doc) => sum + (doc.size_bytes || 0), 0);
+
+      // Calculate limit (base plan + purchased tokens)
+      const basePlan = this.STORAGE_PLANS[client.subscription_plan.toLowerCase()] || this.STORAGE_PLANS['professional'];
+      const baseLimit = basePlan.storage_limit_bytes;
+
+      // Get purchased tokens
+      const { data: tokensPurchased, error: tokensError } = await supabaseServiceClient
+        .from('storage_token_purchases')
+        .select('token_size_gb')
+        .eq('client_id', clientId)
+        .eq('status', 'active');
+
+      const tokensGB = (tokensPurchased || []).reduce((sum, token) => sum + (token.token_size_gb || 0), 0);
+      const tokensBytes = tokensGB * 1024 * 1024 * 1024;
+
+      const totalLimit = baseLimit + tokensBytes;
+      const available = totalLimit - usedBytes;
+      const percentage = totalLimit > 0 ? (usedBytes / totalLimit) * 100 : 0;
+
+      return {
+        used: usedBytes,
+        limit: totalLimit,
+        available,
+        percentage,
+        plan: client.subscription_plan,
+        tokens_purchased: tokensGB
+      };
+    } catch (error) {
+      console.error('Error getting storage info:', error);
+      throw error;
+    }
+  }
+
+  /**
+   * Check if client can upload a file without exceeding storage limit
+   */
+  static async canUploadFile(clientId: string, tenantId: string, fileSize: number): Promise<{
+    allowed: boolean;
+    reason?: string;
+    storageInfo?: any;
+  }> {
+    try {
+      const storageInfo = await this.getClientStorageInfo(clientId, tenantId);
+
+      if (storageInfo.available >= fileSize) {
+        return { allowed: true, storageInfo };
+      }
+
+      const needsGB = Math.ceil((fileSize - storageInfo.available) / (1024 * 1024 * 1024));
+      
+      return {
+        allowed: false,
+        reason: `Almacenamiento insuficiente. Necesitas ${needsGB}GB adicionales. Considera comprar tokens de almacenamiento.`,
+        storageInfo
+      };
+    } catch (error) {
+      console.error('Error checking storage:', error);
+      return {
+        allowed: false,
+        reason: 'Error verificando almacenamiento disponible'
+      };
+    }
+  }
+
+  /**
+   * Purchase storage token
+   */
+  static async purchaseStorageToken(
+    clientId: string,
+    tenantId: string,
+    tokenId: string,
+    paymentMethod: 'stripe' | 'sepa' | 'other',
+    paymentDetails?: any
+  ): Promise<{
+    success: boolean;
+    purchase_id?: string;
+    receipt_number?: string;
+    error?: string;
+  }> {
+    try {
+      console.log(`💾 [StorageTokens] Processing token purchase for client ${clientId}`);
+
+      // Get token details
+      const token = this.STORAGE_TOKENS.find(t => t.id === tokenId);
+      if (!token) {
+        return { success: false, error: 'Token inválido' };
+      }
+
+      // Get client details
+      const { data: client, error: clientError } = await supabaseServiceClient
+        .from('clients')
+        .select('*')
+        .eq('id', clientId)
+        .single();
+
+      if (clientError || !client) {
+        return { success: false, error: 'Cliente no encontrado' };
+      }
+
+      // Verify client has active subscription
+      if (client.subscription_status !== 'active') {
+        return { 
+          success: false, 
+          error: 'Solo clientes con suscripción activa pueden comprar tokens' 
+        };
+      }
+
+      // Create purchase record
+      const { data: purchase, error: purchaseError } = await supabaseServiceClient
+        .from('storage_token_purchases')
+        .insert({
+          client_id: clientId,
+          tenant_id: tenantId,
+          token_id: tokenId,
+          token_size_gb: token.size_gb,
+          price_paid: token.price,
+          payment_method: paymentMethod,
+          status: 'active',
+          purchase_date: new Date().toISOString(),
+          payment_details: paymentDetails
+        })
+        .select()
+        .single();
+
+      if (purchaseError) {
+        console.error('Error creating purchase:', purchaseError);
+        return { success: false, error: `Error en la compra: ${purchaseError.message}` };
+      }
+
+      console.log(`✅ [StorageTokens] Token purchase created: ${purchase.id}`);
+
+      // Generate receipt
+      const baseAmount = token.price / 1.21; // Remove 21% VAT
+      const taxAmount = token.price - baseAmount;
+
+      const receiptData: ReceiptData = {
+        client_id: clientId,
+        client_name: client.contact_name,
+        client_email: client.email,
+        client_company_name: client.company_name,
+        client_tax_id: client.address || 'N/A',
+        client_address: client.address,
+        amount: token.price,
+        base_amount: baseAmount,
+        tax_amount: taxAmount,
+        tax_rate: 21,
+        currency: 'EUR',
+        payment_method: paymentMethod === 'sepa' ? 'Domiciliación SEPA' : paymentMethod === 'stripe' ? 'Tarjeta' : 'Otro',
+        gateway_name: 'Compra de Token',
+        description: `Compra de ${token.name} - ${token.size_gb}GB almacenamiento adicional`,
+        subscription_plan: `Token Storage ${token.size_gb}GB`,
+        transaction_id: `TOKEN-${Date.now()}-${purchase.id.substring(0, 8)}`,
+        status: 'paid',
+        invoice_items: [{
+          description: `${token.name} - ${token.size_gb}GB almacenamiento`,
+          quantity: 1,
+          unit_price: baseAmount,
+          total: baseAmount
+        }, {
+          description: 'IVA (21%)',
+          quantity: 1,
+          unit_price: taxAmount,
+          total: taxAmount
+        }]
+      };
+
+      const receiptNumber = await ReceiptService.createReceipt(receiptData);
+      console.log(`✅ [StorageTokens] Receipt created: ${receiptNumber}`);
+
+      // Update client storage_limit
+      const newLimit = client.storage_limit + (token.size_gb * 1024 * 1024 * 1024);
+      await supabaseServiceClient
+        .from('clients')
+        .update({ 
+          storage_limit: newLimit,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', clientId);
+
+      console.log(`✅ [StorageTokens] Client storage limit updated: ${newLimit} bytes`);
+
+      // Audit log
+      await logAuditoria(
+        tenantId,
+        clientId,
+        'storage_token.purchased',
+        'token',
+        purchase.id,
+        {
+          token_name: token.name,
+          size_gb: token.size_gb,
+          price: token.price,
+          payment_method: paymentMethod,
+          receipt_number: receiptNumber,
+          new_storage_limit: newLimit
+        },
+        '127.0.0.1',
+        'StorageTokensService',
+        'success'
+      );
+
+      return {
+        success: true,
+        purchase_id: purchase.id,
+        receipt_number: receiptNumber
+      };
+
+    } catch (error) {
+      console.error('❌ [StorageTokens] Error purchasing token:', error);
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : 'Error desconocido'
+      };
+    }
+  }
+
+  /**
+   * Update client storage limit based on subscription plan (strict enforcement)
+   */
+  static async enforceStorageLimit(clientId: string): Promise<boolean> {
+    try {
+      const { data: client } = await supabaseServiceClient
+        .from('clients')
+        .select('subscription_plan')
+        .eq('id', clientId)
+        .single();
+
+      if (!client) return false;
+
+      const plan = this.STORAGE_PLANS[client.subscription_plan.toLowerCase()];
+      if (!plan) return false;
+
+      // Get purchased tokens
+      const { data: tokens } = await supabaseServiceClient
+        .from('storage_token_purchases')
+        .select('token_size_gb')
+        .eq('client_id', clientId)
+        .eq('status', 'active');
+
+      const tokensGB = (tokens || []).reduce((sum, t) => sum + t.token_size_gb, 0);
+      const totalLimit = plan.storage_limit_bytes + (tokensGB * 1024 * 1024 * 1024);
+
+      // Update client storage_limit
+      await supabaseServiceClient
+        .from('clients')
+        .update({ storage_limit: totalLimit })
+        .eq('id', clientId);
+
+      console.log(`✅ [StorageTokens] Storage limit enforced for ${client.subscription_plan}: ${totalLimit} bytes`);
+      return true;
+
+    } catch (error) {
+      console.error('Error enforcing storage limit:', error);
+      return false;
+    }
+  }
+}
