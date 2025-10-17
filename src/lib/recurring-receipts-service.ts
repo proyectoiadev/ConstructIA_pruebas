@@ -16,22 +16,28 @@ interface SubscriptionPlanPricing {
 export class RecurringReceiptsService {
   private static readonly SUBSCRIPTION_PLANS: SubscriptionPlanPricing = {
     'basic': {
-      monthly_price: 29.99,
-      base_amount: 24.79,
+      monthly_price: 89,
+      base_amount: 73.55,  // 89 / 1.21
       tax_rate: 21,
-      features: ['Hasta 5 usuarios', '10GB almacenamiento', 'Soporte por email']
+      features: ['1GB almacenamiento', 'IA básica', '1 integración CAE']
     },
     'professional': {
-      monthly_price: 79.99,
-      base_amount: 66.11,
+      monthly_price: 169,
+      base_amount: 139.67,  // 169 / 1.21
       tax_rate: 21,
-      features: ['Hasta 20 usuarios', '100GB almacenamiento', 'Soporte prioritario', 'Integraciones CAE']
+      features: ['3GB almacenamiento', 'IA avanzada', '3 integraciones CAE', 'API REST']
     },
     'enterprise': {
-      monthly_price: 199.99,
-      base_amount: 165.28,
+      monthly_price: 299,
+      base_amount: 247.11,  // 299 / 1.21
       tax_rate: 21,
-      features: ['Usuarios ilimitados', 'Almacenamiento ilimitado', 'Soporte 24/7', 'Todas las integraciones', 'API personalizada']
+      features: ['5GB almacenamiento', 'Documentos ilimitados', 'IA personalizada', 'Gestor de cuenta', 'Soporte 24/7']
+    },
+    'asesorias': {
+      monthly_price: 399,
+      base_amount: 329.75,  // 399 / 1.21
+      tax_rate: 21,
+      features: ['10GB almacenamiento', 'Hasta 20 empresas', 'IA multi-empresa', 'Panel consolidado', 'Soporte premium 24/7']
     },
     'custom': {
       monthly_price: 0, // Set manually per client
