@@ -959,6 +959,45 @@ export default function DocumentUpload() {
       return;
     }
 
+    // CRITICAL: Validate storage limit before upload
+    if (user?.id && user?.tenant_id) {
+      const totalFilesSize = selectedFiles.reduce((sum, f) => sum + f.file.size, 0);
+      
+      console.log(`📦 [DocumentUpload] Checking storage limit for ${totalFilesSize} bytes...`);
+      
+      const storageCheck = await StorageTokensService.canUploadFile(
+        user.id,
+        user.tenant_id,
+        totalFilesSize
+      );
+
+      if (!storageCheck.allowed) {
+        const storageInfo = storageCheck.storageInfo;
+        const needsGB = Math.ceil((totalFilesSize - storageInfo.available) / (1024 * 1024 * 1024));
+        
+        showConfirm(
+          `Almacenamiento insuficiente para subir ${selectedFiles.length} archivo(s).\n\nTu plan tiene un límite de almacenamiento que está por alcanzarse.`,
+          () => {
+            // Navigate to subscription page to buy tokens
+            window.location.href = '/client/subscription';
+          },
+          '⚠️ Límite de Almacenamiento Alcanzado',
+          'warning',
+          '📦',
+          [
+            `📊 Usado: ${formatBytes(storageInfo.used)} / ${formatBytes(storageInfo.limit)}`,
+            `📁 Archivos a subir: ${formatBytes(totalFilesSize)}`,
+            `❌ Espacio faltante: ${formatBytes(totalFilesSize - storageInfo.available)}`,
+            `💡 Necesitas: ~${needsGB}GB adicionales`,
+            `🛒 Puedes comprar tokens de almacenamiento en la sección Suscripción`
+          ]
+        );
+        return;
+      }
+      
+      console.log(`✅ [DocumentUpload] Storage check passed: ${storageCheck.storageInfo.available} bytes available`);
+    }
+
     setUploading(true);
     const localResults: { [fileId: string]: { success: boolean; message: string } } = {};
 
