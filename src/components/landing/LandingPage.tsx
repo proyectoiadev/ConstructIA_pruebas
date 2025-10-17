@@ -489,140 +489,327 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Planes Adaptados a tu Empresa
+              Planes de Suscripción Mensual
             </h2>
             <p className="text-xl text-gray-600">
-              Desde autónomos hasta grandes constructoras. Encuentra el plan perfecto para ti.
+              Desde autónomos hasta grandes asesorías. Encuentra el plan perfecto para ti.
+            </p>
+            <p className="text-sm text-gray-500 mt-2">
+              *Todos los precios excluyen impuestos (IVA 21%)
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {/* Plan Básico */}
-            <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-8">
-              <div className="text-center mb-8">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Básico</h3>
-                <div className="text-4xl font-bold text-gray-900 mb-2">
-                  €59<span className="text-lg text-gray-600">/mes</span>
+            <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-6 hover:shadow-xl transition-shadow">
+              <div className="text-center mb-6">
+                <div className="inline-block p-3 bg-gray-100 rounded-full mb-4">
+                  <Users className="w-8 h-8 text-gray-600" />
                 </div>
-                <p className="text-gray-600">Perfecto para autónomos y pequeñas empresas</p>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Básico</h3>
+                <div className="text-4xl font-bold text-gray-900 mb-1">
+                  €89<span className="text-lg text-gray-600">/mes</span>
+                </div>
+                <p className="text-sm text-gray-500">*Impuestos no incluidos</p>
+                <p className="text-gray-600 mt-2">Autónomos</p>
               </div>
               
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">100 documentos/mes</span>
+              <ul className="space-y-3 mb-6">
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700"><strong>1GB</strong> almacenamiento</span>
                 </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">500MB almacenamiento</span>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">100 documentos/mes</span>
                 </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">Clasificación IA básica</span>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">Clasificación IA básica</span>
                 </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">Integración Obralia</span>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">1 integración CAE</span>
                 </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">Soporte por email</span>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">Soporte por email</span>
                 </li>
               </ul>
               
-              <button className="w-full bg-gray-100 text-gray-800 py-3 px-6 rounded-lg hover:bg-gray-200 transition-colors font-semibold">
+              <button 
+                onClick={() => navigate('/client-register')}
+                className="w-full bg-gray-600 text-white py-3 px-6 rounded-lg hover:bg-gray-700 transition-colors font-semibold"
+              >
                 Comenzar Prueba
               </button>
             </div>
 
             {/* Plan Profesional */}
-            <div className="bg-white rounded-2xl shadow-xl border-2 border-green-500 p-8 relative">
+            <div className="bg-white rounded-2xl shadow-xl border-2 border-green-500 p-6 relative hover:shadow-2xl transition-shadow">
               <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                <span className="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-semibold">
+                <span className="bg-green-500 text-white px-4 py-1 rounded-full text-sm font-semibold">
                   Más Popular
                 </span>
               </div>
               
-              <div className="text-center mb-8">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Profesional</h3>
-                <div className="text-4xl font-bold text-gray-900 mb-2">
-                  €149<span className="text-lg text-gray-600">/mes</span>
+              <div className="text-center mb-6">
+                <div className="inline-block p-3 bg-green-100 rounded-full mb-4">
+                  <Building2 className="w-8 h-8 text-green-600" />
                 </div>
-                <p className="text-gray-600">Ideal para empresas medianas</p>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Profesional</h3>
+                <div className="text-4xl font-bold text-gray-900 mb-1">
+                  €169<span className="text-lg text-gray-600">/mes</span>
+                </div>
+                <p className="text-sm text-gray-500">*Impuestos no incluidos</p>
+                <p className="text-gray-600 mt-2">Autónomos con Empleados</p>
               </div>
               
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">500 documentos/mes</span>
+              <ul className="space-y-3 mb-6">
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700"><strong>3GB</strong> almacenamiento</span>
                 </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">2GB almacenamiento</span>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">500 documentos/mes</span>
                 </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">IA avanzada + OCR</span>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">IA avanzada + OCR</span>
                 </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">Múltiples integraciones</span>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">3 integraciones CAE</span>
                 </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">API personalizada</span>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">API REST</span>
                 </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">Soporte prioritario</span>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">Soporte prioritario</span>
                 </li>
               </ul>
               
-              <button className="w-full bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition-colors font-semibold">
+              <button 
+                onClick={() => navigate('/client-register')}
+                className="w-full bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition-colors font-semibold"
+              >
                 Comenzar Ahora
               </button>
             </div>
 
             {/* Plan Empresarial */}
-            <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-8">
-              <div className="text-center mb-8">
+            <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-6 hover:shadow-xl transition-shadow">
+              <div className="text-center mb-6">
+                <div className="inline-block p-3 bg-blue-100 rounded-full mb-4">
+                  <Building2 className="w-8 h-8 text-blue-600" />
+                </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">Empresarial</h3>
-                <div className="text-4xl font-bold text-gray-900 mb-2">
+                <div className="text-4xl font-bold text-gray-900 mb-1">
                   €299<span className="text-lg text-gray-600">/mes</span>
                 </div>
-                <p className="text-gray-600">Para grandes constructoras</p>
+                <p className="text-sm text-gray-500">*Impuestos no incluidos</p>
+                <p className="text-gray-600 mt-2">Empresas Constructoras</p>
               </div>
               
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">Documentos ilimitados</span>
+              <ul className="space-y-3 mb-6">
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700"><strong>5GB</strong> almacenamiento</span>
                 </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">10GB almacenamiento</span>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">Documentos ilimitados</span>
                 </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">IA personalizada</span>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">IA personalizada</span>
                 </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">Integraciones ilimitadas</span>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">Todas las integraciones</span>
                 </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">Gestor de cuenta dedicado</span>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">Gestor de cuenta</span>
                 </li>
-                <li className="flex items-center">
-                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
-                  <span className="text-gray-700">Soporte 24/7</span>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-gray-700">Soporte 24/7</span>
                 </li>
               </ul>
               
-              <button className="w-full bg-gray-100 text-gray-800 py-3 px-6 rounded-lg hover:bg-gray-200 transition-colors font-semibold">
+              <button 
+                onClick={() => navigate('/client-register')}
+                className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
+              >
+                Comenzar Ahora
+              </button>
+            </div>
+
+            {/* Plan Asesorías - NUEVO */}
+            <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl shadow-xl border-2 border-purple-500 p-6 hover:shadow-2xl transition-shadow">
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                <span className="bg-purple-500 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                  Para Asesorías
+                </span>
+              </div>
+              
+              <div className="text-center mb-6">
+                <div className="inline-block p-3 bg-purple-200 rounded-full mb-4">
+                  <Award className="w-8 h-8 text-purple-700" />
+                </div>
+                <h3 className="text-2xl font-bold text-purple-900 mb-2">Asesorías</h3>
+                <div className="text-4xl font-bold text-purple-900 mb-1">
+                  €399<span className="text-lg text-purple-700">/mes</span>
+                </div>
+                <p className="text-sm text-purple-600">*Impuestos no incluidos</p>
+                <p className="text-purple-700 mt-2 font-semibold">Hasta 20 Empresas</p>
+              </div>
+              
+              <ul className="space-y-3 mb-6">
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-purple-600 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-purple-900 font-semibold"><strong>10GB</strong> almacenamiento</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-purple-600 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-purple-900">Hasta 20 empresas</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-purple-600 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-purple-900">Documentos ilimitados</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-purple-600 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-purple-900">IA multi-empresa</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-purple-600 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-purple-900">Panel consolidado</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-purple-600 mr-2 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-purple-900">Soporte premium 24/7</span>
+                </li>
+              </ul>
+              
+              <button 
+                onClick={() => navigate('/client-register')}
+                className="w-full bg-purple-600 text-white py-3 px-6 rounded-lg hover:bg-purple-700 transition-colors font-semibold shadow-lg"
+              >
                 Contactar Ventas
               </button>
+            </div>
+          </div>
+
+          {/* Tokens de Almacenamiento Section */}
+          <div className="mt-20">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                💾 Tokens de Almacenamiento Adicional
+              </h2>
+              <p className="text-lg text-gray-600 mb-2">
+                Amplía tu capacidad de almacenamiento cuando lo necesites
+              </p>
+              <p className="text-sm text-gray-500">
+                *Compra única - No recurrente | Solo disponible para clientes con suscripción activa
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+              {/* Token 3GB */}
+              <div className="bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-2xl shadow-lg border-2 border-cyan-400 p-6 hover:shadow-xl transition-shadow">
+                <div className="text-center mb-6">
+                  <div className="inline-block p-3 bg-cyan-200 rounded-full mb-4">
+                    <Database className="w-8 h-8 text-cyan-700" />
+                  </div>
+                  <h3 className="text-xl font-bold text-cyan-900 mb-2">Token 3GB</h3>
+                  <div className="text-3xl font-bold text-cyan-900 mb-1">
+                    €29<span className="text-base text-cyan-700">/única vez</span>
+                  </div>
+                  <p className="text-xs text-cyan-600">*Impuestos no incluidos</p>
+                </div>
+                
+                <ul className="space-y-2 mb-6">
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 text-cyan-600 mr-2 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm text-cyan-900">+3GB de almacenamiento</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 text-cyan-600 mr-2 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm text-cyan-900">Pago único, no recurrente</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 text-cyan-600 mr-2 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm text-cyan-900">Se suma a tu plan actual</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 text-cyan-600 mr-2 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm text-cyan-900">Activación inmediata</span>
+                  </li>
+                </ul>
+                
+                <button 
+                  onClick={() => navigate('/client-login')}
+                  className="w-full bg-cyan-600 text-white py-3 px-6 rounded-lg hover:bg-cyan-700 transition-colors font-semibold"
+                >
+                  Comprar Token
+                </button>
+              </div>
+
+              {/* Token 8GB */}
+              <div className="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-2xl shadow-lg border-2 border-indigo-400 p-6 hover:shadow-xl transition-shadow relative">
+                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                  <span className="bg-indigo-500 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                    Mejor Valor
+                  </span>
+                </div>
+                
+                <div className="text-center mb-6">
+                  <div className="inline-block p-3 bg-indigo-200 rounded-full mb-4">
+                    <Database className="w-8 h-8 text-indigo-700" />
+                  </div>
+                  <h3 className="text-xl font-bold text-indigo-900 mb-2">Token 8GB</h3>
+                  <div className="text-3xl font-bold text-indigo-900 mb-1">
+                    €39<span className="text-base text-indigo-700">/única vez</span>
+                  </div>
+                  <p className="text-xs text-indigo-600">*Impuestos no incluidos</p>
+                  <p className="text-xs text-indigo-700 mt-1 font-semibold">Ahorra €23 vs 2 tokens de 3GB</p>
+                </div>
+                
+                <ul className="space-y-2 mb-6">
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 text-indigo-600 mr-2 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm text-indigo-900">+8GB de almacenamiento</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 text-indigo-600 mr-2 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm text-indigo-900">Pago único, no recurrente</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 text-indigo-600 mr-2 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm text-indigo-900">Se suma a tu plan actual</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 text-indigo-600 mr-2 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm text-indigo-900">Activación inmediata</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 text-indigo-600 mr-2 flex-shrink-0 mt-0.5" />
+                    <span className="text-sm text-indigo-900 font-semibold">Precio más económico</span>
+                  </li>
+                </ul>
+                
+                <button 
+                  onClick={() => navigate('/client-login')}
+                  className="w-full bg-indigo-600 text-white py-3 px-6 rounded-lg hover:bg-indigo-700 transition-colors font-semibold"
+                >
+                  Comprar Token
+                </button>
+              </div>
             </div>
           </div>
         </div>
