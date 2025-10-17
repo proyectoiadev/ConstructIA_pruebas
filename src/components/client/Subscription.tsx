@@ -6,6 +6,7 @@ import { useClientData } from '../../hooks/useClientData';
 import { supabaseServiceClient } from '../../lib/supabase-real';
 import { getAllReceipts, getSEPAMandates } from '../../lib/supabase';
 import CheckoutModal from './CheckoutModal';
+import StorageTokensPurchase from './StorageTokensPurchase';
 
 export default function Subscription() {
   const navigate = useNavigate();
