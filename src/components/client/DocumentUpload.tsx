@@ -35,6 +35,7 @@ import { useSuspensionStatus } from '../../hooks/useSuspensionStatus';
 import SuspensionBlocker from '../common/SuspensionBlocker';
 import ConfirmModal from '../common/ConfirmModal';
 import { useModal } from '../../hooks/useModal';
+import { StorageTokensService } from '../../lib/storage-tokens-service';
 
 interface Empresa {
   id: string;
