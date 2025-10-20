@@ -378,7 +378,8 @@ const Documents: React.FC = () => {
     try {
       const viewUrl = await fileStorageService.getDownloadUrl(documentPath);
       if (viewUrl) {
-        window.open(viewUrl, '_blank', 'noopener,noreferrer');
+        // CRITICAL: ALWAYS open in new tab using helper
+        openDocumentInNewTab(viewUrl, documentPath.split('/').pop());
       } else {
         console.error('❌ [ClientDocuments] Could not generate view URL');
         const notification = document.createElement('div');
