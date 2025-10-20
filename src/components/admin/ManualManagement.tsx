@@ -44,6 +44,7 @@ import { manualManagementService, type ManualDocument, type ClientGroup, type Pl
 import { useAuth } from '../../lib/auth-context';
 import PlatformCredentialsModal from './PlatformCredentialsModal';
 import ConfirmModal from '../common/ConfirmModal';
+import { openDocumentInNewTab } from '../../utils/document-helpers';
 
 interface QueueStats {
   total: number;
