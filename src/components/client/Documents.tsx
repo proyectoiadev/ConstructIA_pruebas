@@ -335,18 +335,32 @@ const Documents: React.FC = () => {
     }
 
     try {
+      console.log(`⬇️ [ClientDocuments] Downloading: ${originalFileName}`);
+      
       const downloadUrl = await fileStorageService.getDownloadUrl(documentPath);
 
       if (downloadUrl) {
+        // CRITICAL: ALWAYS use new tab with download attribute
         const link = document.createElement('a');
         link.href = downloadUrl;
         link.download = originalFileName;
+        link.target = '_blank';              // ← FUERZA nueva pestaña si no descarga
+        link.rel = 'noopener noreferrer';    // ← Seguridad
+        link.style.display = 'none';
+        
         document.body.appendChild(link);
         link.click();
-        document.body.removeChild(link);
+        
+        // Remove after delay
+        setTimeout(() => {
+          if (link.parentNode) {
+            document.body.removeChild(link);
+          }
+        }, 100);
+        
+        console.log('✅ [ClientDocuments] Download initiated (or opened in new tab)');
       } else {
         console.error('❌ [ClientDocuments] Could not generate download URL');
-        // Show non-blocking notification instead of alert
         const notification = document.createElement('div');
         notification.className = 'fixed top-4 right-4 bg-red-600 text-white p-4 rounded-lg shadow-lg z-50';
         notification.textContent = 'No se pudo generar el enlace de descarga';
@@ -355,7 +369,6 @@ const Documents: React.FC = () => {
       }
     } catch (err) {
       console.error('Error downloading document:', err);
-      // Show non-blocking notification instead of alert
       const notification = document.createElement('div');
       notification.className = 'fixed top-4 right-4 bg-red-600 text-white p-4 rounded-lg shadow-lg z-50';
       notification.textContent = 'Error al descargar el documento';
