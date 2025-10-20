@@ -1,5 +1,23 @@
-// Helper utilities for document handling
-// Ensures all documents ALWAYS open in new tab
+// ============================================================================
+// DIRECTRIZ ESTRICTA DE CONSTRUCTIA
+// ============================================================================
+// REGLA OBLIGATORIA: Todos los documentos, archivos, PDFs, imágenes, etc.
+// DEBEN abrirse SIEMPRE en una NUEVA PESTAÑA del navegador.
+//
+// NUNCA se debe permitir que un documento se abra en la misma pestaña
+// que la aplicación, ya que esto interrumpe el flujo de trabajo del usuario.
+//
+// MÉTODOS APROBADOS:
+// 1. target="_blank" en anchors
+// 2. window.open() con '_blank'
+// 3. Combinación de ambos (recomendado)
+//
+// MÉTODOS PROHIBIDOS:
+// ❌ Navegación directa (location.href = url)
+// ❌ Anchors sin target="_blank"
+// ❌ window.open() sin '_blank'
+// ❌ iframes que reemplacen contenido
+// ============================================================================
 
 /**
  * Opens a document URL in a new tab with security options
@@ -24,7 +42,7 @@ export const openDocumentInNewTab = (url: string, fileName?: string): void => {
   // Programmatic click
   tempLink.click();
   
-  // Remove from DOM
+  // Remove from DOM after delay
   setTimeout(() => {
     if (tempLink.parentNode) {
       document.body.removeChild(tempLink);
@@ -53,23 +71,33 @@ export const openDocumentInNewTab = (url: string, fileName?: string): void => {
 
 /**
  * Downloads a document
+ * CRITICAL: Uses target="_blank" to ensure download opens in new tab if browser can't force download
  * @param url - Document URL
  * @param fileName - File name for download
  */
 export const downloadDocument = (url: string, fileName: string): void => {
   console.log(`⬇️ [DocumentHelper] Downloading: ${fileName}`);
   
+  // CRITICAL: ALWAYS include target="_blank" even for downloads
+  // If browser can't force download (e.g., PDF), it will open in new tab instead of same page
   const link = document.createElement('a');
   link.href = url;
   link.download = fileName;
-  link.target = '_blank';  // Fallback to new tab if download fails
-  link.rel = 'noopener noreferrer';
+  link.target = '_blank';              // ← CRITICAL: Forces new tab if download fails
+  link.rel = 'noopener noreferrer';    // Security
+  link.style.display = 'none';
   
   document.body.appendChild(link);
   link.click();
-  document.body.removeChild(link);
   
-  console.log('✅ [DocumentHelper] Download initiated');
+  // Remove after delay
+  setTimeout(() => {
+    if (link.parentNode) {
+      document.body.removeChild(link);
+    }
+  }, 100);
+  
+  console.log('✅ [DocumentHelper] Download initiated (or opened in new tab if download not supported)');
 };
 
 /**
