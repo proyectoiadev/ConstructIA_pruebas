@@ -1029,16 +1029,26 @@ export default function ManualManagement() {
                                 <td className="py-3 px-4">
                                   <div className="flex items-center gap-1">
                                     <button
-                                      onClick={() => handleViewDocument(doc.id, doc.original_name)}
+                                      onClick={(e) => {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        handleViewDocument(doc.id, doc.original_name);
+                                      }}
                                       className="p-1 text-gray-400 hover:text-blue-600 transition-colors"
                                       title="Ver documento en nueva pestaña"
+                                      type="button"
                                     >
                                       <Eye className="w-4 h-4" />
                                     </button>
                                     <button
-                                      onClick={() => handleDownloadDocument(doc.id, doc.original_name)}
+                                      onClick={(e) => {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        handleDownloadDocument(doc.id, doc.original_name);
+                                      }}
                                       className="p-1 text-gray-400 hover:text-blue-600 transition-colors"
                                       title="Descargar documento"
+                                      type="button"
                                     >
                                       <Download className="w-4 h-4" />
                                     </button>
