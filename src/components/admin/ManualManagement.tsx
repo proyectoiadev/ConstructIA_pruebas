@@ -366,17 +366,37 @@ export default function ManualManagement() {
 
   const handleViewDocument = async (documentId: string, fileName: string) => {
     try {
+      console.log(`👁️ [ManualManagement] Viewing document: ${fileName}`);
+      
       const viewUrl = await manualManagementService.downloadDocument(documentId);
       
       if (viewUrl) {
-        // Open document in new tab
-        window.open(viewUrl, '_blank', 'noopener,noreferrer');
+        // CRITICAL: ALWAYS open in new tab using helper
+        openDocumentInNewTab(viewUrl, fileName);
       } else {
-        alert('❌ Error al generar enlace para visualizar');
+        setConfirmModal({
+          isOpen: true,
+          title: 'Error al Visualizar',
+          message: 'No se pudo generar el enlace para visualizar el documento.',
+          type: 'danger',
+          emoji: '❌',
+          confirmText: 'Entendido',
+          cancelText: '',
+          onConfirm: () => {}
+        });
       }
     } catch (error) {
       console.error('Error viewing document:', error);
-      alert('❌ Error al visualizar documento');
+      setConfirmModal({
+        isOpen: true,
+        title: 'Error de Visualización',
+        message: 'Ocurrió un error al intentar visualizar el documento.',
+        type: 'danger',
+        emoji: '❌',
+        confirmText: 'Entendido',
+        cancelText: '',
+        onConfirm: () => {}
+      });
     }
   };
   const handleUpdateDocumentStatus = async (
