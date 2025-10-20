@@ -127,7 +127,16 @@ export default function LandingPage() {
                   Comenzar Prueba Gratuita
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </button>
-                <button className="border border-gray-300 text-gray-700 px-8 py-4 rounded-lg hover:bg-gray-50 transition-colors font-semibold">
+                <button 
+                  onClick={() => {
+                    // Scroll to demo section or open demo video
+                    const demoSection = document.getElementById('caracteristicas');
+                    if (demoSection) {
+                      demoSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
+                  className="border border-gray-300 text-gray-700 px-8 py-4 rounded-lg hover:bg-gray-50 transition-colors font-semibold"
+                >
                   Ver Demo en Vivo
                 </button>
               </div>
