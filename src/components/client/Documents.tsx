@@ -6,6 +6,7 @@ import { supabaseServiceClient } from '../../lib/supabase-real';
 import { getAllTenantDocumentsNoRLS } from '../../lib/supabase-real';
 import { useSuspensionStatus } from '../../hooks/useSuspensionStatus';
 import SuspensionBlocker from '../common/SuspensionBlocker';
+import { openDocumentInNewTab } from '../../utils/document-helpers';
 
 const Documents: React.FC = () => {
   const { user } = useAuth();
