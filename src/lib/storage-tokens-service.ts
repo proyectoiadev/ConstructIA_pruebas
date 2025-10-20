@@ -75,16 +75,26 @@ export class StorageTokensService {
     tokens_purchased: number;
   }> {
     try {
+      console.log(`📊 [StorageTokens] Getting storage info for client ${clientId}`);
+      
       // Get client subscription plan
       const { data: client, error: clientError } = await supabaseServiceClient
         .from('clients')
         .select('subscription_plan, storage_limit')
         .eq('id', clientId)
-        .single();
+        .maybeSingle();
 
-      if (clientError || !client) {
+      if (clientError) {
+        console.error('❌ [StorageTokens] Error fetching client:', clientError);
+        throw new Error(`Database error: ${clientError.message}`);
+      }
+
+      if (!client) {
+        console.error('❌ [StorageTokens] Client not found:', clientId);
         throw new Error('Client not found');
       }
+
+      console.log(`✅ [StorageTokens] Client found: ${client.subscription_plan}`);
 
       // Get actual storage used from documents
       const { data: documents, error: docsError } = await supabaseServiceClient
@@ -93,28 +103,48 @@ export class StorageTokensService {
         .eq('tenant_id', tenantId);
 
       if (docsError) {
-        throw new Error(`Error fetching documents: ${docsError.message}`);
+        console.warn('⚠️ [StorageTokens] Error fetching documents, assuming 0:', docsError);
       }
 
       const usedBytes = (documents || []).reduce((sum, doc) => sum + (doc.size_bytes || 0), 0);
+      console.log(`📊 [StorageTokens] Documents storage used: ${usedBytes} bytes`);
 
       // Calculate limit (base plan + purchased tokens)
       const basePlan = this.STORAGE_PLANS[client.subscription_plan.toLowerCase()] || this.STORAGE_PLANS['professional'];
       const baseLimit = basePlan.storage_limit_bytes;
 
-      // Get purchased tokens
-      const { data: tokensPurchased, error: tokensError } = await supabaseServiceClient
-        .from('storage_token_purchases')
-        .select('token_size_gb')
-        .eq('client_id', clientId)
-        .eq('status', 'active');
+      // Try to get purchased tokens (may fail if table doesn't exist yet)
+      let tokensGB = 0;
+      try {
+        const { data: tokensPurchased, error: tokensError } = await supabaseServiceClient
+          .from('storage_token_purchases')
+          .select('token_size_gb')
+          .eq('client_id', clientId)
+          .eq('status', 'active');
 
-      const tokensGB = (tokensPurchased || []).reduce((sum, token) => sum + (token.token_size_gb || 0), 0);
+        if (tokensError) {
+          console.warn('⚠️ [StorageTokens] Table storage_token_purchases might not exist yet:', tokensError);
+        } else {
+          tokensGB = (tokensPurchased || []).reduce((sum, token) => sum + (token.token_size_gb || 0), 0);
+          console.log(`📊 [StorageTokens] Tokens purchased: ${tokensGB}GB`);
+        }
+      } catch (tokenError) {
+        console.warn('⚠️ [StorageTokens] Could not check tokens (table may not exist):', tokenError);
+      }
+
       const tokensBytes = tokensGB * 1024 * 1024 * 1024;
 
       const totalLimit = baseLimit + tokensBytes;
       const available = totalLimit - usedBytes;
       const percentage = totalLimit > 0 ? (usedBytes / totalLimit) * 100 : 0;
+
+      console.log(`✅ [StorageTokens] Storage info calculated:`, {
+        used: usedBytes,
+        limit: totalLimit,
+        available,
+        percentage: percentage.toFixed(2) + '%',
+        tokens_gb: tokensGB
+      });
 
       return {
         used: usedBytes,
@@ -125,7 +155,7 @@ export class StorageTokensService {
         tokens_purchased: tokensGB
       };
     } catch (error) {
-      console.error('Error getting storage info:', error);
+      console.error('❌ [StorageTokens] Error in getClientStorageInfo:', error);
       throw error;
     }
   }
