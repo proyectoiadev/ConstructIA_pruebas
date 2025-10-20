@@ -65,8 +65,10 @@ export class StorageTokensService {
 
   /**
    * Get current storage usage and limit for a client
+   * @param userIdOrClientId - Can be either user.id (from auth) or client.id
+   * @param tenantId - Tenant ID for the client
    */
-  static async getClientStorageInfo(clientId: string, tenantId: string): Promise<{
+  static async getClientStorageInfo(userIdOrClientId: string, tenantId: string): Promise<{
     used: number;
     limit: number;
     available: number;
@@ -75,14 +77,37 @@ export class StorageTokensService {
     tokens_purchased: number;
   }> {
     try {
-      console.log(`📊 [StorageTokens] Getting storage info for client ${clientId}`);
+      console.log(`📊 [StorageTokens] Getting storage info for user/client ${userIdOrClientId}`);
       
-      // Get client subscription plan
-      const { data: client, error: clientError } = await supabaseServiceClient
+      // Try to find client by user_id first (most common case)
+      let client = null;
+      let clientError = null;
+      
+      // Method 1: Search by user_id (auth user id)
+      const { data: clientByUserId, error: error1 } = await supabaseServiceClient
         .from('clients')
-        .select('subscription_plan, storage_limit')
-        .eq('id', clientId)
+        .select('id, subscription_plan, storage_limit')
+        .eq('user_id', userIdOrClientId)
         .maybeSingle();
+
+      if (clientByUserId) {
+        client = clientByUserId;
+        console.log(`✅ [StorageTokens] Client found by user_id: ${client.id}`);
+      } else {
+        // Method 2: Search by client id directly
+        const { data: clientById, error: error2 } = await supabaseServiceClient
+          .from('clients')
+          .select('id, subscription_plan, storage_limit')
+          .eq('id', userIdOrClientId)
+          .maybeSingle();
+
+        if (clientById) {
+          client = clientById;
+          console.log(`✅ [StorageTokens] Client found by id: ${client.id}`);
+        } else {
+          clientError = error1 || error2;
+        }
+      }
 
       if (clientError) {
         console.error('❌ [StorageTokens] Error fetching client:', clientError);
@@ -90,11 +115,11 @@ export class StorageTokensService {
       }
 
       if (!client) {
-        console.error('❌ [StorageTokens] Client not found:', clientId);
-        throw new Error('Client not found');
+        console.error('❌ [StorageTokens] Client not found with user_id or id:', userIdOrClientId);
+        throw new Error('Cliente no encontrado. Asegúrese de tener una cuenta activa.');
       }
 
-      console.log(`✅ [StorageTokens] Client found: ${client.subscription_plan}`);
+      console.log(`✅ [StorageTokens] Client found: ${client.subscription_plan}, limit: ${client.storage_limit}`);
 
       // Get actual storage used from documents
       const { data: documents, error: docsError } = await supabaseServiceClient
