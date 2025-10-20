@@ -345,22 +345,54 @@ export default function ManualManagement() {
 
   const handleDownloadDocument = async (documentId: string, fileName: string) => {
     try {
+      console.log(`⬇️ [ManualManagement] Downloading document: ${fileName}`);
+      
       const downloadUrl = await manualManagementService.downloadDocument(documentId);
       
       if (downloadUrl) {
-        // Create temporary link and trigger download
+        // CRITICAL: ALWAYS use new tab with download attribute
         const link = document.createElement('a');
         link.href = downloadUrl;
         link.download = fileName;
+        link.target = '_blank';              // ← FUERZA nueva pestaña si no descarga
+        link.rel = 'noopener noreferrer';    // ← Seguridad
+        link.style.display = 'none';
+        
         document.body.appendChild(link);
         link.click();
-        document.body.removeChild(link);
+        
+        // Remove after delay
+        setTimeout(() => {
+          if (link.parentNode) {
+            document.body.removeChild(link);
+          }
+        }, 100);
+        
+        console.log('✅ [ManualManagement] Download initiated (or opened in new tab)');
       } else {
-        alert('❌ Error al generar enlace de descarga');
+        setConfirmModal({
+          isOpen: true,
+          title: 'Error de Descarga',
+          message: 'No se pudo generar el enlace de descarga del documento.',
+          type: 'danger',
+          emoji: '❌',
+          confirmText: 'Entendido',
+          cancelText: '',
+          onConfirm: () => {}
+        });
       }
     } catch (error) {
       console.error('Error downloading document:', error);
-      alert('❌ Error al descargar documento');
+      setConfirmModal({
+        isOpen: true,
+        title: 'Error al Descargar',
+        message: 'Ocurrió un error al intentar descargar el documento.',
+        type: 'danger',
+        emoji: '❌',
+        confirmText: 'Entendido',
+        cancelText: '',
+        onConfirm: () => {}
+      });
     }
   };
 
