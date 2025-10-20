@@ -3,21 +3,39 @@
 
 /**
  * Opens a document URL in a new tab with security options
+ * CRITICAL: ALWAYS forces new tab, never same page
  * @param url - Document URL to open
  * @param fileName - Optional file name for logging
  */
 export const openDocumentInNewTab = (url: string, fileName?: string): void => {
-  console.log(`📄 [DocumentHelper] Opening document in new tab: ${fileName || url}`);
+  console.log(`📄 [DocumentHelper] Opening document in NEW TAB: ${fileName || url}`);
   
-  // CRITICAL: Always open in new tab with security options
-  const newWindow = window.open(url, '_blank', 'noopener,noreferrer');
+  // CRITICAL METHOD 1: Create temporary anchor with target="_blank"
+  const tempLink = document.createElement('a');
+  tempLink.href = url;
+  tempLink.target = '_blank';
+  tempLink.rel = 'noopener noreferrer';
+  tempLink.style.display = 'none';
   
-  if (!newWindow) {
-    console.error('❌ [DocumentHelper] Popup blocked or error opening document');
-    alert('⚠️ No se pudo abrir el documento.\n\nPor favor, permite ventanas emergentes en tu navegador y vuelve a intentarlo.');
-  } else {
-    console.log('✅ [DocumentHelper] Document opened successfully in new tab');
-  }
+  document.body.appendChild(tempLink);
+  tempLink.click();
+  document.body.removeChild(tempLink);
+  
+  console.log('✅ [DocumentHelper] Document opened in new tab via anchor method');
+  
+  // CRITICAL METHOD 2: Also try window.open as backup
+  setTimeout(() => {
+    try {
+      const newWindow = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!newWindow) {
+        console.warn('⚠️ [DocumentHelper] window.open returned null - might be blocked');
+      } else {
+        console.log('✅ [DocumentHelper] window.open succeeded as backup');
+      }
+    } catch (err) {
+      console.warn('⚠️ [DocumentHelper] window.open failed:', err);
+    }
+  }, 100);
 };
 
 /**
