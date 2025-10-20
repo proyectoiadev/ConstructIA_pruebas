@@ -4,38 +4,51 @@
 /**
  * Opens a document URL in a new tab with security options
  * CRITICAL: ALWAYS forces new tab, never same page
+ * Uses multiple methods to ensure new tab behavior
  * @param url - Document URL to open
  * @param fileName - Optional file name for logging
  */
 export const openDocumentInNewTab = (url: string, fileName?: string): void => {
-  console.log(`📄 [DocumentHelper] Opening document in NEW TAB: ${fileName || url}`);
+  console.log(`📄 [DocumentHelper] FORCING document to open in NEW TAB: ${fileName || url}`);
   
-  // CRITICAL METHOD 1: Create temporary anchor with target="_blank"
+  // CRITICAL METHOD 1: Create temporary anchor with target="_blank" (most reliable)
   const tempLink = document.createElement('a');
   tempLink.href = url;
-  tempLink.target = '_blank';
-  tempLink.rel = 'noopener noreferrer';
+  tempLink.target = '_blank';           // ← FORCES new tab
+  tempLink.rel = 'noopener noreferrer'; // Security
   tempLink.style.display = 'none';
   
+  // Add to DOM
   document.body.appendChild(tempLink);
+  
+  // Programmatic click
   tempLink.click();
-  document.body.removeChild(tempLink);
   
-  console.log('✅ [DocumentHelper] Document opened in new tab via anchor method');
-  
-  // CRITICAL METHOD 2: Also try window.open as backup
+  // Remove from DOM
   setTimeout(() => {
-    try {
-      const newWindow = window.open(url, '_blank', 'noopener,noreferrer');
-      if (!newWindow) {
-        console.warn('⚠️ [DocumentHelper] window.open returned null - might be blocked');
-      } else {
-        console.log('✅ [DocumentHelper] window.open succeeded as backup');
-      }
-    } catch (err) {
-      console.warn('⚠️ [DocumentHelper] window.open failed:', err);
+    if (tempLink.parentNode) {
+      document.body.removeChild(tempLink);
     }
   }, 100);
+  
+  console.log('✅ [DocumentHelper] Method 1 executed: Anchor click with target="_blank"');
+  
+  // CRITICAL METHOD 2: window.open as double backup
+  // This runs 150ms after to ensure it doesn't interfere with Method 1
+  setTimeout(() => {
+    try {
+      const newWindow = window.open(url, '_blank', 'noopener,noreferrer,width=1200,height=800');
+      if (newWindow) {
+        console.log('✅ [DocumentHelper] Method 2 succeeded: window.open backup');
+        // Focus the new window
+        newWindow.focus();
+      } else {
+        console.warn('⚠️ [DocumentHelper] Method 2: window.open returned null (might be blocked by popup blocker)');
+      }
+    } catch (err) {
+      console.warn('⚠️ [DocumentHelper] Method 2 failed:', err);
+    }
+  }, 150);
 };
 
 /**
