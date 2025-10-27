@@ -63,6 +63,7 @@ interface MessageKPIs {
 
 export default function MessagingModule() {
   const { user } = useAuth();
+  const { showAlert } = useModal();
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'send-message' | 'message-history' | 'client-status'>('send-message');
   const [clients, setClients] = useState<Client[]>([]);
