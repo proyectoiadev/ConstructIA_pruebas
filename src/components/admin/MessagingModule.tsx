@@ -179,7 +179,7 @@ export default function MessagingModule() {
     e.preventDefault();
     
     if (!messageForm.subject.trim() || !messageForm.message.trim() || messageForm.client_ids.length === 0) {
-      alert('Por favor complete todos los campos requeridos');
+      await showAlert('⚠️ Por favor complete todos los campos requeridos', 'warning');
       return;
     }
 
