@@ -672,58 +672,91 @@ export default function ClientCheckout() {
             <div>
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Método de Pago</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Stripe Payment */}
-                <div
-                  className={`border-2 rounded-lg p-4 cursor-pointer transition-all ${
-                    selectedPaymentMethod === 'stripe' 
-                      ? 'border-blue-500 bg-blue-50' 
-                      : 'border-gray-200 hover:border-gray-300'
-                  }`}
-                  onClick={() => setSelectedPaymentMethod('stripe')}
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center">
-                      <CreditCard className="w-6 h-6 text-blue-600 mr-3" />
-                      <div>
-                        <h4 className="font-semibold text-gray-900">Tarjeta de Crédito</h4>
-                        <p className="text-sm text-gray-600">Visa, Mastercard, American Express</p>
+                {/* Stripe Payment - Solo si está activa */}
+                {stripeGateway && (
+                  <div
+                    className={`border-2 rounded-lg p-4 cursor-pointer transition-all ${
+                      selectedPaymentMethod === 'stripe' 
+                        ? 'border-blue-500 bg-blue-50' 
+                        : 'border-gray-200 hover:border-gray-300'
+                    }`}
+                    onClick={() => setSelectedPaymentMethod('stripe')}
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center">
+                        {stripeGateway.logo_base64 ? (
+                          <img 
+                            src={stripeGateway.logo_base64} 
+                            alt="Stripe"
+                            className="w-12 h-8 object-contain mr-3"
+                          />
+                        ) : (
+                          <CreditCard className="w-6 h-6 text-blue-600 mr-3" />
+                        )}
+                        <div>
+                          <h4 className="font-semibold text-gray-900">Tarjeta de Crédito</h4>
+                          <p className="text-sm text-gray-600">Visa, Mastercard, American Express</p>
+                        </div>
                       </div>
+                      {selectedPaymentMethod === 'stripe' && (
+                        <CheckCircle className="w-5 h-5 text-blue-500" />
+                      )}
                     </div>
-                    {selectedPaymentMethod === 'stripe' && (
-                      <CheckCircle className="w-5 h-5 text-blue-500" />
-                    )}
+                    <div className="text-xs text-gray-500">
+                      Procesado por {stripeGateway.name} • Pago inmediato • SSL seguro
+                    </div>
                   </div>
-                  <div className="text-xs text-gray-500">
-                    Procesado por Stripe • Pago inmediato • SSL seguro
-                  </div>
-                </div>
+                )}
 
-                {/* SEPA Payment */}
-                <div
-                  className={`border-2 rounded-lg p-4 cursor-pointer transition-all ${
-                    selectedPaymentMethod === 'sepa' 
-                      ? 'border-green-500 bg-green-50' 
-                      : 'border-gray-200 hover:border-gray-300'
-                  }`}
-                  onClick={() => setSelectedPaymentMethod('sepa')}
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center">
-                      <Building className="w-6 h-6 text-green-600 mr-3" />
-                      <div>
-                        <h4 className="font-semibold text-gray-900">Domiciliación SEPA</h4>
-                        <p className="text-sm text-gray-600">Débito directo desde tu cuenta bancaria</p>
+                {/* SEPA Payment - Solo si está activa */}
+                {sepaGateway && (
+                  <div
+                    className={`border-2 rounded-lg p-4 cursor-pointer transition-all ${
+                      selectedPaymentMethod === 'sepa' 
+                        ? 'border-green-500 bg-green-50' 
+                        : 'border-gray-200 hover:border-gray-300'
+                    }`}
+                    onClick={() => setSelectedPaymentMethod('sepa')}
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center">
+                        {sepaGateway.logo_base64 ? (
+                          <img 
+                            src={sepaGateway.logo_base64} 
+                            alt="SEPA"
+                            className="w-12 h-8 object-contain mr-3"
+                          />
+                        ) : (
+                          <Building className="w-6 h-6 text-green-600 mr-3" />
+                        )}
+                        <div>
+                          <h4 className="font-semibold text-gray-900">Domiciliación SEPA</h4>
+                          <p className="text-sm text-gray-600">Débito directo desde tu cuenta bancaria</p>
+                        </div>
                       </div>
+                      {selectedPaymentMethod === 'sepa' && (
+                        <CheckCircle className="w-5 h-5 text-green-500" />
+                      )}
                     </div>
-                    {selectedPaymentMethod === 'sepa' && (
-                      <CheckCircle className="w-5 h-5 text-green-500" />
-                    )}
+                    <div className="text-xs text-gray-500">
+                      Mandato {sepaGateway.name} • Débito automático • Zona Euro
+                    </div>
                   </div>
-                  <div className="text-xs text-gray-500">
-                    Mandato SEPA • Débito automático • Zona Euro
+                )}
+              </div>
+
+              {/* Mensaje si no hay pasarelas activas */}
+              {!stripeGateway && !sepaGateway && (
+                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                  <div className="flex items-center">
+                    <AlertTriangle className="w-5 h-5 text-yellow-600 mr-3" />
+                    <div>
+                      <p className="text-sm text-yellow-800 font-medium">No hay métodos de pago disponibles</p>
+                      <p className="text-xs text-yellow-600 mt-1">Por favor contacta con el administrador.</p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
           )}
 
