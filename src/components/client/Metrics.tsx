@@ -77,32 +77,74 @@ export default function Metrics() {
 
   const calculateMetrics = (docs: any[]) => {
     try {
-      // Calcular métricas reales
-      const currentMonth = new Date().getMonth();
-      const currentYear = new Date().getFullYear();
+      if (docs.length === 0) {
+        console.log('ℹ️ [Metrics] No documents to calculate metrics');
+        return;
+      }
+
+      console.log(`📊 [Metrics] Calculating metrics for ${docs.length} documents, period: ${selectedPeriod}`);
+
+      // Filter documents by selected period
+      const now = new Date();
+      let filteredDocs = docs;
       
-      const documentsThisMonth = documentos.filter(doc => {
+      if (selectedPeriod === 'month') {
+        // Current month
+        filteredDocs = docs.filter(doc => {
+          const docDate = new Date(doc.created_at);
+          return docDate.getMonth() === now.getMonth() && 
+                 docDate.getFullYear() === now.getFullYear();
+        });
+      } else if (selectedPeriod === 'quarter') {
+        // Last 3 months
+        const threeMonthsAgo = new Date();
+        threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+        filteredDocs = docs.filter(doc => new Date(doc.created_at) >= threeMonthsAgo);
+      } else if (selectedPeriod === 'semester') {
+        // Last 6 months
+        const sixMonthsAgo = new Date();
+        sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
+        filteredDocs = docs.filter(doc => new Date(doc.created_at) >= sixMonthsAgo);
+      } else if (selectedPeriod === 'year') {
+        // Last 12 months
+        const oneYearAgo = new Date();
+        oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+        filteredDocs = docs.filter(doc => new Date(doc.created_at) >= oneYearAgo);
+      }
+      // 'all' uses all documents
+      
+      console.log(`📊 [Metrics] Filtered to ${filteredDocs.length} documents for period: ${selectedPeriod}`);
+
+      // Calculate for current month (always)
+      const currentMonth = now.getMonth();
+      const currentYear = now.getFullYear();
+      
+      const documentsThisMonth = docs.filter(doc => {
         const docDate = new Date(doc.created_at);
         return docDate.getMonth() === currentMonth && docDate.getFullYear() === currentYear;
       }).length;
       
-      const avgConfidence = documentos.length > 0 
-        ? documentos.reduce((sum, d) => sum + 85, 0) / documentos.length // Use fixed confidence for documentos
+      // Calculate average confidence from real data
+      const avgConfidence = filteredDocs.length > 0 
+        ? filteredDocs.reduce((sum, d) => {
+            const confidence = d.metadatos?.ai_extraction?.confianza?.categoria_probable || 0.85;
+            return sum + (confidence * 100);
+          }, 0) / filteredDocs.length
         : 0;
       
-      const completedDocs = documentos.filter(d => d.estado === 'aprobado').length;
-      const successRate = documentos.length > 0 ? (completedDocs / documentos.length) * 100 : 0;
+      const completedDocs = filteredDocs.filter(d => d.estado === 'aprobado').length;
+      const successRate = filteredDocs.length > 0 ? (completedDocs / filteredDocs.length) * 100 : 0;
       
       // Agrupar por tipo
       const documentsByType: { [key: string]: number } = {};
-      documentos.forEach(doc => {
+      filteredDocs.forEach(doc => {
         const type = doc.categoria || 'Sin clasificar';
         documentsByType[type] = (documentsByType[type] || 0) + 1;
       });
       
       // Agrupar por estado
       const documentsByStatus: { [key: string]: number } = {};
-      documentos.forEach(doc => {
+      filteredDocs.forEach(doc => {
         const status = doc.estado === 'aprobado' ? 'completed' : 
                       doc.estado === 'pendiente' ? 'processing' : 
                       doc.estado === 'rechazado' ? 'error' : 'pending';
@@ -115,7 +157,7 @@ export default function Metrics() {
         const targetDate = new Date();
         targetDate.setMonth(targetDate.getMonth() - i);
         
-        const docsInMonth = documentos.filter(doc => {
+        const docsInMonth = docs.filter(doc => {
           const docDate = new Date(doc.created_at);
           return docDate.getMonth() === targetDate.getMonth() && 
                  docDate.getFullYear() === targetDate.getFullYear();
@@ -124,8 +166,8 @@ export default function Metrics() {
         monthlyProgress.push(docsInMonth);
       }
       
-      setMetrics({
-        totalDocuments: documentos.length,
+      const newMetrics = {
+        totalDocuments: filteredDocs.length,
         documentsThisMonth,
         avgConfidence: Math.round(avgConfidence * 10) / 10,
         processingTime: 2.3, // Valor estimado
