@@ -347,7 +347,12 @@ export default function Projects() {
                 <span className="text-xs text-gray-500">
                   Creado {new Date(project.created_at).toLocaleDateString('es-ES')}
                 </span>
-                <button className="text-green-600 hover:text-green-700 text-sm font-medium">
+                <button 
+                  onClick={() => {
+                    alert(`Detalles del Proyecto\n\n${project.name}\n\nEstado: ${project.status}\nProgreso: ${project.progress}%\nUbicación: ${project.location || 'No especificada'}`);
+                  }}
+                  className="text-green-600 hover:text-green-700 text-sm font-medium"
+                >
                   Ver detalles
                 </button>
               </div>
