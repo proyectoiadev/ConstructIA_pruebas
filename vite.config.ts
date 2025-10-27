@@ -9,14 +9,18 @@ export default defineConfig({
     port: 3000,
     strictPort: false,
     hmr: {
-      clientPort: 3000
+      clientPort: 3000,
+      protocol: 'ws',
+      host: 'localhost'
     },
     watch: {
       usePolling: true,
       interval: 1000
     },
+    cors: true,
     allowedHosts: [
-      '14b4ce13-9385-49f6-9209-445c5785241a.preview.emergentagent.com',
+      'smartdocs-platform-1.preview.emergentagent.com',
+      '.preview.emergentagent.com',
       '.emergentagent.com',
       'localhost'
     ]
