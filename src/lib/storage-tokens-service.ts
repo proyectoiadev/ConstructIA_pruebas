@@ -290,7 +290,7 @@ export class StorageTokensService {
       const { data: purchase, error: purchaseError } = await supabaseServiceClient
         .from('storage_token_purchases')
         .insert({
-          client_id: clientId,
+          client_id: client.id,              // Use actual client.id
           tenant_id: tenantId,
           token_id: tokenId,
           token_size_gb: token.size_gb,
@@ -307,6 +307,8 @@ export class StorageTokensService {
         console.error('Error creating purchase:', purchaseError);
         return { success: false, error: `Error en la compra: ${purchaseError.message}` };
       }
+
+      console.log(`✅ [StorageTokens] Token purchase created: ${purchase.id}`);
 
       console.log(`✅ [StorageTokens] Token purchase created: ${purchase.id}`);
 
