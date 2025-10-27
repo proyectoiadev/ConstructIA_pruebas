@@ -580,6 +580,7 @@ function IntegrationCard({ integration, onEdit, onView, onDelete, onToggleStatus
 }
 
 export default function PlatformIntegrationModule() {
+  const { showAlert, showConfirm } = useModal();
   const [integrations, setIntegrations] = useState<PlatformIntegration[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
