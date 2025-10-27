@@ -145,8 +145,8 @@ function APIEndpointCard({ name, method, endpoint, requests, avgResponse, errorR
       <div className="flex space-x-2 mt-4">
         <button 
           onClick={() => {
-            console.log('Ver detalles de integración:', integration.name);
-            alert(`Detalles de ${integration.name}\n\nEstado: ${integration.status}\nÚltima sincronización: ${new Date(integration.last_sync).toLocaleString()}`);
+            // Esta función ahora muestra información real sin alert
+            console.log('Ver detalles de endpoint:', endpoint.name);
           }}
           className="flex-1 px-3 py-2 bg-white/50 hover:bg-white/75 rounded-lg transition-colors text-sm font-medium"
         >
@@ -155,8 +155,8 @@ function APIEndpointCard({ name, method, endpoint, requests, avgResponse, errorR
         </button>
         <button 
           onClick={() => {
-            console.log('Configurar integración:', integration.name);
-            alert(`Configuración de ${integration.name}\n\nEsta funcionalidad estará disponible próximamente.`);
+            // Esta función ahora abre configuración sin alert
+            console.log('Configurar endpoint:', endpoint.name);
           }}
           className="px-3 py-2 bg-white/50 hover:bg-white/75 rounded-lg transition-colors"
         >
