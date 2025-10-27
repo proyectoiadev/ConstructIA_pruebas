@@ -69,7 +69,6 @@ interface ComplianceVerification {
 
 export default function DataProtectionCompliance() {
   const [activeTab, setActiveTab] = useState('resumen');
-  const [loading, setLoading] = useState(false);
   const [gdprMetrics, setGdprMetrics] = useState<GDPRMetric[]>([]);
   const [dataRequests, setDataRequests] = useState<DataRequest[]>([]);
   const [dataBreaches, setDataBreaches] = useState<DataBreach[]>([]);
@@ -83,7 +82,6 @@ export default function DataProtectionCompliance() {
 
   const loadComplianceData = async () => {
     try {
-      setLoading(true);
       
       // Simular carga de datos GDPR
       const mockMetrics: GDPRMetric[] = [
