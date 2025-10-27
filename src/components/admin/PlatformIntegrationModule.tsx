@@ -15,7 +15,7 @@ interface PlatformIntegration {
   secret_key?: string;
   webhook_url?: string;
   config: {
-    [key: string]: any;
+    [key: string]: string | number | boolean | null | undefined;
   };
   health_check: {
     last_check: string;
