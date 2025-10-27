@@ -28,8 +28,10 @@ interface MetricsData {
 }
 
 export default function Metrics() {
-  const { documentos, loading, error, refreshData } = useClientData();
+  const { user } = useAuth();
   const { isSuspended, suspensionReason } = useSuspensionStatus();
+  const [loading, setLoading] = useState(true);
+  const [documentos, setDocumentos] = useState<any[]>([]);
   const [metrics, setMetrics] = useState<MetricsData>({
     totalDocuments: 0,
     documentsThisMonth: 0,
@@ -44,12 +46,36 @@ export default function Metrics() {
   const [selectedPeriod, setSelectedPeriod] = useState('month');
 
   useEffect(() => {
-    if (documentos.length > 0) {
-      calculateMetrics();
-    }
-  }, [documentos]);
+    loadDocumentsAndCalculateMetrics();
+  }, [user?.tenant_id, selectedPeriod]);
 
-  const calculateMetrics = () => {
+  const loadDocumentsAndCalculateMetrics = async () => {
+    try {
+      setLoading(true);
+      
+      if (!user?.tenant_id) {
+        console.log('⚠️ [Metrics] No tenant_id available');
+        return;
+      }
+
+      console.log('📊 [Metrics] Loading documents for tenant:', user.tenant_id);
+      
+      // Load documents directly from database
+      const docs = await getAllTenantDocumentsNoRLS(user.tenant_id);
+      setDocumentos(docs);
+      
+      console.log(`✅ [Metrics] Loaded ${docs.length} documents`);
+      
+      // Calculate metrics based on selected period
+      calculateMetrics(docs);
+    } catch (error) {
+      console.error('❌ [Metrics] Error loading documents:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const calculateMetrics = (docs: any[]) => {
     try {
       // Calcular métricas reales
       const currentMonth = new Date().getMonth();
