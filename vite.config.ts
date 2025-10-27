@@ -8,22 +8,12 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 3000,
     strictPort: false,
-    hmr: {
-      clientPort: 3000,
-      protocol: 'ws',
-      host: 'localhost'
-    },
+    hmr: false, // Deshabilitamos HMR para evitar problemas con WebSocket en preview
     watch: {
       usePolling: true,
       interval: 1000
     },
-    cors: true,
-    allowedHosts: [
-      'smartdocs-platform-1.preview.emergentagent.com',
-      '.preview.emergentagent.com',
-      '.emergentagent.com',
-      'localhost'
-    ]
+    cors: true
   },
   optimizeDeps: {
     exclude: ['lucide-react'],
