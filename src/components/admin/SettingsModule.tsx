@@ -121,6 +121,7 @@ interface DatabaseStats {
 }
 
 export default function SettingsModule() {
+  const { showAlert, showConfirm } = useModal();
   const [activeTab, setActiveTab] = useState('system');
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
