@@ -411,7 +411,7 @@ export default function SettingsModule() {
       // Simulate system health check
       await new Promise(resolve => setTimeout(resolve, 2000));
 
-      alert('✅ Sistema operativo al 100%\n✅ Base de datos accesible\n✅ APIs funcionando\n✅ Servicios de IA activos\n✅ Copias de seguridad al día');
+      await showAlert('✅ Sistema operativo al 100%\n✅ Base de datos accesible\n✅ APIs funcionando\n✅ Servicios de IA activos\n✅ Copias de seguridad al día', 'success');
       setMessage({ type: 'success', text: 'Test de sistema completado exitosamente' });
     } catch (error) {
       console.error('Error testing system health:', error);
