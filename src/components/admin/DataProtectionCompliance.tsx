@@ -203,8 +203,6 @@ export default function DataProtectionCompliance() {
       
     } catch (error) {
       console.error('Error loading compliance data:', error);
-    } finally {
-      setLoading(false);
     }
   };
 
