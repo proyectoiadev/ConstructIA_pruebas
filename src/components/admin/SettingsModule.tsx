@@ -435,10 +435,11 @@ export default function SettingsModule() {
       if (userConfirmation.toUpperCase() === confirmationCode) {
         setDangerZoneStep(2);
       } else {
-        alert('❌ Código de confirmación incorrecto');
+        await showAlert('❌ Código de confirmación incorrecto', 'error');
       }
     } else if (dangerZoneStep === 2) {
-      if (confirm('⚠️ CONFIRMACIÓN FINAL\n\nEsta acción eliminará TODOS los datos de la base de datos excepto:\n• Los logs de auditoría (por cumplimiento LOPD)\n• Los usuarios de prueba\n\n¿Estás ABSOLUTAMENTE SEGURO de continuar?')) {
+      const confirmed = await showConfirm('⚠️ CONFIRMACIÓN FINAL\n\nEsta acción eliminará TODOS los datos de la base de datos excepto:\n• Los logs de auditoría (por cumplimiento LOPD)\n• Los usuarios de prueba\n\n¿Estás ABSOLUTAMENTE SEGURO de continuar?', 'warning');
+      if (confirmed) {
         executeDataPurge();
       }
     }
