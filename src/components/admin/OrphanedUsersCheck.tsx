@@ -180,7 +180,7 @@ export default function OrphanedUsersCheck() {
       await checkOrphanedUsers();
     } catch (error) {
       console.error('❌ [OrphanedUsersCheck] Cleanup failed:', error);
-      alert(`Error durante la limpieza: ${error instanceof Error ? error.message : 'Error desconocido'}`);
+      await showAlert(`Error durante la limpieza: ${error instanceof Error ? error.message : 'Error desconocido'}`, 'error');
     } finally {
       setCleaning(false);
     }
