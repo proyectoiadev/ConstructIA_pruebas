@@ -291,11 +291,11 @@ export default function MessagingModule() {
       await loadClientsAndMessages();
 
       clearForm();
-      alert(`✅ Mensaje enviado exitosamente a ${messagesToInsert.length} cliente(s). Los clientes verán el mensaje en su bandeja de entrada.`);
+      await showAlert(`✅ Mensaje enviado exitosamente a ${messagesToInsert.length} cliente(s). Los clientes verán el mensaje en su bandeja de entrada.`, 'success');
 
     } catch (error) {
       console.error('Error sending message:', error);
-      alert(`❌ Error al enviar mensaje: ${error instanceof Error ? error.message : 'Error desconocido'}`);
+      await showAlert(`❌ Error al enviar mensaje: ${error instanceof Error ? error.message : 'Error desconocido'}`, 'error');
     } finally {
       setSendingMessage(false);
     }
