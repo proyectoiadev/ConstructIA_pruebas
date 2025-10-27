@@ -987,7 +987,7 @@ function VerificationModal({ isOpen, onClose, onSave, verification }: Verificati
               </label>
               <select
                 value={formData.type}
-                onChange={(e) => setFormData(prev => ({ ...prev, type: e.target.value as any }))}
+                onChange={(e) => setFormData(prev => ({ ...prev, type: e.target.value as 'gdpr' | 'lopd' | 'security' | 'data_processing' | 'consent' }))}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 required
               >
