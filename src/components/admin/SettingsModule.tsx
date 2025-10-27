@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import { supabaseServiceClient } from '../../lib/supabase-real';
 import { getTenantStats } from '../../lib/supabase-real';
+import { useModal } from '../../hooks/useModal';
 
 interface SystemConfiguration {
   id?: string;
