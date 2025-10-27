@@ -54,6 +54,8 @@ export default function ClientCheckout() {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'stripe' | 'sepa'>('stripe');
   const [paymentGateways, setPaymentGateways] = useState<any[]>([]);
+  const [stripeGateway, setStripeGateway] = useState<PaymentGateway | null>(null);
+  const [sepaGateway, setSepaGateway] = useState<PaymentGateway | null>(null);
   const [showStripeModal, setShowStripeModal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [processing, setProcessing] = useState(false);
