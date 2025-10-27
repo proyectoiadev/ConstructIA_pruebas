@@ -427,7 +427,7 @@ export default function SettingsModule() {
     return code;
   };
 
-  const handleDangerZoneAction = () => {
+  const handleDangerZoneAction = async () => {
     if (dangerZoneStep === 0) {
       const code = generateConfirmationCode();
       setDangerZoneStep(1);
