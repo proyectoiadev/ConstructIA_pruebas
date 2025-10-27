@@ -453,7 +453,7 @@ export default function SettingsModule() {
       // Simulate data purge process
       await new Promise(resolve => setTimeout(resolve, 3000));
 
-      alert('✅ LIMPIEZA COMPLETA REALIZADA\n\n✅ Todos los datos de prueba eliminados\n✅ KPIs reseteados a cero\n✅ Usuarios de prueba preservados\n✅ Logs de auditoría intactos\n\nLa base de datos está ahora limpia para nuevas pruebas.');
+      await showAlert('✅ LIMPIEZA COMPLETA REALIZADA\n\n✅ Todos los datos de prueba eliminados\n✅ KPIs reseteados a cero\n✅ Usuarios de prueba preservados\n✅ Logs de auditoría intactos\n\nLa base de datos está ahora limpia para nuevas pruebas.', 'success');
 
       setDangerZoneStep(0);
       setConfirmationCode('');
