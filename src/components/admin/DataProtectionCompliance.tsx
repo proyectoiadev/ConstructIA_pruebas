@@ -928,6 +928,168 @@ export default function DataProtectionCompliance() {
           </div>
         </div>
       </div>
+
+      {/* Modal de Verificación */}
+      {showVerificationModal && (
+        <VerificationModal
+          isOpen={showVerificationModal}
+          onClose={() => {
+            setShowVerificationModal(false);
+            setEditingVerification(null);
+          }}
+          onSave={handleCreateVerification}
+          verification={editingVerification}
+        />
+      )}
+    </div>
+  );
+}
+
+// Componente Modal de Verificación
+interface VerificationModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSave: (verification: Partial<ComplianceVerification>) => void;
+  verification: ComplianceVerification | null;
+}
+
+function VerificationModal({ isOpen, onClose, onSave, verification }: VerificationModalProps) {
+  const [formData, setFormData] = useState({
+    title: verification?.title || '',
+    type: verification?.type || 'gdpr',
+    status: verification?.status || 'pending',
+    responsible: verification?.responsible || '',
+    notes: verification?.notes || '',
+    next_review: verification?.next_review || new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onSave(formData);
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div className="bg-gradient-to-r from-green-600 to-blue-600 text-white p-6 rounded-t-xl">
+          <h3 className="text-xl font-bold">
+            {verification ? 'Editar Verificación' : 'Nueva Verificación de Cumplimiento'}
+          </h3>
+          <p className="text-green-100 text-sm mt-1">
+            Registra una verificación de cumplimiento GDPR/LOPD
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Título de la Verificación *
+            </label>
+            <input
+              type="text"
+              value={formData.title}
+              onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+              placeholder="Ej: Verificación GDPR - Derechos de Acceso"
+              required
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Tipo de Verificación *
+              </label>
+              <select
+                value={formData.type}
+                onChange={(e) => setFormData(prev => ({ ...prev, type: e.target.value as any }))}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                required
+              >
+                <option value="gdpr">GDPR</option>
+                <option value="lopd">LOPD</option>
+                <option value="security">Seguridad</option>
+                <option value="data_processing">Procesamiento de Datos</option>
+                <option value="consent">Consentimiento</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Estado *
+              </label>
+              <select
+                value={formData.status}
+                onChange={(e) => setFormData(prev => ({ ...prev, status: e.target.value as any }))}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                required
+              >
+                <option value="compliant">Conforme</option>
+                <option value="non_compliant">No Conforme</option>
+                <option value="in_review">En Revisión</option>
+                <option value="pending">Pendiente</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Responsable *
+            </label>
+            <input
+              type="text"
+              value={formData.responsible}
+              onChange={(e) => setFormData(prev => ({ ...prev, responsible: e.target.value }))}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+              placeholder="Ej: DPO Principal, Equipo de Seguridad"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Próxima Revisión
+            </label>
+            <input
+              type="date"
+              value={formData.next_review}
+              onChange={(e) => setFormData(prev => ({ ...prev, next_review: e.target.value }))}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Notas y Observaciones
+            </label>
+            <textarea
+              value={formData.notes}
+              onChange={(e) => setFormData(prev => ({ ...prev, notes: e.target.value }))}
+              rows={4}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+              placeholder="Describe los detalles de la verificación, hallazgos, acciones correctivas..."
+            />
+          </div>
+
+          <div className="flex justify-end space-x-3 pt-4 border-t border-gray-200">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors"
+            >
+              {verification ? 'Actualizar' : 'Crear'} Verificación
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }
