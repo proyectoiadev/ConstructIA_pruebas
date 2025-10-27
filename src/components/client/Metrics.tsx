@@ -11,8 +11,10 @@ import {
   Target,
   Activity
 } from 'lucide-react';
-import { useClientData } from '../../hooks/useClientData';
+import { useAuth } from '../../lib/auth-context';
 import { useSuspensionStatus } from '../../hooks/useSuspensionStatus';
+import { supabaseServiceClient } from '../../lib/supabase-real';
+import { getAllTenantDocumentsNoRLS } from '../../lib/supabase-real';
 
 interface MetricsData {
   totalDocuments: number;
