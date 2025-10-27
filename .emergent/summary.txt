@@ -1,0 +1,82 @@
+<analysis>
+The AI engineer successfully transformed the Constructia application, addressing numerous bugs and implementing significant new features. The initial phase involved understanding the existing React/Vite/Supabase codebase and setting up the environment. Key issues tackled included correcting client/user deletion logic, enhancing receipt generation, eliminating mock data, and resolving critical UI/UX problems like login errors, document upload validation, and display inconsistencies in reports and dashboards.
+
+Major new functionalities introduced include a comprehensive reporting system (financial, client, platform with BI design and AI integration), recurring monthly receipts, and a storage token purchase system with strict storage limits and separate SEPA mandates. The engineer also focused on scalability by creating database optimization scripts and implemented real-time updates for document status, improving administrative oversight and client experience. A significant portion of the work involved debugging frontend display issues, environment configuration (Vite server, supervisor), and Supabase Auth API challenges. The last task involved executing a critical SQL script for the storage token purchase feature.
+</analysis>
+
+<product_requirements>
+The user tasked the AI engineer with reviewing, correcting, and enhancing the Constructia document management platform. Initial requirements included fixing existing failures: client deletion not removing users, issues with receipt generation upon client registration, persistence of mock data, and general missing reports. New features requested were client and financial reports (HTML A4 printable, BI style, AI integration, logo), automatic monthly subscription receipt generation, and real-time synchronization.
+
+Subsequent requests refined existing features and introduced new ones:
+-   **Preview Link:** A functional preview of the application.
+-   **Report Enhancements:** Integrate logo, professional BI design, AI analysis (Gemini), graphics, and PDF export for all reports.
+-   **User Management:** Create a new super-administrator user ( / ).
+-   **Document Upload Validation:** Mandate CAE credential configuration before clients can upload documents and prevent uploading to platforms for which credentials aren't set up. Prevent duplicate document uploads.
+-   **Pricing & Storage Tokens:** Introduce a new Asesores pricing card (€399, 10GB), update existing plan prices (Básico: €89/1GB, Profesional: €169/3GB, Empresarial: €299/5GB), enforce strict storage limits per plan, implement one-time storage token purchases (3GB-€29, 8GB-€39) with separate SEPA mandates, and track as extra revenue.
+-   **Document Visualization/Download:** Ensure all document views and downloads open in a new tab across the platform.
+-   **Admin Manual Management:** Add visual date separation in the document queue and a prominent  warning for delayed documents.
+-   **Scalability:** Review and optimize the platform for high traffic volumes without affecting existing functionality.
+-   **Unfunctional Buttons:** Make all executable buttons functional throughout the application.
+-   **KPI Persistence:** Ensure client-side KPIs (metrics/analytics) persist and are pulled from the database, supporting current, quarterly, and semi-annual views.
+-   **Custom Modals:** Replace all browser-native alerts and confirms with professional, centered application-specific modals featuring emojis and icons.
+-   **Database Module Functionality:** Ensure the admin's database module KPIs are correctly connected to the database and not showing zero. Make the diagnostic button fully operational for real database-level checks.
+</product_requirements>
+
+<key_technical_concepts>
+
+-   **Frontend:** React, Vite, Tailwind CSS, custom hooks (, , ), Realtime Subscriptions (Supabase).
+-   **Backend/Database:** Supabase (Auth, PostgreSQL), SQL scripting (triggers, views, indexes).
+-   **APIs:** Gemini AI integration.
+-   **Deployment/Environment:** Kubernetes container, Supervisor for process management, .env for environment variables,  for build configuration.
+-   **Architectural Patterns:** Service-oriented architecture, component-based UI, API contracts.
+
+</key_technical_concepts>
+
+<code_architecture>
+
+
+
+-   : Main React component; its structure and routing were largely preserved, but content within  was also noted.
+-   : Vite configuration for the frontend. Crucial for development server settings, especially during debugging preview URL issues. Modified repeatedly to ensure , , , and  were correctly configured for containerized environment access.
+-   : New Supervisor configuration file created for the Vite frontend server, ensuring it runs on port 3000 and is managed correctly in the background for public preview access.
+-   : Central Supabase client configuration. Modified to use  in several places (e.g., , client stats) to bypass Row Level Security (RLS) for admin-level operations. Also, mock data generation () was removed.
+-   : Admin panel for client management. Modified to explicitly handle Supabase user and tenant deletion upon client removal, fixing a bug where only the client record was removed.
+-   : Handles client authentication and initial registration. Enhanced with better logging and validation for receipt generation during client signup.
+-   : New service created to manage automatic monthly receipt generation and manual receipt generation for clients.
+-   : New component created for detailed financial reporting. It was later heavily refactored to correctly fetch and display real data, support different report types, and integrate with AI analysis. It was integrated into .
+-    & : Updated to include routing and navigation links for the new Financial Report within the admin dashboard.
+-   : New Node.js script to generate test receipts for database population and testing purposes.
+-   : Client-side document upload interface. Significantly modified to enforce mandatory CAE credential configuration, prevent uploads to mismatched platforms, and implement duplicate file detection against both selected files and existing database documents.
+-   : Client login component. Fixed an Invalid hook call error by moving  out of an event handler.
+-   : Admin interface for manual document management. Enhanced with visual date separators,  delayed document warnings, and a KPI for overdue documents. Also, refactored to replace browser  with custom modals and fixed JSX parsing errors. Real-time subscriptions for document status were implemented.
+-   : New reusable React component for professional, centered application-specific confirmation modals, replacing native browser dialogs.
+-   : New custom React hook for global alert/confirm functionality using the .
+-   : Admin database overview. Corrected to fetch real database statistics for KPIs (Tenants, Users, Companies, Documents) instead of mock or hardcoded values.
+-   : Admin diagnostic tool. Corrected to perform actual Supabase table existence checks without relying on , resolving relation does not exist errors.
+-   : Main landing page. Updated to include new pricing plans (Asesores), updated prices, and sections for storage token purchases.
+-   : New service for handling storage token purchase logic, including calculating limits, processing payments, and updating client storage.
+-   : SQL script to create the  table in Supabase.
+-   : New client-side component for purchasing storage tokens.
+-   : Client's subscription management page. Integrated the  component.
+-   : New utility file with  helper to ensure all document views and downloads open in a new, secure tab. Used in  and .
+-   , , , : Files created for scalability and optimization efforts.
+-   : Client-side metrics display. Corrected to fetch and display real-time documents and financial metrics with period filtering.
+
+</code_architecture>
+
+<pending_tasks>
+-   Implement paginación en tablas grandes (pagination in large tables).
+-   Crear tests automatizados de funcionamiento (create automated functional tests).
+-   Ejecutar scripts SQL de optimización de la base de datos (execute  and ).
+-   Revisar detalladamente todas las áreas funcionales (review all functional areas in detail).
+-   Corregir botones restantes sin funcionalidad (fix remaining unfunctional buttons).
+</pending_tasks>
+
+<current_work>
+Immediately before this summary request, the AI engineer was addressing the user's issue with the  table. The user had reported an error when attempting to pay for a token pack with SEPA, showing clientId is not defined. The AI engineer identified that the primary issue was the  table not existing in the database. The AI provided the SQL script  for the user to execute manually in Supabase. The user has just confirmed that they have executed this script. The current state is that the  table should now exist, and the storage token purchase functionality is expected to work. The AI is about to verify this functionality and then proceed with other optimization scripts.
+</current_work>
+
+<optional_next_step>
+Verify the storage token purchase functionality, then proceed with executing the other database optimization scripts.
+</optional_next_step>
+
