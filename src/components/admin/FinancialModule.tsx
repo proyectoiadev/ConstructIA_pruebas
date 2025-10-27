@@ -985,6 +985,40 @@ const FinancialModule: React.FC = () => {
     }
   };
 
+  const handleToggleGatewayStatus = async (gatewayId: string, currentStatus: string) => {
+    try {
+      const newStatus = currentStatus === 'active' ? 'inactive' : 'active';
+      const gateway = gateways.find(g => g.id === gatewayId);
+      
+      console.log('🔄 [FinancialModule] Toggling gateway status:', {
+        gatewayId,
+        name: gateway?.name,
+        from: currentStatus,
+        to: newStatus
+      });
+
+      const { error } = await supabaseServiceClient
+        .from('payment_gateways')
+        .update({
+          status: newStatus,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', gatewayId);
+
+      if (error) {
+        throw new Error(`Error updating gateway status: ${error.message}`);
+      }
+
+      console.log(`✅ [FinancialModule] Gateway ${newStatus === 'active' ? 'activada' : 'desactivada'}`);
+      alert(`✅ Pasarela ${newStatus === 'active' ? 'activada' : 'desactivada'} correctamente.\n\n${newStatus === 'inactive' ? '⚠️ Esta pasarela ya no aparecerá en el checkout para nuevos clientes.' : '✅ Esta pasarela ahora está disponible en el checkout.'}`);
+      
+      await loadFinancialData();
+    } catch (error) {
+      console.error('❌ [FinancialModule] Error toggling gateway status:', error);
+      alert('❌ Error al cambiar el estado: ' + (error instanceof Error ? error.message : 'Error desconocido'));
+    }
+  };
+
   const getTrendIcon = (trend: string) => {
     switch (trend) {
       case 'up': return <ArrowUp className="w-4 h-4 text-green-500" />;
