@@ -168,10 +168,11 @@ export default function OrphanedUsersCheck() {
           'warning'
         );
       } else {
-        alert(
+        await showAlert(
           `✅ Limpieza completada exitosamente\n\n` +
           `${deletedCount} usuario(s) huérfano(s) eliminados\n` +
-          `Los registros de auditoría se han preservado`
+          `Los registros de auditoría se han preservado`,
+          'success'
         );
       }
 
