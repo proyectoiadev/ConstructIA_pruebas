@@ -68,12 +68,27 @@ interface DataBreach {
   description: string;
 }
 
+interface ComplianceVerification {
+  id: string;
+  title: string;
+  type: 'gdpr' | 'lopd' | 'security' | 'data_processing' | 'consent';
+  status: 'compliant' | 'non_compliant' | 'in_review' | 'pending';
+  last_checked: string;
+  next_review: string;
+  responsible: string;
+  notes: string;
+  created_at: string;
+}
+
 export default function DataProtectionCompliance() {
   const [activeTab, setActiveTab] = useState('resumen');
   const [loading, setLoading] = useState(false);
   const [gdprMetrics, setGdprMetrics] = useState<GDPRMetric[]>([]);
   const [dataRequests, setDataRequests] = useState<DataRequest[]>([]);
   const [dataBreaches, setDataBreaches] = useState<DataBreach[]>([]);
+  const [verifications, setVerifications] = useState<ComplianceVerification[]>([]);
+  const [showVerificationModal, setShowVerificationModal] = useState(false);
+  const [editingVerification, setEditingVerification] = useState<ComplianceVerification | null>(null);
 
   useEffect(() => {
     loadComplianceData();
