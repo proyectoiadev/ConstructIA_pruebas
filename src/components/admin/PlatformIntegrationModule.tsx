@@ -94,7 +94,7 @@ function IntegrationModal({ isOpen, onClose, onSave, integration, mode }: Integr
           ? 'Conexión exitosa. La integración está funcionando correctamente.'
           : 'Error de conexión. Verifica las credenciales y la URL del endpoint.'
       });
-    } catch (_error) {
+    } catch {
       setTestResult({
         success: false,
         message: 'Error al probar la conexión.'
