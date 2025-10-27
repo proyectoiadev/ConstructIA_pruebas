@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { AlertTriangle, CheckCircle, RefreshCw, Trash2, Users, Shield } from 'lucide-react';
 import { supabaseServiceClient } from '../../lib/supabase-real';
+import { useModal } from '../../hooks/useModal';
 
 interface OrphanedUser {
   user_id: string;
