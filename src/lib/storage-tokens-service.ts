@@ -317,7 +317,7 @@ export class StorageTokensService {
       const taxAmount = token.price - baseAmount;
 
       const receiptData: ReceiptData = {
-        client_id: clientId,
+        client_id: client.id,              // Use actual client.id
         client_name: client.contact_name,
         client_email: client.email,
         client_company_name: client.company_name,
