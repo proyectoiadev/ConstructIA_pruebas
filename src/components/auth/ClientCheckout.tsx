@@ -309,7 +309,7 @@ export default function ClientCheckout() {
               tax_rate: 21,
               currency: 'EUR',
               payment_method: 'Tarjeta de crédito',
-              gateway_name: 'Stripe',
+              gateway_name: stripeGateway?.name || 'Stripe',
               description: `Suscripción ${selectedPlan.name} - ${billingCycle === 'yearly' ? 'Anual' : 'Mensual'}`,
               subscription_plan: selectedPlan.name,
               transaction_id: `STRIPE-${Date.now()}`,
