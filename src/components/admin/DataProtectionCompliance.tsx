@@ -9,27 +9,14 @@ import {
   FileText, 
   Users, 
   Eye, 
-  Database, 
-  Lock, 
-  Calendar, 
-  Activity, 
   BarChart3,
   RefreshCw,
   Download,
-  Settings,
-  Bell,
-  Search,
-  Filter,
   Plus,
   Edit,
   Trash2,
   ExternalLink,
-  Info,
-  Clock,
-  Target,
-  Award,
-  Zap,
-  Building2
+  Info
 } from 'lucide-react';
 
 interface GDPRMetric {
