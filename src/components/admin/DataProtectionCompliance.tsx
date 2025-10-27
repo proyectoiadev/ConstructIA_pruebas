@@ -454,7 +454,12 @@ export default function DataProtectionCompliance() {
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-xl font-bold text-gray-900">Verificaciones de Cumplimiento</h3>
-            <button className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center">
+            <button 
+              onClick={() => {
+                alert('Funcionalidad de verificación en desarrollo. Próximamente disponible.');
+              }}
+              className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center"
+            >
               <Plus className="w-4 h-4 mr-2" />
               Nueva Verificación
             </button>
