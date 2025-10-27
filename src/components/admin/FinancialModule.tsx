@@ -1767,14 +1767,33 @@ const FinancialModule: React.FC = () => {
                         <p className="text-xs text-gray-500">{stat.gateway_type.toUpperCase()}</p>
                       </div>
                     </div>
-                    <button
-                      onClick={() => {
-                        const gateway = gateways.find(g => g.id === stat.gateway_id);
-                        if (gateway) handleConfigureCommissions(gateway);
-                      }}
-                      className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
-                    >
-                      <Edit className="h-4 w-4" />
+                    <div className="flex items-center space-x-2">
+                      {/* Botón de activar/desactivar */}
+                      <button
+                        onClick={() => handleToggleGatewayStatus(stat.gateway_id, stat.status)}
+                        className={`p-2 rounded-lg transition-colors ${
+                          stat.status === 'active' 
+                            ? 'text-green-600 hover:bg-green-50' 
+                            : 'text-gray-400 hover:bg-gray-100'
+                        }`}
+                        title={stat.status === 'active' ? 'Desactivar pasarela' : 'Activar pasarela'}
+                      >
+                        {stat.status === 'active' ? (
+                          <CheckCircle className="h-5 w-5" />
+                        ) : (
+                          <XCircle className="h-5 w-5" />
+                        )}
+                      </button>
+                      {/* Botón de editar */}
+                      <button
+                        onClick={() => {
+                          const gateway = gateways.find(g => g.id === stat.gateway_id);
+                          if (gateway) handleConfigureCommissions(gateway);
+                        }}
+                        className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+                        title="Configurar comisiones"
+                      >
+                        <Edit className="h-4 w-4" />
                     </button>
                   </div>
                   
