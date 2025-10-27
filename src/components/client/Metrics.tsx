@@ -75,6 +75,10 @@ export default function Metrics() {
     }
   };
 
+  const refreshData = () => {
+    loadDocumentsAndCalculateMetrics();
+  };
+
   const calculateMetrics = (docs: any[]) => {
     try {
       if (docs.length === 0) {
