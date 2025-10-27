@@ -173,7 +173,19 @@ export default function ClientCheckout() {
       const gateways = await getAllPaymentGateways();
       const activeGateways = gateways.filter(g => g.status === 'active');
       setPaymentGateways(activeGateways);
-      console.log('✅ [ClientCheckout] Loaded payment gateways:', activeGateways.length);
+      
+      // Cargar pasarelas específicas para mostrar logos
+      const stripe = await getActiveGatewayByType('stripe');
+      const sepa = await getActiveGatewayByType('sepa');
+      
+      setStripeGateway(stripe);
+      setSepaGateway(sepa);
+      
+      console.log('✅ [ClientCheckout] Loaded payment gateways:', {
+        total: activeGateways.length,
+        stripe: stripe?.name || 'Not found',
+        sepa: sepa?.name || 'Not found'
+      });
     } catch (error) {
       console.error('Error loading payment gateways:', error);
       // Fallback to default gateways
