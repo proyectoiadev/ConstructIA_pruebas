@@ -1714,17 +1714,20 @@ const FinancialModule: React.FC = () => {
                 <div key={stat.gateway_id} className="border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center">
-                      <div className={`w-12 h-12 ${color} rounded-lg flex items-center justify-center mr-3 relative overflow-hidden`}>
-                        {gateways.find(g => g.id === stat.gateway_id)?.logo_base64 ? (
+                      {/* Logo de la pasarela - sin fondo si hay imagen subida */}
+                      {gateways.find(g => g.id === stat.gateway_id)?.logo_base64 ? (
+                        <div className="w-12 h-12 rounded-lg flex items-center justify-center mr-3 bg-gray-50 border border-gray-200">
                           <img 
                             src={gateways.find(g => g.id === stat.gateway_id)?.logo_base64} 
                             alt={stat.gateway_name}
                             className="w-full h-full object-contain p-1"
                           />
-                        ) : (
+                        </div>
+                      ) : (
+                        <div className={`w-12 h-12 ${color} rounded-lg flex items-center justify-center mr-3`}>
                           <Icon className="h-6 w-6 text-white" />
-                        )}
-                      </div>
+                        </div>
+                      )}
                       <div>
                         <h4 className="font-semibold text-gray-900">{stat.gateway_name}</h4>
                         <p className="text-xs text-gray-500">{stat.gateway_type.toUpperCase()}</p>
