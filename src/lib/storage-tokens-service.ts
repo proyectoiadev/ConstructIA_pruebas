@@ -358,14 +358,14 @@ export class StorageTokensService {
           storage_limit: newLimit,
           updated_at: new Date().toISOString()
         })
-        .eq('id', clientId);
+        .eq('id', client.id);              // Use actual client.id
 
-      console.log(`✅ [StorageTokens] Client storage limit updated: ${newLimit} bytes`);
+      console.log(`✅ [StorageTokens] Client storage limit updated: ${newLimit} bytes (${token.size_gb}GB added)`);
 
       // Audit log
       await logAuditoria(
         tenantId,
-        clientId,
+        client.user_id || client.id,      // Use user_id for audit
         'storage_token.purchased',
         'token',
         purchase.id,
