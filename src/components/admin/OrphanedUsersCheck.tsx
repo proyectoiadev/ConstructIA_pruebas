@@ -159,12 +159,13 @@ export default function OrphanedUsersCheck() {
       console.log(`✅ [OrphanedUsersCheck] Cleanup complete: ${deletedCount}/${orphanedCount} users deleted`);
 
       if (errors.length > 0) {
-        alert(
+        await showAlert(
           `⚠️ Limpieza parcialmente completada\n\n` +
           `✅ Eliminados: ${deletedCount} usuarios\n` +
           `❌ Errores: ${errors.length} usuarios\n\n` +
           `Errores:\n${errors.slice(0, 5).join('\n')}` +
-          (errors.length > 5 ? `\n... y ${errors.length - 5} más` : '')
+          (errors.length > 5 ? `\n... y ${errors.length - 5} más` : ''),
+          'warning'
         );
       } else {
         alert(
