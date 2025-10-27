@@ -319,10 +319,10 @@ export default function MessagingModule() {
       
       // Recargar mensajes después de eliminar
       await loadClientsAndMessages();
-      alert('✅ Mensaje eliminado correctamente');
+      await showAlert('✅ Mensaje eliminado correctamente', 'success');
     } catch (error) {
       console.error('Error deleting message:', error);
-      alert(`❌ Error al eliminar mensaje: ${error instanceof Error ? error.message : 'Error desconocido'}`);
+      await showAlert(`❌ Error al eliminar mensaje: ${error instanceof Error ? error.message : 'Error desconocido'}`, 'error');
     }
   };
 
