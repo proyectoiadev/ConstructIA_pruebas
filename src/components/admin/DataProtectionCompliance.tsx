@@ -1005,7 +1005,7 @@ function VerificationModal({ isOpen, onClose, onSave, verification }: Verificati
               </label>
               <select
                 value={formData.status}
-                onChange={(e) => setFormData(prev => ({ ...prev, status: e.target.value as any }))}
+                onChange={(e) => setFormData(prev => ({ ...prev, status: e.target.value as 'compliant' | 'non_compliant' | 'in_review' | 'pending' }))}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 required
               >
