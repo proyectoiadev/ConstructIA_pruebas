@@ -175,10 +175,13 @@ export default function Metrics() {
         documentsByType,
         documentsByStatus,
         monthlyProgress
-      });
+      };
+      
+      console.log('📊 [Metrics] Calculated metrics:', newMetrics);
+      setMetrics(newMetrics);
       
     } catch (error) {
-      console.error('Error calculating metrics:', error);
+      console.error('❌ [Metrics] Error calculating metrics:', error);
     }
   };
 
