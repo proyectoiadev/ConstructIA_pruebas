@@ -292,7 +292,8 @@ export default function SettingsModule() {
   };
 
   const resetToDefaults = async () => {
-    if (!confirm('¿Estás seguro de restablecer toda la configuración a valores por defecto? Esta acción no se puede deshacer.')) {
+    const confirmed = await showConfirm('¿Estás seguro de restablecer toda la configuración a valores por defecto? Esta acción no se puede deshacer.', 'warning');
+    if (!confirmed) {
       return;
     }
 
