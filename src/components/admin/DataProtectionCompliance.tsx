@@ -514,13 +514,98 @@ export default function DataProtectionCompliance() {
             <h3 className="text-xl font-bold text-gray-900">Verificaciones de Cumplimiento</h3>
             <button 
               onClick={() => {
-                alert('Funcionalidad de verificación en desarrollo. Próximamente disponible.');
+                setEditingVerification(null);
+                setShowVerificationModal(true);
               }}
-              className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center"
+              className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center transition-colors"
             >
               <Plus className="w-4 h-4 mr-2" />
               Nueva Verificación
             </button>
+          </div>
+
+          {/* Lista de Verificaciones */}
+          <div className="space-y-4 mb-6">
+            {verifications.map((verification) => (
+              <div key={verification.id} className="border border-gray-200 rounded-lg p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center space-x-3">
+                    <div className={`p-2 rounded-lg ${
+                      verification.status === 'compliant' ? 'bg-green-100' :
+                      verification.status === 'non_compliant' ? 'bg-red-100' :
+                      verification.status === 'in_review' ? 'bg-blue-100' :
+                      'bg-yellow-100'
+                    }`}>
+                      <CheckCircle className={`w-5 h-5 ${
+                        verification.status === 'compliant' ? 'text-green-600' :
+                        verification.status === 'non_compliant' ? 'text-red-600' :
+                        verification.status === 'in_review' ? 'text-blue-600' :
+                        'text-yellow-600'
+                      }`} />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-gray-900">{verification.title}</h4>
+                      <p className="text-sm text-gray-600">
+                        Tipo: {verification.type.toUpperCase()} • Responsable: {verification.responsible}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <button
+                      onClick={() => handleEditVerification(verification)}
+                      className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                    >
+                      <Edit className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => handleDeleteVerification(verification.id)}
+                      className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-3 gap-4 text-sm mt-3">
+                  <div>
+                    <span className="text-gray-600">Última revisión:</span>
+                    <p className="font-medium">{new Date(verification.last_checked).toLocaleDateString()}</p>
+                  </div>
+                  <div>
+                    <span className="text-gray-600">Próxima revisión:</span>
+                    <p className="font-medium">{new Date(verification.next_review).toLocaleDateString()}</p>
+                  </div>
+                  <div>
+                    <span className="text-gray-600">Estado:</span>
+                    <p className={`font-medium capitalize ${
+                      verification.status === 'compliant' ? 'text-green-600' :
+                      verification.status === 'non_compliant' ? 'text-red-600' :
+                      verification.status === 'in_review' ? 'text-blue-600' :
+                      'text-yellow-600'
+                    }`}>
+                      {verification.status === 'compliant' ? 'Conforme' :
+                       verification.status === 'non_compliant' ? 'No Conforme' :
+                       verification.status === 'in_review' ? 'En Revisión' :
+                       'Pendiente'}
+                    </p>
+                  </div>
+                </div>
+                
+                {verification.notes && (
+                  <div className="mt-3 pt-3 border-t border-gray-200">
+                    <p className="text-sm text-gray-700">{verification.notes}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+            
+            {verifications.length === 0 && (
+              <div className="text-center py-12 text-gray-500">
+                <CheckCircle className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+                <p>No hay verificaciones registradas</p>
+                <p className="text-sm">Crea tu primera verificación de cumplimiento</p>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
