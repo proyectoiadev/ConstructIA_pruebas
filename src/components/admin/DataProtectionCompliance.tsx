@@ -200,11 +200,54 @@ export default function DataProtectionCompliance() {
       setDataRequests(mockRequests);
       setDataBreaches(mockBreaches);
       
+      // Cargar verificaciones de cumplimiento
+      const mockVerifications: ComplianceVerification[] = [
+        {
+          id: '1',
+          title: 'Verificación GDPR - Derechos de Acceso',
+          type: 'gdpr',
+          status: 'compliant',
+          last_checked: new Date().toISOString(),
+          next_review: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(),
+          responsible: 'DPO Principal',
+          notes: 'Todos los mecanismos de acceso implementados correctamente',
+          created_at: new Date().toISOString()
+        }
+      ];
+      setVerifications(mockVerifications);
+      
     } catch (error) {
       console.error('Error loading compliance data:', error);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleCreateVerification = (verificationData: Partial<ComplianceVerification>) => {
+    const newVerification: ComplianceVerification = {
+      id: `verification_${Date.now()}`,
+      title: verificationData.title || '',
+      type: verificationData.type || 'gdpr',
+      status: verificationData.status || 'pending',
+      last_checked: new Date().toISOString(),
+      next_review: verificationData.next_review || new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(),
+      responsible: verificationData.responsible || 'Sistema',
+      notes: verificationData.notes || '',
+      created_at: new Date().toISOString()
+    };
+    
+    setVerifications(prev => [...prev, newVerification]);
+    setShowVerificationModal(false);
+    setEditingVerification(null);
+  };
+
+  const handleEditVerification = (verification: ComplianceVerification) => {
+    setEditingVerification(verification);
+    setShowVerificationModal(true);
+  };
+
+  const handleDeleteVerification = (id: string) => {
+    setVerifications(prev => prev.filter(v => v.id !== id));
   };
 
   const getStatusColor = (status: string) => {
