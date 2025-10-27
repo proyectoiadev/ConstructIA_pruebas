@@ -240,24 +240,51 @@ export class StorageTokensService {
         return { success: false, error: 'Token inválido' };
       }
 
-      // Get client details
-      const { data: client, error: clientError } = await supabaseServiceClient
+      // Get client details - search by user_id first, then by id
+      let client = null;
+      
+      // Method 1: Try by user_id (most common case when called from user context)
+      const { data: clientByUserId } = await supabaseServiceClient
         .from('clients')
         .select('*')
-        .eq('id', clientId)
-        .single();
+        .eq('user_id', clientId)
+        .maybeSingle();
 
-      if (clientError || !client) {
-        return { success: false, error: 'Cliente no encontrado' };
+      if (clientByUserId) {
+        client = clientByUserId;
+        console.log(`✅ [StorageTokens] Client found by user_id: ${client.id}`);
+      } else {
+        // Method 2: Try by client id directly
+        const { data: clientById } = await supabaseServiceClient
+          .from('clients')
+          .select('*')
+          .eq('id', clientId)
+          .maybeSingle();
+
+        if (clientById) {
+          client = clientById;
+          console.log(`✅ [StorageTokens] Client found by id: ${client.id}`);
+        }
+      }
+
+      if (!client) {
+        console.error('❌ [StorageTokens] Client not found with user_id or id:', clientId);
+        return { 
+          success: false, 
+          error: 'Cliente no encontrado. Asegúrese de tener una cuenta de cliente registrada.' 
+        };
       }
 
       // Verify client has active subscription
       if (client.subscription_status !== 'active') {
+        console.warn(`⚠️ [StorageTokens] Client ${client.company_name} has inactive subscription: ${client.subscription_status}`);
         return { 
           success: false, 
-          error: 'Solo clientes con suscripción activa pueden comprar tokens' 
+          error: 'Solo clientes con suscripción activa pueden comprar tokens. Por favor, active su suscripción primero.' 
         };
       }
+
+      console.log(`✅ [StorageTokens] Client verified: ${client.company_name}, status: ${client.subscription_status}`);
 
       // Create purchase record
       const { data: purchase, error: purchaseError } = await supabaseServiceClient
