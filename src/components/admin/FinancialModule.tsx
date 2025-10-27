@@ -931,20 +931,28 @@ const FinancialModule: React.FC = () => {
 
   const handleSaveCommission = async (gatewayId: string, periods: any[], logoBase64?: string) => {
     try {
+      const updateData: any = {
+        commission_periods: periods,
+        updated_at: new Date().toISOString()
+      };
+
+      // Si se proporciona un logo, agregarlo a la actualización
+      if (logoBase64) {
+        updateData.logo_base64 = logoBase64;
+      }
+
       const { error } = await supabaseServiceClient
         .from('payment_gateways')
-        .update({
-          commission_periods: periods,
-          updated_at: new Date().toISOString()
-        })
+        .update(updateData)
         .eq('id', gatewayId);
 
       if (error) {
         throw new Error(`Error updating commission: ${error.message}`);
       }
 
+      console.log('✅ [FinancialModule] Commission configuration and logo updated successfully');
       await loadFinancialData();
-      alert('Configuración de comisiones actualizada correctamente');
+      alert('Configuración de comisiones y logo actualizados correctamente');
     } catch (error) {
       console.error('Error saving commission:', error);
       alert('Error al guardar la configuración: ' + (error instanceof Error ? error.message : 'Error desconocido'));
