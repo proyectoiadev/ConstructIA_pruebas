@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Zap, Plus, Settings, Eye, Trash2, RefreshCw, CheckCircle, AlertTriangle, XCircle, Clock, Globe, Database, Cloud, Smartphone, Building, CreditCard, FileText, Mail, MessageSquare, BarChart3, Shield, Key, Link, Activity, Server, Cpu, HardDrive, Wifi, Code, Terminal, Monitor, Layers, Play, Pause, Upload, Download, Search, Filter, Save, X, Edit, Copy, ExternalLink, Info, Webhook, Apple as Api, Lock, Unlock, Users } from 'lucide-react';
+import { Zap, Plus, Eye, Trash2, RefreshCw, CheckCircle, AlertTriangle, XCircle, Clock, Globe, Database, Cloud, Building, CreditCard, FileText, MessageSquare, BarChart3, Activity, Cpu, Code, Layers, Play, Pause, Search, Filter, Save, X, Edit, Webhook, Apple as Api, Lock, Unlock, Users } from 'lucide-react';
 import { useModal } from '../../hooks/useModal';
 
 interface PlatformIntegration {
