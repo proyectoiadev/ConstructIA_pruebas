@@ -446,7 +446,7 @@ export default function ClientCheckout() {
                 'paid',
                 `SEPA-${Date.now()}`,
                 'Domiciliación SEPA',
-                'SEPA'
+                sepaGateway?.name || 'SEPA'
               );
 
               console.log('✅ [ClientCheckout] Pending receipt updated to paid:', pendingReceipt.receipt_number);
@@ -467,7 +467,7 @@ export default function ClientCheckout() {
                 tax_rate: 21,
                 currency: 'EUR',
                 payment_method: 'Domiciliación SEPA',
-                gateway_name: 'SEPA',
+                gateway_name: sepaGateway?.name || 'SEPA',
                 description: `Suscripción ${selectedPlan.name} - ${billingCycle === 'yearly' ? 'Anual' : 'Mensual'}`,
                 subscription_plan: selectedPlan.name,
                 transaction_id: `SEPA-${Date.now()}`,
