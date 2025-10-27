@@ -304,8 +304,28 @@ export class StorageTokensService {
         .single();
 
       if (purchaseError) {
-        console.error('Error creating purchase:', purchaseError);
-        return { success: false, error: `Error en la compra: ${purchaseError.message}` };
+        console.error('❌ [StorageTokens] Error creating purchase:', purchaseError);
+        
+        // Check if error is due to missing table
+        if (purchaseError.message.includes('relation') && purchaseError.message.includes('does not exist')) {
+          return { 
+            success: false, 
+            error: 'La tabla de tokens no existe aún. Por favor, ejecuta el script SQL: create-storage-tokens-table.sql en Supabase Dashboard > SQL Editor' 
+          };
+        }
+        
+        return { 
+          success: false, 
+          error: `Error en la compra: ${purchaseError.message}. Por favor, contacte al administrador.` 
+        };
+      }
+
+      if (!purchase) {
+        console.error('❌ [StorageTokens] No purchase data returned');
+        return { 
+          success: false, 
+          error: 'No se pudo crear el registro de compra. Verifica que la tabla storage_token_purchases existe en la base de datos.' 
+        };
       }
 
       console.log(`✅ [StorageTokens] Token purchase created: ${purchase.id}`);
