@@ -753,26 +753,27 @@ export default function PlatformIntegrationModule() {
         } as PlatformIntegration;
         
         setIntegrations(prev => [...prev, newIntegration]);
-        alert('Integración creada correctamente');
+        await showAlert('✅ Integración creada correctamente', 'success');
       } else if (modalMode === 'edit' && selectedIntegration) {
         setIntegrations(prev => prev.map(integration => 
           integration.id === selectedIntegration.id 
             ? { ...integration, ...integrationData, updated_at: new Date().toISOString() }
             : integration
         ));
-        alert('Integración actualizada correctamente');
+        await showAlert('✅ Integración actualizada correctamente', 'success');
       }
     } catch (error) {
       console.error('Error saving integration:', error);
-      alert('Error al guardar integración: ' + (error instanceof Error ? error.message : 'Error desconocido'));
+      await showAlert('❌ Error al guardar integración: ' + (error instanceof Error ? error.message : 'Error desconocido'), 'error');
       throw error;
     }
   };
 
   const handleDeleteIntegration = async (id: string) => {
-    if (confirm('¿Estás seguro de que quieres eliminar esta integración?')) {
+    const confirmed = await showConfirm('¿Estás seguro de que quieres eliminar esta integración?', 'warning');
+    if (confirmed) {
       setIntegrations(prev => prev.filter(integration => integration.id !== id));
-      alert('Integración eliminada correctamente');
+      await showAlert('✅ Integración eliminada correctamente', 'success');
     }
   };
 
@@ -789,7 +790,7 @@ export default function PlatformIntegrationModule() {
     
     const integration = integrations.find(i => i.id === id);
     const newStatus = integration?.status === 'connected' ? 'desconectada' : 'conectada';
-    alert(`Integración ${newStatus} correctamente`);
+    await showAlert(`✅ Integración ${newStatus} correctamente`, 'success');
   };
 
   const filteredIntegrations = integrations.filter(integration => {
