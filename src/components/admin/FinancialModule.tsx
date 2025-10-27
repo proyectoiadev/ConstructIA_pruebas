@@ -936,10 +936,16 @@ const FinancialModule: React.FC = () => {
         updated_at: new Date().toISOString()
       };
 
-      // Si se proporciona un logo, agregarlo a la actualización
-      if (logoBase64) {
+      // Solo agregar logo si se proporciona y no está vacío
+      if (logoBase64 && logoBase64.trim() !== '') {
         updateData.logo_base64 = logoBase64;
       }
+
+      console.log('💾 [FinancialModule] Saving commission configuration:', {
+        gatewayId,
+        periodsCount: periods.length,
+        hasLogo: !!logoBase64
+      });
 
       const { error } = await supabaseServiceClient
         .from('payment_gateways')
@@ -947,15 +953,35 @@ const FinancialModule: React.FC = () => {
         .eq('id', gatewayId);
 
       if (error) {
-        throw new Error(`Error updating commission: ${error.message}`);
+        console.error('❌ [FinancialModule] Error updating commission:', error);
+        
+        // Si el error es por la columna logo_base64, intentar sin ella
+        if (error.message.includes('logo_base64')) {
+          console.warn('⚠️ [FinancialModule] Columna logo_base64 no existe, guardando sin logo...');
+          delete updateData.logo_base64;
+          
+          const { error: retryError } = await supabaseServiceClient
+            .from('payment_gateways')
+            .update(updateData)
+            .eq('id', gatewayId);
+          
+          if (retryError) {
+            throw new Error(`Error updating commission: ${retryError.message}`);
+          }
+          
+          alert('⚠️ Configuración guardada, pero el logo no pudo ser almacenado.\n\nPor favor ejecuta el script SQL: /app/sql/add-logo-column-payment-gateways.sql');
+        } else {
+          throw new Error(`Error updating commission: ${error.message}`);
+        }
+      } else {
+        console.log('✅ [FinancialModule] Commission configuration and logo updated successfully');
+        alert('✅ Configuración de comisiones y logo actualizados correctamente');
       }
 
-      console.log('✅ [FinancialModule] Commission configuration and logo updated successfully');
       await loadFinancialData();
-      alert('Configuración de comisiones y logo actualizados correctamente');
     } catch (error) {
-      console.error('Error saving commission:', error);
-      alert('Error al guardar la configuración: ' + (error instanceof Error ? error.message : 'Error desconocido'));
+      console.error('❌ [FinancialModule] Error saving commission:', error);
+      alert('❌ Error al guardar la configuración: ' + (error instanceof Error ? error.message : 'Error desconocido'));
     }
   };
 
