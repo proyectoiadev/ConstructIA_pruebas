@@ -28,6 +28,8 @@ import { useAuth } from '../../lib/auth-context';
 import Logo from '../common/Logo';
 import StripePaymentModal from '../client/StripePaymentModal';
 import { ReceiptService } from '../../lib/receipt-service';
+import { getActiveGatewayByType } from '../../lib/gateway-helper';
+import type { PaymentGateway } from '../../types';
 
 interface SubscriptionPlan {
   id: string;
