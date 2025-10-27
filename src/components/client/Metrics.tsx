@@ -234,10 +234,11 @@ export default function Metrics() {
             onChange={(e) => setSelectedPeriod(e.target.value)}
             className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
-            <option value="week">Esta semana</option>
             <option value="month">Este mes</option>
-            <option value="quarter">Este trimestre</option>
-            <option value="year">Este año</option>
+            <option value="quarter">Último trimestre</option>
+            <option value="semester">Último semestre</option>
+            <option value="year">Último año</option>
+            <option value="all">Todos los tiempos</option>
           </select>
           <button 
             onClick={refreshData}
