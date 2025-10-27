@@ -1,9 +1,14 @@
 -- ============================================================================
 -- CONSTRUCTIA - OPTIMIZACIÓN DE BASE DE DATOS PARA ALTO TRÁFICO
 -- ============================================================================
--- Este script crea índices optimizados para mejorar el rendimiento
--- con grandes volúmenes de clientes y documentos
--- Ejecutar en Supabase SQL Editor
+-- ⚠️⚠️⚠️ ADVERTENCIA: ESTE SCRIPT TIENE UN ERROR CONOCIDO ⚠️⚠️⚠️
+-- Los comandos VACUUM no pueden ejecutarse dentro de un bloque de transacción
+-- 
+-- 🔴 NO USES ESTE ARCHIVO - USA LOS NUEVOS SCRIPTS:
+-- ✅ 01-optimize-database-indexes.sql (índices)
+-- ✅ 02-vacuum-analyze.sql (vacuum - ejecutar línea por línea)
+-- 
+-- Ver: /app/sql/INSTRUCCIONES-EJECUCION.md para detalles completos
 -- ============================================================================
 
 -- ============================================================================
