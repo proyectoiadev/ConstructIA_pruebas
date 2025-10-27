@@ -95,7 +95,7 @@ export default function OrphanedUsersCheck() {
 
   const cleanupOrphanedUsers = async () => {
     if (orphanedCount === 0 || !orphanedUsers.length) {
-      alert('No hay usuarios huérfanos para limpiar');
+      await showAlert('ℹ️ No hay usuarios huérfanos para limpiar', 'info');
       return;
     }
 
