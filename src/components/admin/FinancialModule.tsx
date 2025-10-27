@@ -21,6 +21,7 @@ import {
   Target,
   Zap,
   CheckCircle,
+  XCircle,
   AlertTriangle,
   Edit,
   Save,
