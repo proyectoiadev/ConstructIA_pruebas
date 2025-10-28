@@ -251,7 +251,7 @@ export class ManualManagementService {
         const clientGroup: ClientGroup = {
           client_id: tenantId,
           client_name: tenantName,
-          client_email: `contact@${tenantName.toLowerCase().replace(/\s+/g, '')}.com`,
+          client_email: tenantEmail,
           total_documents: tenantQueueItems.length,
           pending_documents: tenantQueueItems.filter(item => item.status === 'queued').length,
           companies: Array.from(companiesMap.values()),
