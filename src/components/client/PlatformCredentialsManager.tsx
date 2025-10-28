@@ -309,12 +309,19 @@ export default function PlatformCredentialsManager({
       setMessage({ type: 'success', text: 'Credenciales guardadas correctamente' });
 
       // CRITICAL: Emit events to notify other components
+      console.log(`📢 [PlatformCredentials] Dispatching credentials update event for tenant: ${effectiveTenantId}`);
       window.dispatchEvent(new CustomEvent('constructia-credentials-updated', {
-        detail: { tenantId: effectiveTenantId, timestamp: Date.now() }
+        detail: { tenantId: effectiveTenantId, timestamp: Date.now(), action: 'save', platform: newCredential.platform_type }
       }));
 
-      onCredentialsSaved?.();
-      onCredentialsUpdated?.();
+      if (onCredentialsSaved) {
+        console.log(`🔄 [PlatformCredentials] Calling onCredentialsSaved callback`);
+        onCredentialsSaved();
+      }
+      if (onCredentialsUpdated) {
+        console.log(`🔄 [PlatformCredentials] Calling onCredentialsUpdated callback`);
+        onCredentialsUpdated();
+      }
 
       setTimeout(() => setMessage(null), 3000);
     } catch (error) {
