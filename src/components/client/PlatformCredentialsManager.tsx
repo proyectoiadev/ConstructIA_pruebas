@@ -72,7 +72,7 @@ export default function PlatformCredentialsManager({
   isReadOnly = false
 }: PlatformCredentialsManagerProps) {
   const { user } = useAuth();
-  const { showConfirm } = useModal();
+  const { modalConfig, showConfirm, closeModal } = useModal();
   const [credentials, setCredentials] = useState<PlatformCredential[]>([]);
   const [loading, setLoading] = useState(false);
   const [showPasswords, setShowPasswords] = useState<{[key: string]: boolean}>({});
