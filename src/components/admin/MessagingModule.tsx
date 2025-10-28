@@ -25,6 +25,7 @@ import { getAllClients, supabase } from '../../lib/supabase';
 import { supabaseServiceClient, DEV_TENANT_ID } from '../../lib/supabase-real';
 import { useAuth } from '../../lib/auth-context';
 import { useModal } from '../../hooks/useModal';
+import ConfirmModal from '../common/ConfirmModal';
 
 interface Client {
   id: string;
