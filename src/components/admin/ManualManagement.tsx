@@ -863,6 +863,7 @@ export default function ManualManagement() {
                       <th className="text-left py-3 px-4 font-medium text-gray-900">Prioridad</th>
                       <th className="text-left py-3 px-4 font-medium text-gray-900">Estado</th>
                       <th className="text-left py-3 px-4 font-medium text-gray-900">Plataforma</th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-900">Fecha Subida</th>
                       <th className="text-left py-3 px-4 font-medium text-gray-900">Tiempo en Cola</th>
                       <th className="text-left py-3 px-4 font-medium text-gray-900">Acciones</th>
                     </tr>
