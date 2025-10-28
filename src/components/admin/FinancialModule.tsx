@@ -1795,7 +1795,8 @@ const FinancialModule: React.FC = () => {
                         title="Configurar comisiones"
                       >
                         <Edit className="h-4 w-4" />
-                    </button>
+                      </button>
+                    </div>
                   </div>
                   
                   <div className="grid grid-cols-2 gap-4 mb-4">
