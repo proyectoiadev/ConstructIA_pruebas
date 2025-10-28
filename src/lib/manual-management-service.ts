@@ -166,10 +166,11 @@ export class ManualManagementService {
       // Process each unique tenant
       for (const tenantId of uniqueTenantIds) {
         const tenantName = tenantNameMap.get(tenantId) || `Tenant ${tenantId.substring(0, 8)}`;
+        const tenantEmail = tenantEmailMap.get(tenantId) || '';
         
         // Get all queue items for this tenant
         const tenantQueueItems = queueItems.filter(item => item.tenant_id === tenantId);
-        console.log(`🔒 [ManualManagement] Processing tenant ${tenantName}: ${tenantQueueItems.length} queue items`);
+        console.log(`🔒 [ManualManagement] Processing tenant ${tenantName} (${tenantEmail}): ${tenantQueueItems.length} queue items`);
 
         if (tenantQueueItems.length === 0) continue;
 
