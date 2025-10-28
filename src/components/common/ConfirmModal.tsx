@@ -5,6 +5,7 @@ interface ConfirmModalProps {
   isOpen: boolean;
   onClose: () => void;
   onConfirm: () => void;
+  onCancel?: () => void;
   title: string;
   message: string;
   type?: 'warning' | 'danger' | 'info' | 'success';
