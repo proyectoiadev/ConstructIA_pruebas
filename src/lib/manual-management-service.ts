@@ -142,9 +142,14 @@ export class ManualManagementService {
       console.log(`🏢 [ManualManagement] Found ${uniqueTenantIds.length} unique tenants in queue`);
 
       // Get tenant information for each unique tenant
+      // NOTE: Email is in users table, not tenants table
       const { data: tenants, error: tenantsError } = await supabaseServiceClient
         .from('tenants')
-        .select('id, name, email')
+        .select(`
+          id, 
+          name,
+          users!inner(email)
+        `)
         .in('id', uniqueTenantIds);
 
       if (tenantsError) {
@@ -164,8 +169,9 @@ export class ManualManagementService {
       const tenantEmailMap = new Map<string, string>();
       (tenants || []).forEach((tenant: any) => {
         tenantNameMap.set(tenant.id, tenant.name || '');
-        // Handle cases where email might be null or undefined
-        tenantEmailMap.set(tenant.id, tenant.email || '');
+        // Get email from first user (typically the main account)
+        const userEmail = tenant.users?.[0]?.email || '';
+        tenantEmailMap.set(tenant.id, userEmail);
       });
 
       // CRITICAL FIX: Build client groups directly from queue items by tenant_id
