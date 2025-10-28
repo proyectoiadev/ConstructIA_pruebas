@@ -334,12 +334,33 @@ export default function PlatformCredentialsManager({
   };
 
   const handleDeleteCredential = async (platformType: string) => {
-    const confirmed = await showConfirm(
-      `¿Estás seguro de que quieres eliminar las credenciales de ${platforms.find(p => p.type === platformType)?.name}?`,
-      'warning'
-    );
-    
-    if (!confirmed) {
+    console.log(`🗑️ [PlatformCredentials] Starting deletion process for ${platformType}`);
+    console.log(`🗑️ [PlatformCredentials] effectiveTenantId:`, effectiveTenantId);
+    console.log(`🗑️ [PlatformCredentials] Current credentials:`, credentials.length);
+
+    if (!effectiveTenantId) {
+      console.error('❌ [PlatformCredentials] No tenant_id available for deletion');
+      setMessage({ type: 'error', text: 'Error: No se pudo identificar el tenant' });
+      setTimeout(() => setMessage(null), 3000);
+      return;
+    }
+
+    try {
+      const confirmed = await showConfirm(
+        `¿Estás seguro de que quieres eliminar las credenciales de ${platforms.find(p => p.type === platformType)?.name}?`,
+        'warning'
+      );
+      
+      console.log(`🗑️ [PlatformCredentials] User confirmation:`, confirmed);
+      
+      if (!confirmed) {
+        console.log(`🗑️ [PlatformCredentials] User cancelled deletion`);
+        return;
+      }
+    } catch (confirmError) {
+      console.error('❌ [PlatformCredentials] Error showing confirmation modal:', confirmError);
+      setMessage({ type: 'error', text: 'Error al mostrar confirmación' });
+      setTimeout(() => setMessage(null), 3000);
       return;
     }
 
