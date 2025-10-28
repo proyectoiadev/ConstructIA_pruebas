@@ -99,14 +99,22 @@ export default function OrphanedUsersCheck() {
       return;
     }
 
-    const confirmMessage = `⚠️ ADVERTENCIA: Esta acción eliminará ${orphanedCount} usuario(s) huérfano(s)\n\n` +
-      `Usuarios a eliminar:\n` +
-      orphanedUsers.map(u => `• ${u.email} (${u.role})`).join('\n') +
-      `\n\n✓ Los registros de auditoría se preservarán\n` +
-      `⚠️ Esta acción no se puede deshacer\n\n` +
-      `¿Estás seguro de que deseas continuar?`;
+    const usersList = orphanedUsers.map(u => `${u.email} (${u.role})`);
+    
+    const confirmed = await showConfirm(
+      `⚠️ ADVERTENCIA: Esta acción eliminará ${orphanedCount} usuario(s) huérfano(s)`,
+      'danger',
+      'Confirmar Limpieza',
+      '🗑️',
+      [
+        ...usersList,
+        '',
+        '✓ Los registros de auditoría se preservarán',
+        '⚠️ Esta acción no se puede deshacer'
+      ]
+    );
 
-    if (!confirm(confirmMessage)) {
+    if (!confirmed) {
       return;
     }
 
