@@ -1062,6 +1062,23 @@ export default function ManualManagement() {
                                 </td>
                                 <td className="py-3 px-4">
                                   <div className="flex flex-col">
+                                    <span className="text-sm font-medium text-gray-900">
+                                      {new Date(doc.created_at).toLocaleDateString('es-ES', { 
+                                        day: '2-digit',
+                                        month: 'short',
+                                        year: 'numeric'
+                                      })}
+                                    </span>
+                                    <span className="text-xs text-gray-500">
+                                      {new Date(doc.created_at).toLocaleTimeString('es-ES', { 
+                                        hour: '2-digit', 
+                                        minute: '2-digit' 
+                                      })}
+                                    </span>
+                                  </div>
+                                </td>
+                                <td className="py-3 px-4">
+                                  <div className="flex flex-col">
                                     <span className={`text-sm font-medium ${
                                       isOverdue ? 'text-red-600' : 'text-gray-600'
                                     }`}>
@@ -1075,9 +1092,6 @@ export default function ManualManagement() {
                                         </span>
                                       </div>
                                     )}
-                                    <span className="text-xs text-gray-500 mt-0.5">
-                                      {new Date(doc.created_at).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}
-                                    </span>
                                   </div>
                                 </td>
                                 <td className="py-3 px-4">
