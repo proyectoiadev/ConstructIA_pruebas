@@ -307,7 +307,7 @@ export default function PlatformCredentialsManager({
       setMessage({ type: 'success', text: 'Credenciales guardadas correctamente' });
 
       // CRITICAL: Emit events to notify other components
-      window.dispatchEvent(new CustomEvent('credentialsUpdated', {
+      window.dispatchEvent(new CustomEvent('constructia-credentials-updated', {
         detail: { tenantId: effectiveTenantId, timestamp: Date.now() }
       }));
 
@@ -360,7 +360,7 @@ export default function PlatformCredentialsManager({
       setMessage({ type: 'success', text: 'Credenciales eliminadas correctamente' });
 
       // CRITICAL: Emit events to notify other components
-      window.dispatchEvent(new CustomEvent('credentialsUpdated', {
+      window.dispatchEvent(new CustomEvent('constructia-credentials-updated', {
         detail: { tenantId: effectiveTenantId, timestamp: Date.now() }
       }));
 
