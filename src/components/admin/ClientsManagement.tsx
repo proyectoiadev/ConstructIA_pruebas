@@ -1477,10 +1477,10 @@ const ClientsManagement: React.FC = () => {
                       <PlatformCredentialsStatus
                         key={`credentials-${client.tenant_id}-${client.id}`}
                         client={client}
-                        onCredentialsUpdated={() => {
-                          // Force re-render of this specific component only
-                          // No need to reload all clients, just trigger a state update
-                          setClients(prev => [...prev]);
+                        onCredentialsUpdated={async () => {
+                          // Recargar los datos completos del cliente para obtener las nuevas credenciales
+                          console.log('🔄 [ClientsManagement] Recargando datos tras actualización de credenciales...');
+                          await loadClients();
                         }}
                       />
                     </td>
