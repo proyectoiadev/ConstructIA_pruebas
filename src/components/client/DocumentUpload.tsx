@@ -1702,6 +1702,7 @@ export default function DocumentUpload() {
         isOpen={modalConfig.isOpen}
         onClose={closeModal}
         onConfirm={modalConfig.onConfirm}
+        onCancel={modalConfig.onCancel}
         title={modalConfig.title}
         message={modalConfig.message}
         type={modalConfig.type}
