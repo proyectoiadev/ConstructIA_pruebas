@@ -167,6 +167,30 @@ class CredentialTestSuite:
             # Test table exists and is accessible
             self.log_test("Table Access", True, "credenciales_plataforma table is accessible")
             
+            # Check existing tenants and create test tenant if needed
+            tenants_result = self.client.select('tenants', '*')
+            if tenants_result['status_code'] == 200:
+                existing_tenant_ids = [t['id'] for t in tenants_result['data']]
+                
+                if TEST_TENANT_ID not in existing_tenant_ids:
+                    # Create test tenant
+                    tenant_data = {
+                        'id': TEST_TENANT_ID,
+                        'name': 'Test Tenant for Credential Testing',
+                        'created_at': datetime.now().isoformat(),
+                        'updated_at': datetime.now().isoformat()
+                    }
+                    
+                    tenant_create = self.client.insert('tenants', tenant_data)
+                    if tenant_create['status_code'] in [200, 201]:
+                        self.log_test("Test Tenant Creation", True, "Test tenant created successfully")
+                        self.cleanup_data.append({'table': 'tenants', 'id': TEST_TENANT_ID})
+                    else:
+                        self.log_test("Test Tenant Creation", False, f"Failed to create test tenant: {tenant_create['error']}")
+                        return
+                else:
+                    self.log_test("Test Tenant Exists", True, "Test tenant already exists")
+            
             # Check if table has expected structure by trying to insert a test record
             test_data = {
                 'tenant_id': TEST_TENANT_ID,
