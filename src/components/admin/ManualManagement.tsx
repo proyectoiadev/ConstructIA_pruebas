@@ -1248,7 +1248,11 @@ export default function ManualManagement() {
 
                           {project.documents.length > 0 && (
                             <div className="space-y-2">
-                              {project.documents.map((doc) => (
+                              {project.documents.map((doc) => {
+                                // DEBUG: Log document date
+                                console.log(`[DEBUG] Document: ${doc.original_name}, created_at: ${doc.created_at}, formatted: ${new Date(doc.created_at).toLocaleDateString('es-ES')}`);
+                                
+                                return (
                                 <div key={doc.id} className="flex items-center justify-between p-2 bg-gray-50 rounded">
                                   <div className="flex items-center gap-2 flex-1 min-w-0">
                                     <FileText className="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" />
