@@ -19,6 +19,7 @@ export default function ConfirmModal({
   isOpen,
   onClose,
   onConfirm,
+  onCancel,
   title,
   message,
   type = 'warning',
