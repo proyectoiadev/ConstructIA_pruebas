@@ -157,7 +157,8 @@ export class ManualManagementService {
       const tenantEmailMap = new Map<string, string>();
       (tenants || []).forEach(tenant => {
         tenantNameMap.set(tenant.id, tenant.name);
-        tenantEmailMap.set(tenant.id, tenant.email);
+        // Handle cases where email might be null or undefined
+        tenantEmailMap.set(tenant.id, tenant.email || '');
       });
 
       // CRITICAL FIX: Build client groups directly from queue items by tenant_id
