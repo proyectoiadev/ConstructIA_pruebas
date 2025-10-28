@@ -1235,9 +1235,22 @@ export default function ManualManagement() {
                             <div className="space-y-2">
                               {project.documents.map((doc) => (
                                 <div key={doc.id} className="flex items-center justify-between p-2 bg-gray-50 rounded">
-                                  <div className="flex items-center gap-2">
-                                    <FileText className="w-4 h-4 text-gray-400 mr-2" />
-                                    <span className="text-sm text-gray-900">{doc.original_name}</span>
+                                  <div className="flex items-center gap-2 flex-1 min-w-0">
+                                    <FileText className="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" />
+                                    <span className="text-sm text-gray-900 truncate">{doc.original_name}</span>
+                                    <span className="text-xs text-gray-500 flex-shrink-0" title={`Subido el ${new Date(doc.created_at).toLocaleString('es-ES', { 
+                                      year: 'numeric', 
+                                      month: '2-digit', 
+                                      day: '2-digit',
+                                      hour: '2-digit',
+                                      minute: '2-digit'
+                                    })}`}>
+                                      📅 {new Date(doc.created_at).toLocaleDateString('es-ES', { 
+                                        year: 'numeric', 
+                                        month: 'short', 
+                                        day: 'numeric' 
+                                      })}
+                                    </span>
                                     {(() => {
                                       const platform = platformOptions.find(p => p.id === doc.platform_target);
                                       const PlatformIcon = platform?.icon || Globe;
@@ -1255,7 +1268,7 @@ export default function ManualManagement() {
                                                          platform?.id === 'ecoordina' ? 'border-purple-300' : 'border-gray-300';
                                       
                                       return (
-                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold border-2 ${bgColor} ${textColor} ${borderColor}`}
+                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold border-2 flex-shrink-0 ${bgColor} ${textColor} ${borderColor}`}
                                               title={`Plataforma de destino: ${platform?.name || doc.platform_target}`}>
                                           <PlatformIcon className={`w-3 h-3 ${iconColor}`} />
                                           {platform?.name || doc.platform_target}
@@ -1263,13 +1276,14 @@ export default function ManualManagement() {
                                       );
                                     })()}
                                   </div>
-                                  <div className="flex items-center gap-2">
+                                  <div className="flex items-center gap-2 flex-shrink-0">
                                     <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium border ${getStatusColor(doc.status)}`}>
                                       {getStatusText(doc.status)}
                                     </span>
                                     <button
                                       onClick={() => handleDownloadDocument(doc.id, doc.original_name)}
                                       className="p-1 text-gray-400 hover:text-blue-600"
+                                      title="Descargar documento"
                                     >
                                       <Download className="w-3 h-3" />
                                     </button>
