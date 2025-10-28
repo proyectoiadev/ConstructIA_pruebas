@@ -13,7 +13,13 @@ export default defineConfig({
       usePolling: true,
       interval: 1000
     },
-    cors: true
+    cors: true,
+    allowedHosts: [
+      'smartdocs-platform-1.preview.emergentagent.com',
+      '.preview.emergentagent.com',
+      '.emergentagent.com',
+      'localhost'
+    ]
   },
   optimizeDeps: {
     exclude: ['lucide-react'],
