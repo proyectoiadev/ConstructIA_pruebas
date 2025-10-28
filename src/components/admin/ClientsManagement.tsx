@@ -1479,8 +1479,15 @@ const ClientsManagement: React.FC = () => {
                         client={client}
                         onCredentialsUpdated={async () => {
                           // Recargar los datos completos del cliente para obtener las nuevas credenciales
+                          console.log('🔄 [ClientsManagement] Credentials updated event received');
+                          console.log('🔄 [ClientsManagement] Client ID:', client.id, 'Tenant ID:', client.tenant_id);
                           console.log('🔄 [ClientsManagement] Recargando datos tras actualización de credenciales...');
-                          await loadClients();
+                          try {
+                            await loadClients();
+                            console.log('✅ [ClientsManagement] Clients reloaded successfully');
+                          } catch (error) {
+                            console.error('❌ [ClientsManagement] Error reloading clients:', error);
+                          }
                         }}
                       />
                     </td>
