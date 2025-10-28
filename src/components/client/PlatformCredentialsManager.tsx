@@ -48,6 +48,7 @@ import {
 import { useAuth } from '../../lib/auth-context';
 import { supabaseServiceClient } from '../../lib/supabase-real';
 import { useModal } from '../../hooks/useModal';
+import ConfirmModal from '../common/ConfirmModal';
 
 interface PlatformCredential {
   platform_type: 'nalanda' | 'ctaima' | 'ecoordina';
