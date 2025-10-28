@@ -1025,13 +1025,34 @@ export default function ManualManagement() {
                                     </div>
                                   ) : (
                                     <div className="flex items-center space-x-2">
-                                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
-                                        {platformOptions.find(p => p.id === doc.platform_target)?.name || doc.platform_target}
-                                      </span>
+                                      {(() => {
+                                        const platform = platformOptions.find(p => p.id === doc.platform_target);
+                                        const PlatformIcon = platform?.icon || Globe;
+                                        const bgColor = platform?.id === 'nalanda' ? 'bg-blue-100' : 
+                                                       platform?.id === 'ctaima' ? 'bg-green-100' : 
+                                                       platform?.id === 'ecoordina' ? 'bg-purple-100' : 'bg-gray-100';
+                                        const textColor = platform?.id === 'nalanda' ? 'text-blue-800' : 
+                                                         platform?.id === 'ctaima' ? 'text-green-800' : 
+                                                         platform?.id === 'ecoordina' ? 'text-purple-800' : 'text-gray-800';
+                                        const iconColor = platform?.id === 'nalanda' ? 'text-blue-600' : 
+                                                         platform?.id === 'ctaima' ? 'text-green-600' : 
+                                                         platform?.id === 'ecoordina' ? 'text-purple-600' : 'text-gray-600';
+                                        
+                                        return (
+                                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border-2 ${bgColor} ${textColor} ${
+                                            platform?.id === 'nalanda' ? 'border-blue-300' : 
+                                            platform?.id === 'ctaima' ? 'border-green-300' : 
+                                            platform?.id === 'ecoordina' ? 'border-purple-300' : 'border-gray-300'
+                                          }`}>
+                                            <PlatformIcon className={`w-3.5 h-3.5 ${iconColor}`} />
+                                            {platform?.name || doc.platform_target}
+                                          </span>
+                                        );
+                                      })()}
                                       <button
                                         onClick={() => handleEditDocumentPlatform(doc.id, doc.platform_target)}
                                         className="p-1 text-gray-400 hover:text-purple-600"
-                                        title="Cambiar plataforma"
+                                        title="Cambiar plataforma de destino"
                                       >
                                         <Edit3 className="w-3 h-3" />
                                       </button>
