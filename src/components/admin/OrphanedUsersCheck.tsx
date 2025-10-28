@@ -13,7 +13,7 @@ interface OrphanedUser {
 }
 
 export default function OrphanedUsersCheck() {
-  const { showAlert, showConfirm } = useModal();
+  const { modalConfig, showAlert, showConfirm, closeModal } = useModal();
   const [loading, setLoading] = useState(false);
   const [orphanedCount, setOrphanedCount] = useState<number | null>(null);
   const [orphanedUsers, setOrphanedUsers] = useState<OrphanedUser[]>([]);
