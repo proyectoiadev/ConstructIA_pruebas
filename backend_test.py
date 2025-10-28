@@ -446,38 +446,55 @@ class CredentialTestSuite:
         
         # Test 5.4: Test with different tenant_id (isolation)
         other_tenant_id = str(uuid.uuid4())
+        
+        # First create the other tenant
         other_tenant_data = {
-            'tenant_id': other_tenant_id,
-            'platform_type': 'nalanda',
-            'username': 'other_tenant_user',
-            'password': 'other_tenant_password',
-            'is_active': True,
-            'last_updated': datetime.now().isoformat(),
-            'created_at': datetime.now().isoformat()
+            'id': other_tenant_id,
+            'name': 'Other Test Tenant for Isolation Testing',
+            'created_at': datetime.now().isoformat(),
+            'updated_at': datetime.now().isoformat()
         }
         
-        result = self.client.insert('credenciales_plataforma', other_tenant_data)
-        
-        if result['status_code'] in [200, 201]:
-            # Verify tenant isolation
-            our_result = self.client.select('credenciales_plataforma', '*', {'tenant_id': TEST_TENANT_ID})
-            other_result = self.client.select('credenciales_plataforma', '*', {'tenant_id': other_tenant_id})
+        tenant_create = self.client.insert('tenants', other_tenant_data)
+        if tenant_create['status_code'] in [200, 201]:
+            # Now create credentials for the other tenant
+            other_cred_data = {
+                'tenant_id': other_tenant_id,
+                'platform_type': 'nalanda',
+                'username': 'other_tenant_user',
+                'password': 'other_tenant_password',
+                'is_active': True,
+                'last_updated': datetime.now().isoformat(),
+                'created_at': datetime.now().isoformat()
+            }
             
-            if (our_result['status_code'] == 200 and other_result['status_code'] == 200):
-                our_count = len(our_result['data'])
-                other_count = len(other_result['data'])
+            result = self.client.insert('credenciales_plataforma', other_cred_data)
+            
+            if result['status_code'] in [200, 201]:
+                # Verify tenant isolation
+                our_result = self.client.select('credenciales_plataforma', '*', {'tenant_id': TEST_TENANT_ID})
+                other_result = self.client.select('credenciales_plataforma', '*', {'tenant_id': other_tenant_id})
                 
-                if our_count > 0 and other_count == 1:
-                    self.log_test("Tenant isolation", True, "Credentials properly isolated by tenant_id")
+                if (our_result['status_code'] == 200 and other_result['status_code'] == 200):
+                    our_count = len(our_result['data'])
+                    other_count = len(other_result['data'])
+                    
+                    if our_count > 0 and other_count == 1:
+                        self.log_test("Tenant isolation", True, "Credentials properly isolated by tenant_id")
+                    else:
+                        self.log_test("Tenant isolation", False, f"Isolation issue: our={our_count}, other={other_count}")
                 else:
-                    self.log_test("Tenant isolation", False, f"Isolation issue: our={our_count}, other={other_count}")
+                    self.log_test("Tenant isolation", False, "Could not verify tenant isolation")
+                
+                # Clean up other tenant credentials and tenant
+                self.client.delete('credenciales_plataforma', {'tenant_id': other_tenant_id})
+                self.client.delete('tenants', {'id': other_tenant_id})
             else:
-                self.log_test("Tenant isolation", False, "Could not verify tenant isolation")
-            
-            # Clean up other tenant
-            self.client.delete('credenciales_plataforma', {'tenant_id': other_tenant_id})
+                self.log_test("Tenant isolation", False, f"Could not create other tenant credentials: {result['error']}")
+                # Clean up tenant
+                self.client.delete('tenants', {'id': other_tenant_id})
         else:
-            self.log_test("Tenant isolation", False, f"Could not create other tenant data: {result['error']}")
+            self.log_test("Tenant isolation", False, f"Could not create other tenant: {tenant_create['error']}")
     
     def run_all_tests(self):
         """Run all tests in sequence"""
