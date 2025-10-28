@@ -11,6 +11,7 @@ export interface ModalConfig {
   confirmText?: string;
   cancelText?: string;
   onConfirm: () => void;
+  onCancel?: () => void;
 }
 
 export function useModal() {
