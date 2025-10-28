@@ -251,21 +251,51 @@ class CredentialTestSuite:
                 self.log_test(f"Insert {platform.upper()}", False, f"Failed to insert {platform}: {result['error']}")
         
         # Test 2.2: Test upsert functionality (updating existing credentials)
-        upsert_data = {
+        # First, verify the original nalanda credentials exist
+        original_result = self.client.select('credenciales_plataforma', '*', {
             'tenant_id': TEST_TENANT_ID,
-            'platform_type': 'nalanda',
-            'username': 'updated_nalanda_user',
-            'password': 'updated_nalanda_password',
-            'is_active': True,
-            'last_updated': datetime.now().isoformat()
-        }
+            'platform_type': 'nalanda'
+        })
         
-        result = self.client.upsert('credenciales_plataforma', upsert_data)
-        
-        if result['status_code'] in [200, 201]:
-            self.log_test("Upsert Functionality", True, "Successfully updated existing nalanda credentials")
+        if original_result['status_code'] == 200 and original_result['data']:
+            original_username = original_result['data'][0]['username']
+            
+            # Now test upsert by using the correct Supabase upsert approach
+            upsert_data = {
+                'tenant_id': TEST_TENANT_ID,
+                'platform_type': 'nalanda',
+                'username': 'updated_nalanda_user',
+                'password': 'updated_nalanda_password',
+                'is_active': True,
+                'last_updated': datetime.now().isoformat()
+            }
+            
+            # Use PUT method for upsert in Supabase
+            url = f"{self.client.url}/rest/v1/credenciales_plataforma"
+            headers = {**self.client.headers, 'Prefer': 'resolution=merge-duplicates,return=representation'}
+            params = {
+                'tenant_id': f'eq.{TEST_TENANT_ID}',
+                'platform_type': f'eq.nalanda'
+            }
+            
+            response = requests.put(url, headers=headers, params=params, json=upsert_data)
+            
+            if response.status_code in [200, 201]:
+                # Verify the update worked
+                updated_result = self.client.select('credenciales_plataforma', '*', {
+                    'tenant_id': TEST_TENANT_ID,
+                    'platform_type': 'nalanda'
+                })
+                
+                if (updated_result['status_code'] == 200 and updated_result['data'] and 
+                    updated_result['data'][0]['username'] == 'updated_nalanda_user'):
+                    self.log_test("Upsert Functionality", True, "Successfully updated existing nalanda credentials")
+                else:
+                    self.log_test("Upsert Functionality", False, "Upsert succeeded but data not updated correctly")
+            else:
+                self.log_test("Upsert Functionality", False, f"Upsert failed: {response.text}")
         else:
-            self.log_test("Upsert Functionality", False, f"Upsert failed: {result['error']}")
+            self.log_test("Upsert Functionality", False, "Could not find original nalanda credentials to update")
         
         # Test 2.3: Verify is_active defaults to true
         result = self.client.select('credenciales_plataforma', '*', {
