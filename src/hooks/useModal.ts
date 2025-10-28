@@ -40,22 +40,30 @@ export function useModal() {
 
   const showConfirm = useCallback((
     message: string,
-    onConfirm: () => void,
-    title: string = 'Confirmar Acción',
     type: 'warning' | 'danger' | 'info' | 'success' = 'warning',
+    title: string = 'Confirmar Acción',
     emoji?: string,
     details?: string[]
-  ) => {
-    setModalConfig({
-      isOpen: true,
-      title,
-      message,
-      type,
-      emoji,
-      details,
-      confirmText: 'Confirmar',
-      cancelText: 'Cancelar',
-      onConfirm
+  ): Promise<boolean> => {
+    return new Promise((resolve) => {
+      setModalConfig({
+        isOpen: true,
+        title,
+        message,
+        type,
+        emoji,
+        details,
+        confirmText: 'Confirmar',
+        cancelText: 'Cancelar',
+        onConfirm: () => {
+          setModalConfig(prev => ({ ...prev, isOpen: false }));
+          resolve(true);
+        },
+        onCancel: () => {
+          setModalConfig(prev => ({ ...prev, isOpen: false }));
+          resolve(false);
+        }
+      });
     });
   }, []);
 
