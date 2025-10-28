@@ -98,17 +98,69 @@ None (application uses Supabase directly, no separate backend API)
 7. Check console for any IndexError or Selection errors
 
 ## Status
-✅ **ALL FIXES APPLIED AND VERIFIED**
+✅ **CAMBIOS APLICADOS PARCIALMENTE - MIGRACIÓN EN PROGRESO**
 
-### Fix 1: Credential Deletion Modal (RESOLVED)
-- Added ConfirmModal component rendering to PlatformCredentialsManager.tsx
-- Verified through backend testing (19/19 tests passed)
+### Completado ✅
 
-### Fix 2: HTTP 429 Rate Limiting Errors (RESOLVED)  
-- Changed vite.config.ts to include lucide-react in optimizeDeps instead of excluding it
-- Cleared Vite cache and restarted frontend service
-- Verified no 429 errors in browser console after fix
-- All icons now loading correctly
+#### 1. Identificación Visual de Plataformas (COMPLETADO)
+- **Archivo**: `/app/src/components/admin/ManualManagement.tsx`
+- **Cambio**: Mejorada la columna "Plataforma" en la tabla de gestión manual
+- **Mejoras implementadas**:
+  - Íconos distintivos por plataforma (Globe, Target, Building2)
+  - Colores distintivos:
+    - Nalanda/Obralia: Azul (bg-blue-100, text-blue-800, border-blue-300)
+    - CTAIMA: Verde (bg-green-100, text-green-800, border-green-300)
+    - Ecoordina: Morado (bg-purple-100, text-purple-800, border-purple-300)
+  - Badges con bordes de 2px para mejor visibilidad
+  - Tooltip mejorado: "Cambiar plataforma de destino"
+
+#### 2. Reemplazo de Modales Nativos - Fase 1 (COMPLETADO)
+Archivos migrados a modales personalizados de Constructia:
+
+**a. OrphanedUsersCheck.tsx**
+- ✅ Importado `ConfirmModal`
+- ✅ Actualizado `useModal` hook
+- ✅ Reemplazado `confirm()` nativo por `showConfirm()`
+- ✅ Añadido componente `<ConfirmModal />` al JSX
+- ✅ Limpieza de usuarios huérfanos usa modal personalizado con detalles
+
+**b. MessagingModule.tsx**
+- ✅ Importado `ConfirmModal`
+- ✅ Actualizado `useModal` hook  
+- ✅ Reemplazado `confirm()` nativo por `showConfirm()`
+- ✅ Añadido componente `<ConfirmModal />` al JSX
+- ✅ Eliminación de mensajes usa modal personalizado
+
+**c. PlatformCredentialsManager.tsx** (del fix anterior)
+- ✅ Modal de confirmación para eliminación de credenciales
+
+#### 3. Sistema de Monitoreo (COMPLETADO)
+- **Archivo**: `/app/src/lib/replace-native-modals.ts`
+- **Función**: Intercepta y registra uso de modales nativos
+- **Beneficio**: Facilita identificación de modales pendientes de migrar
+
+### Pendiente ⚠️
+
+#### Archivos con Modales Nativos (Alta Prioridad)
+Se han identificado ~120 usos de `alert()` y `confirm()` en los siguientes archivos:
+
+1. **ClientsManagement.tsx** - 20 alert() + 3 confirm()
+2. **CheckoutModal.tsx** - 10 alert()
+3. **Subscription.tsx** - 8 alert() + 1 confirm()
+4. **ClientCheckout.tsx** - 6 alert() + 1 confirm()
+5. **PaymentGatewayManager.tsx** - 5 alert() + 1 confirm()
+6. **FinancialReport.tsx** - 5 alert() + 1 confirm()
+7. **FinancialModule.tsx** - 5 alert()
+8. **DocumentUpload.tsx** - 4 alert() + 1 confirm()
+9. **SupabaseDiagnostics.tsx** - 3 alert()
+10. **ClientReport.tsx** - 2 alert()
+
+#### Documentación Creada
+- ✅ `/app/MODAL_MIGRATION_GUIDE.md` - Guía completa de migración
+  - Patrones de reemplazo paso a paso
+  - Ejemplos de código
+  - Script de verificación
+  - Cronograma sugerido
 
 ## Testing Results Summary
 
