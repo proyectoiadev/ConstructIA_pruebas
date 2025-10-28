@@ -99,16 +99,21 @@ export class ManualManagementService {
       const { data: queueItems, error: queueError } = await supabaseServiceClient
         .from('manual_upload_queue')
         .select(`
-          *,
+          id,
+          documento_id,
+          tenant_id,
+          status,
+          priority,
+          nota,
+          created_at,
+          updated_at,
           documentos!inner(
             id,
             categoria,
             file,
             mime,
             size_bytes,
-            metadatos,
-            created_at,
-            updated_at
+            metadatos
           ),
           empresas!inner(
             id,
