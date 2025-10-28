@@ -360,6 +360,7 @@ export default function PlatformCredentialsManager({
       // Update local state
       const updatedCredentials = credentials.filter(cred => cred.platform_type !== platformType);
       setCredentials(updatedCredentials);
+      console.log(`📊 [PlatformCredentials] Updated local state, remaining credentials:`, updatedCredentials.length);
 
       // Also update localStorage
       saveCredentialsToStorage(updatedCredentials);
@@ -367,11 +368,16 @@ export default function PlatformCredentialsManager({
       setMessage({ type: 'success', text: 'Credenciales eliminadas correctamente' });
 
       // CRITICAL: Emit events to notify other components
+      console.log(`📢 [PlatformCredentials] Dispatching credentials update event for tenant: ${effectiveTenantId}`);
       window.dispatchEvent(new CustomEvent('constructia-credentials-updated', {
-        detail: { tenantId: effectiveTenantId, timestamp: Date.now() }
+        detail: { tenantId: effectiveTenantId, timestamp: Date.now(), action: 'delete', platform: platformType }
       }));
 
-      onCredentialsUpdated?.();
+      // Also call the callback if provided
+      if (onCredentialsUpdated) {
+        console.log(`🔄 [PlatformCredentials] Calling onCredentialsUpdated callback`);
+        onCredentialsUpdated();
+      }
 
       setTimeout(() => setMessage(null), 3000);
     } catch (error) {
