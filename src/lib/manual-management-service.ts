@@ -152,11 +152,18 @@ export class ManualManagementService {
         return [];
       }
 
+      if (!tenants || tenants.length === 0) {
+        console.warn('⚠️ [ManualManagement] No tenants found for queue items');
+        return [];
+      }
+
+      console.log(`✅ [ManualManagement] Loaded ${tenants.length} tenant(s)`);
+
       // Create tenant name mapping
       const tenantNameMap = new Map<string, string>();
       const tenantEmailMap = new Map<string, string>();
-      (tenants || []).forEach(tenant => {
-        tenantNameMap.set(tenant.id, tenant.name);
+      (tenants || []).forEach((tenant: any) => {
+        tenantNameMap.set(tenant.id, tenant.name || '');
         // Handle cases where email might be null or undefined
         tenantEmailMap.set(tenant.id, tenant.email || '');
       });
