@@ -22,7 +22,7 @@ export default defineConfig({
     ]
   },
   optimizeDeps: {
-    exclude: ['lucide-react'],
+    include: ['lucide-react'],
   },
   preview: {
     host: '0.0.0.0',
