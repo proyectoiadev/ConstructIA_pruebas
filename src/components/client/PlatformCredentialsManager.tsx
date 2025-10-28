@@ -327,7 +327,12 @@ export default function PlatformCredentialsManager({
   };
 
   const handleDeleteCredential = async (platformType: string) => {
-    if (!confirm('¿Estás seguro de que quieres eliminar estas credenciales?')) {
+    const confirmed = await showConfirm(
+      `¿Estás seguro de que quieres eliminar las credenciales de ${platforms.find(p => p.type === platformType)?.name}?`,
+      'warning'
+    );
+    
+    if (!confirmed) {
       return;
     }
 
