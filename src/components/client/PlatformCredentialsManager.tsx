@@ -47,6 +47,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../lib/auth-context';
 import { supabaseServiceClient } from '../../lib/supabase-real';
+import { useModal } from '../../hooks/useModal';
 
 interface PlatformCredential {
   platform_type: 'nalanda' | 'ctaima' | 'ecoordina';
