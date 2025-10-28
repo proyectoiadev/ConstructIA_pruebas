@@ -142,10 +142,17 @@ export class ManualManagementService {
       console.log(`🏢 [ManualManagement] Found ${uniqueTenantIds.length} unique tenants in queue`);
 
       // Get tenant information for each unique tenant
+      console.log('🔍 [DEBUG] Fetching tenant info for IDs:', uniqueTenantIds);
       const { data: tenants, error: tenantsError } = await supabaseServiceClient
         .from('tenants')
         .select('id, name, email')
         .in('id', uniqueTenantIds);
+
+      console.log('🔍 [DEBUG] Tenants query result:', { 
+        count: tenants?.length, 
+        error: tenantsError,
+        sample: tenants?.[0] 
+      });
 
       if (tenantsError) {
         console.error('❌ [ManualManagement] Error loading tenants:', tenantsError);
