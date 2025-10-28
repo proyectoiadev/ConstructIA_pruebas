@@ -302,7 +302,14 @@ export default function MessagingModule() {
   };
 
   const deleteMessage = async (messageId: string) => {
-    if (!confirm('¿Está seguro de eliminar este mensaje? Esta acción no se puede deshacer.')) {
+    const confirmed = await showConfirm(
+      '¿Está seguro de eliminar este mensaje? Esta acción no se puede deshacer.',
+      'danger',
+      'Eliminar Mensaje',
+      '🗑️'
+    );
+    
+    if (!confirmed) {
       return;
     }
 
