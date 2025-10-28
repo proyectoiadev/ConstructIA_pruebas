@@ -1308,7 +1308,7 @@ export default function ManualManagement() {
                                     </button>
                                   </div>
                                 </div>
-                              ))}
+                              )})}
                             </div>
                           )}
                         </div>
