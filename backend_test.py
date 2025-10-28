@@ -150,9 +150,18 @@ class CredentialTestSuite:
         })
         
         if result['status_code'] == 200:
-            print("✅ Test data cleaned up successfully")
+            print("✅ Test credentials cleaned up successfully")
         else:
-            print(f"⚠️ Cleanup warning: {result['error']}")
+            print(f"⚠️ Cleanup warning for credentials: {result['error']}")
+        
+        # Clean up test tenant if we created it
+        for cleanup_item in self.cleanup_data:
+            if cleanup_item.get('table') == 'tenants':
+                tenant_result = self.client.delete('tenants', {'id': cleanup_item['id']})
+                if tenant_result['status_code'] == 200:
+                    print("✅ Test tenant cleaned up successfully")
+                else:
+                    print(f"⚠️ Cleanup warning for tenant: {tenant_result['error']}")
     
     def test_1_database_connection(self):
         """Test 1: Database Connection and Table Schema"""
