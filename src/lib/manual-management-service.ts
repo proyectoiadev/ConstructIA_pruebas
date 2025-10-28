@@ -144,7 +144,7 @@ export class ManualManagementService {
       // Get tenant information for each unique tenant
       const { data: tenants, error: tenantsError } = await supabaseServiceClient
         .from('tenants')
-        .select('id, name')
+        .select('id, name, email')
         .in('id', uniqueTenantIds);
 
       if (tenantsError) {
