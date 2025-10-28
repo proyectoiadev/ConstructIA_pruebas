@@ -270,15 +270,20 @@ class CredentialTestSuite:
                 'last_updated': datetime.now().isoformat()
             }
             
-            # Use PUT method for upsert in Supabase
+            # Use PATCH method for upsert in Supabase with correct primary key filtering
             url = f"{self.client.url}/rest/v1/credenciales_plataforma"
-            headers = {**self.client.headers, 'Prefer': 'resolution=merge-duplicates,return=representation'}
+            headers = {**self.client.headers, 'Prefer': 'return=representation'}
             params = {
                 'tenant_id': f'eq.{TEST_TENANT_ID}',
                 'platform_type': f'eq.nalanda'
             }
             
-            response = requests.put(url, headers=headers, params=params, json=upsert_data)
+            response = requests.patch(url, headers=headers, params=params, json={
+                'username': 'updated_nalanda_user',
+                'password': 'updated_nalanda_password',
+                'is_active': True,
+                'last_updated': datetime.now().isoformat()
+            })
             
             if response.status_code in [200, 201]:
                 # Verify the update worked
