@@ -1235,9 +1235,33 @@ export default function ManualManagement() {
                             <div className="space-y-2">
                               {project.documents.map((doc) => (
                                 <div key={doc.id} className="flex items-center justify-between p-2 bg-gray-50 rounded">
-                                  <div className="flex items-center">
+                                  <div className="flex items-center gap-2">
                                     <FileText className="w-4 h-4 text-gray-400 mr-2" />
                                     <span className="text-sm text-gray-900">{doc.original_name}</span>
+                                    {(() => {
+                                      const platform = platformOptions.find(p => p.id === doc.platform_target);
+                                      const PlatformIcon = platform?.icon || Globe;
+                                      const bgColor = platform?.id === 'nalanda' ? 'bg-blue-100' : 
+                                                     platform?.id === 'ctaima' ? 'bg-green-100' : 
+                                                     platform?.id === 'ecoordina' ? 'bg-purple-100' : 'bg-gray-100';
+                                      const textColor = platform?.id === 'nalanda' ? 'text-blue-800' : 
+                                                       platform?.id === 'ctaima' ? 'text-green-800' : 
+                                                       platform?.id === 'ecoordina' ? 'text-purple-800' : 'text-gray-800';
+                                      const iconColor = platform?.id === 'nalanda' ? 'text-blue-600' : 
+                                                       platform?.id === 'ctaima' ? 'text-green-600' : 
+                                                       platform?.id === 'ecoordina' ? 'text-purple-600' : 'text-gray-600';
+                                      const borderColor = platform?.id === 'nalanda' ? 'border-blue-300' : 
+                                                         platform?.id === 'ctaima' ? 'border-green-300' : 
+                                                         platform?.id === 'ecoordina' ? 'border-purple-300' : 'border-gray-300';
+                                      
+                                      return (
+                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold border-2 ${bgColor} ${textColor} ${borderColor}`}
+                                              title={`Plataforma de destino: ${platform?.name || doc.platform_target}`}>
+                                          <PlatformIcon className={`w-3 h-3 ${iconColor}`} />
+                                          {platform?.name || doc.platform_target}
+                                        </span>
+                                      );
+                                    })()}
                                   </div>
                                   <div className="flex items-center gap-2">
                                     <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium border ${getStatusColor(doc.status)}`}>
