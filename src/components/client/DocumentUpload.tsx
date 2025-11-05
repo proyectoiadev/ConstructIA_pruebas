@@ -1059,7 +1059,7 @@ export default function DocumentUpload() {
           selectedEmpresa, // clientId
           selectedObra,    // projectId
           selectedFile.file,
-          selectedCategory, // category
+          'GENERAL', // category - default to GENERAL
           'normal',        // priority
           selectedPlatform, // platformTarget
           user?.id || DEV_ADMIN_USER_ID // userId
