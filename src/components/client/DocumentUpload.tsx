@@ -1046,9 +1046,7 @@ export default function DocumentUpload() {
     const validExtensions = ['.pdf', '.jpg', '.jpeg', '.png'];
     const validFiles = allFiles.filter(file => {
       const extension = `.${file.name.split('.').pop()?.toLowerCase()}`;
-      const isValid = validExtensions.includes(extension);
-      console.log(`  ${file.name}: extension=${extension}, valid=${isValid}`);
-      return isValid;
+      return validExtensions.includes(extension);
     });
 
     // Debug logs removed
