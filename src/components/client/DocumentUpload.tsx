@@ -1133,28 +1133,6 @@ export default function DocumentUpload() {
     }
   };
 
-  // Helper function to recursively read files from folders
-  const readEntry = async (entry: any, fileList: File[]): Promise<void> => {
-    return new Promise((resolve) => {
-      if (entry.isFile) {
-        entry.file((file: File) => {
-          fileList.push(file);
-          resolve();
-        });
-      } else if (entry.isDirectory) {
-        const dirReader = entry.createReader();
-        dirReader.readEntries(async (entries: any[]) => {
-          for (const entry of entries) {
-            await readEntry(entry, fileList);
-          }
-          resolve();
-        });
-      } else {
-        resolve();
-      }
-    });
-  };
-
   const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
   };
