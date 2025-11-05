@@ -1470,11 +1470,13 @@ export default function DocumentUpload() {
           >
             <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
             <h4 className="text-lg font-medium text-gray-900 mb-2">
-              Arrastra archivos aquí o haz clic para seleccionar
+              Arrastra archivos o carpetas aquí
             </h4>
             <p className="text-gray-600 mb-4">
-              Formatos soportados: PDF, JPG, JPEG, PNG,  (máx. 20MB)
+              Formatos soportados: PDF, JPG, JPEG, PNG (máx. 20MB por archivo)
             </p>
+            
+            {/* File Upload Input */}
             <input
               type="file"
               multiple
@@ -1484,21 +1486,60 @@ export default function DocumentUpload() {
               id="file-upload"
               disabled={isSuspended || !hasCaeCredentials}
             />
-            <label
-              htmlFor={isSuspended || !hasCaeCredentials ? undefined : "file-upload"}
-              className={`px-6 py-2 rounded-lg transition-colors inline-block ${
-                isSuspended || !hasCaeCredentials
-                  ? 'bg-gray-400 text-gray-200 cursor-not-allowed'
-                  : 'bg-green-600 hover:bg-green-700 text-white cursor-pointer'
-              }`}
-              title={
-                isSuspended 
-                  ? 'Cuenta suspendida - No disponible' 
-                  : !hasCaeCredentials
-                  ? 'Configure credenciales CAE primero'
-                  : 'Seleccionar archivos'
-              }
-            >
+            
+            {/* Folder Upload Input */}
+            <input
+              type="file"
+              // @ts-ignore - webkitdirectory is not in TypeScript types but works in modern browsers
+              webkitdirectory="true"
+              directory="true"
+              multiple
+              onChange={handleFolderSelect}
+              className="hidden"
+              id="folder-upload"
+              disabled={isSuspended || !hasCaeCredentials}
+            />
+            
+            <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
+              <label
+                htmlFor={isSuspended || !hasCaeCredentials ? undefined : "file-upload"}
+                className={`px-6 py-2 rounded-lg transition-colors inline-flex items-center gap-2 ${
+                  isSuspended || !hasCaeCredentials
+                    ? 'bg-gray-400 text-gray-200 cursor-not-allowed'
+                    : 'bg-green-600 hover:bg-green-700 text-white cursor-pointer'
+                }`}
+                title={
+                  isSuspended 
+                    ? 'Cuenta suspendida - No disponible' 
+                    : !hasCaeCredentials
+                    ? 'Configure credenciales CAE primero'
+                    : 'Seleccionar archivos individuales'
+                }
+              >
+                <FileText className="w-4 h-4" />
+                Seleccionar Archivos
+              </label>
+              
+              <label
+                htmlFor={isSuspended || !hasCaeCredentials ? undefined : "folder-upload"}
+                className={`px-6 py-2 rounded-lg transition-colors inline-flex items-center gap-2 ${
+                  isSuspended || !hasCaeCredentials
+                    ? 'bg-gray-400 text-gray-200 cursor-not-allowed'
+                    : 'bg-blue-600 hover:bg-blue-700 text-white cursor-pointer'
+                }`}
+                title={
+                  isSuspended 
+                    ? 'Cuenta suspendida - No disponible' 
+                    : !hasCaeCredentials
+                    ? 'Configure credenciales CAE primero'
+                    : 'Seleccionar carpeta completa con todos sus archivos'
+                }
+              >
+                <FolderOpen className="w-4 h-4" />
+                Seleccionar Carpeta
+              </label>
+            </div>
+          </div>
               {isSuspended 
                 ? 'No Disponible - Cuenta Suspendida' 
                 : !hasCaeCredentials
