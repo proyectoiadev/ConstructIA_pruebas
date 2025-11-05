@@ -854,12 +854,6 @@ export default function DocumentUpload() {
 
     const files = Array.from(event.target.files || []);
     
-    console.log('📁 [DEBUG] Folder selected:');
-    console.log(`  Total files: ${files.length}`);
-    files.forEach((file, index) => {
-      console.log(`  File ${index + 1}: ${file.name} (${file.type}, ${(file.size / 1024).toFixed(2)} KB)`);
-    });
-    
     if (files.length === 0) {
       showAlert(
         'La carpeta seleccionada está vacía o no contiene archivos válidos.',
