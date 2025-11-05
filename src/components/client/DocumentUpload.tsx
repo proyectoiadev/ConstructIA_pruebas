@@ -981,25 +981,95 @@ export default function DocumentUpload() {
       return;
     }
 
-    const files = Array.from(event.dataTransfer.files);
+    // Get all files including those inside folders
+    const allFiles: File[] = [];
+    const items = Array.from(event.dataTransfer.items);
     
-    // CRITICAL: Check for duplicates
-    const { duplicates, unique } = await checkForDuplicates(files);
+    console.log('📦 [DEBUG] Drop event received:', items.length, 'items');
 
-    // Show alert if there are duplicates
-    if (duplicates.length > 0 && unique.length === 0) {
+    // Process each item (could be file or folder)
+    for (const item of items) {
+      if (item.kind === 'file') {
+        const entry = item.webkitGetAsEntry();
+        if (entry) {
+          await readEntry(entry, allFiles);
+        }
+      }
+    }
+
+    console.log(`📁 [DEBUG] Total files extracted from drop: ${allFiles.length}`);
+    allFiles.forEach((file, index) => {
+      console.log(`  File ${index + 1}: ${file.name} (${file.type}, ${(file.size / 1024).toFixed(2)} KB)`);
+    });
+
+    if (allFiles.length === 0) {
       showAlert(
-        `Todos los archivos ya existen en esta obra.\n\nLos duplicados no se agregarán.\n\nArchivos duplicados:\n${duplicates.map(f => `• ${f.name}`).join('\n')}`,
-        '🚫 Archivos Duplicados',
+        'No se encontraron archivos válidos en los elementos arrastrados.',
+        'Sin Archivos',
         'warning',
-        '⚠️'
+        '📁'
       );
-    } else if (duplicates.length > 0 && unique.length > 0) {
+      return;
+    }
+
+    // Filter only valid file types
+    const validExtensions = ['.pdf', '.jpg', '.jpeg', '.png'];
+    const validFiles = allFiles.filter(file => {
+      const extension = `.${file.name.split('.').pop()?.toLowerCase()}`;
+      const isValid = validExtensions.includes(extension);
+      console.log(`  ${file.name}: extension=${extension}, valid=${isValid}`);
+      return isValid;
+    });
+
+    console.log(`📊 [DEBUG] Filtering results:`);
+    console.log(`  Valid files: ${validFiles.length}`);
+    console.log(`  Skipped files: ${allFiles.length - validFiles.length}`);
+
+    if (validFiles.length === 0) {
       showAlert(
-        `${unique.length} nuevo(s), ${duplicates.length} duplicado(s) omitido(s).\n\nArchivos duplicados:\n${duplicates.map(f => `• ${f.name}`).join('\n')}`,
-        'Duplicados Detectados',
+        `Los archivos arrastrados no tienen formatos válidos.\n\nFormatos soportados: ${validExtensions.join(', ')}`,
+        'Sin Archivos Válidos',
         'warning',
-        '⚠️'
+        '📁'
+      );
+      return;
+    }
+
+    // CRITICAL: Check for duplicates
+    const { duplicates, unique } = await checkForDuplicates(validFiles);
+
+    console.log(`🔍 [DEBUG] Duplicate check results:`);
+    console.log(`  Duplicates: ${duplicates.length}`);
+    duplicates.forEach(f => console.log(`    - ${f.name}`));
+    console.log(`  Unique: ${unique.length}`);
+    unique.forEach(f => console.log(`    + ${f.name}`));
+
+    const skippedFiles = allFiles.length - validFiles.length;
+
+    // Build comprehensive message
+    let message = `📦 Elementos procesados:\n\n`;
+    message += `✅ ${validFiles.length} archivo(s) válido(s)\n`;
+    
+    if (skippedFiles > 0) {
+      message += `⚠️ ${skippedFiles} archivo(s) omitido(s) (formato no válido)\n`;
+    }
+    
+    if (duplicates.length > 0) {
+      message += `❌ ${duplicates.length} duplicado(s) omitido(s)\n`;
+      message += `\nArchivos duplicados:\n${duplicates.map(f => `• ${f.name}`).join('\n')}`;
+    }
+    
+    if (unique.length > 0) {
+      message += `\n\n${unique.length} archivo(s) nuevo(s) se agregarán`;
+    }
+
+    // Show alert if there are issues
+    if (duplicates.length > 0 || skippedFiles > 0) {
+      await showAlert(
+        message,
+        'Archivos Procesados',
+        duplicates.length === validFiles.length ? 'warning' : 'info',
+        '📦'
       );
     }
 
@@ -1012,7 +1082,37 @@ export default function DocumentUpload() {
 
       setSelectedFiles(prev => [...prev, ...newFiles]);
       console.log(`✅ [DocumentUpload] Added ${unique.length} unique files via drag & drop`);
+      
+      // Show success confirmation
+      await showAlert(
+        `✅ Se agregaron ${unique.length} archivo(s) a la lista de subida.\n\nAhora puede revisar los archivos y hacer clic en "Subir Documentos" cuando esté listo.`,
+        'Archivos Agregados',
+        'success',
+        '✅'
+      );
     }
+  };
+
+  // Helper function to recursively read files from folders
+  const readEntry = async (entry: any, fileList: File[]): Promise<void> => {
+    return new Promise((resolve) => {
+      if (entry.isFile) {
+        entry.file((file: File) => {
+          fileList.push(file);
+          resolve();
+        });
+      } else if (entry.isDirectory) {
+        const dirReader = entry.createReader();
+        dirReader.readEntries(async (entries: any[]) => {
+          for (const entry of entries) {
+            await readEntry(entry, fileList);
+          }
+          resolve();
+        });
+      } else {
+        resolve();
+      }
+    });
   };
 
   const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
