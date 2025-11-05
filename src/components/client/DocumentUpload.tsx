@@ -1542,7 +1542,6 @@ export default function DocumentUpload() {
                   !hasCaeCredentials ||
                   !selectedEmpresa ||
                   !selectedObra ||
-                  !selectedCategory ||
                   !selectedPlatform ||
                   selectedFiles.length === 0 ||
                   uploading
