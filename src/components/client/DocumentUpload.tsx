@@ -1427,7 +1427,7 @@ export default function DocumentUpload() {
         </div>
       )}
       {/* File Upload Area */}
-      {selectedEmpresa && selectedObra && selectedCategory && selectedPlatform && (
+      {selectedEmpresa && selectedObra && selectedPlatform && (
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Archivos</h3>
           
