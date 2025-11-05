@@ -1655,13 +1655,6 @@ export default function DocumentUpload() {
               </label>
             </div>
           </div>
-              {isSuspended 
-                ? 'No Disponible - Cuenta Suspendida' 
-                : !hasCaeCredentials
-                ? '🔒 Bloqueado - Configure Credenciales Primero'
-                : 'Seleccionar Archivos'}
-            </label>
-          </div>
 
           {/* Selected Files */}
           {selectedFiles.length > 0 && (
