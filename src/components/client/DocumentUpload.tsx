@@ -874,9 +874,7 @@ export default function DocumentUpload() {
       return isValid;
     });
     
-    console.log(`📊 [DEBUG] Filtering results:`);
-    console.log(`  Valid files: ${validFiles.length}`);
-    console.log(`  Skipped files: ${files.length - validFiles.length}`);
+    // Debug logs removed
 
     if (validFiles.length === 0) {
       showAlert(
