@@ -1196,7 +1196,7 @@ export default function DocumentUpload() {
     // Keep upload results visible so user can see what failed
   };
 
-  const canUpload = selectedEmpresa && selectedObra && selectedFiles.length > 0 && selectedCategory;
+  const canUpload = selectedEmpresa && selectedObra && selectedFiles.length > 0;
 
   return (
     <div className="space-y-6">
