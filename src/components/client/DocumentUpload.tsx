@@ -1713,7 +1713,7 @@ export default function DocumentUpload() {
           >
             <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
             <h4 className="text-lg font-medium text-gray-900 mb-2">
-              Arrastra archivos o carpetas aquí
+              Arrastra archivos o carpetas aquí (🎯 Recomendado para carpetas)
             </h4>
             <p className="text-gray-600 mb-4">
               Formatos soportados: PDF, JPG, JPEG, PNG (máx. 20MB por archivo)
