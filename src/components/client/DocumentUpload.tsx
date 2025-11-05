@@ -1288,21 +1288,31 @@ export default function DocumentUpload() {
         />
       </div>
 
-      {/* Category Selection */}
+      {/* Category Information */}
       {selectedEmpresa && selectedObra && (
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Categoría del Documento</h3>
-          <select
-            value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
-            required
-          >
-            <option value="">Seleccionar categoría...</option>
-            {documentCategories.map(category => (
-              <option key={category} value={category}>{category}</option>
-            ))}
-          </select>
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold text-gray-900">Categoría del Documento</h3>
+            <button
+              onClick={() => setShowInfoModal(true)}
+              className="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center"
+            >
+              <AlertCircle className="w-4 h-4 mr-1" />
+              Ver Categorías Disponibles
+            </button>
+          </div>
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <div className="flex items-center">
+              <AlertCircle className="w-5 h-5 text-blue-600 mr-2" />
+              <div>
+                <p className="text-blue-900 font-medium">Categoría Automática: GENERAL</p>
+                <p className="text-blue-700 text-sm">
+                  Todos los documentos se clasificarán automáticamente como "GENERAL". 
+                  Puede reclasificarlos posteriormente desde la gestión de documentos.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       )}
 
