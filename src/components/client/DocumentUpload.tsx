@@ -826,6 +826,117 @@ export default function DocumentUpload() {
     event.target.value = ''; // Reset input
   };
 
+  const handleFolderSelect = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    // Block folder selection if account is suspended
+    if (isSuspended) {
+      showAlert(
+        'No puede subir documentos mientras su cuenta esté suspendida. Contacte con la administración de ConstructIA.',
+        'Cuenta Suspendida',
+        'warning',
+        '🚫'
+      );
+      event.target.value = '';
+      return;
+    }
+
+    // CRITICAL: Block folder selection if no CAE credentials configured
+    if (!hasCaeCredentials) {
+      showAlert(
+        'Debe configurar al menos una credencial de plataforma CAE antes de seleccionar carpetas.\n\nHaga clic en "Configurar Credenciales Ahora" para continuar.',
+        'Configuración Obligatoria',
+        'warning',
+        '⚠️'
+      );
+      event.target.value = '';
+      setShowCredentialsModal(true);
+      return;
+    }
+
+    const files = Array.from(event.target.files || []);
+    
+    if (files.length === 0) {
+      showAlert(
+        'La carpeta seleccionada está vacía o no contiene archivos válidos.',
+        'Carpeta Vacía',
+        'warning',
+        '📁'
+      );
+      event.target.value = '';
+      return;
+    }
+
+    // Filter only valid file types
+    const validExtensions = ['.pdf', '.jpg', '.jpeg', '.png'];
+    const validFiles = files.filter(file => {
+      const extension = `.${file.name.split('.').pop()?.toLowerCase()}`;
+      return validExtensions.includes(extension);
+    });
+
+    if (validFiles.length === 0) {
+      showAlert(
+        `La carpeta no contiene archivos con formatos válidos.\n\nFormatos soportados: ${validExtensions.join(', ')}`,
+        'Sin Archivos Válidos',
+        'warning',
+        '📁'
+      );
+      event.target.value = '';
+      return;
+    }
+
+    const skippedFiles = files.length - validFiles.length;
+    
+    // CRITICAL: Check for duplicates
+    const { duplicates, unique } = await checkForDuplicates(validFiles);
+
+    // Build message about folder upload
+    let message = `📁 Carpeta procesada:\n\n`;
+    message += `✅ ${validFiles.length} archivo(s) válido(s) encontrado(s)\n`;
+    
+    if (skippedFiles > 0) {
+      message += `⚠️ ${skippedFiles} archivo(s) omitido(s) (formato no válido)\n`;
+    }
+    
+    if (duplicates.length > 0) {
+      message += `❌ ${duplicates.length} archivo(s) duplicado(s) (ya existen)\n`;
+      message += `\nArchivos duplicados:\n${duplicates.map(f => `• ${f.name}`).join('\n')}`;
+    }
+    
+    if (unique.length > 0) {
+      message += `\n\n${unique.length} archivo(s) nuevo(s) se agregarán a la lista`;
+    }
+
+    // Show comprehensive alert
+    if (duplicates.length > 0 || skippedFiles > 0) {
+      await showAlert(
+        message,
+        'Carpeta Procesada',
+        duplicates.length === validFiles.length ? 'warning' : 'info',
+        '📁'
+      );
+    }
+
+    // Add only unique files
+    if (unique.length > 0) {
+      const newFiles: SelectedFile[] = unique.map(file => ({
+        file,
+        id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
+      }));
+
+      setSelectedFiles(prev => [...prev, ...newFiles]);
+      console.log(`✅ [DocumentUpload] Added ${unique.length} unique files from folder`);
+      
+      // Show success confirmation
+      await showAlert(
+        `✅ Se agregaron ${unique.length} archivo(s) a la lista de subida.\n\nAhora puede revisar los archivos y hacer clic en "Subir Documentos" cuando esté listo.`,
+        'Archivos Agregados',
+        'success',
+        '✅'
+      );
+    }
+
+    event.target.value = ''; // Reset input
+  };
+
   const handleDrop = async (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
 
