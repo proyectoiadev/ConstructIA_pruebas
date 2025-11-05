@@ -1052,15 +1052,7 @@ export default function DocumentUpload() {
           isBlob: selectedFile.file instanceof Blob
         });
         
-        // Validate category is in correct enum format
-        if (!documentCategories.includes(selectedCategory)) {
-          console.error(`❌ [DocumentUpload] Invalid category: ${selectedCategory}`);
-          localResults[selectedFile.id] = {
-            success: false,
-            message: `Categoría inválida: ${selectedCategory}`
-          };
-          continue;
-        }
+        // Category is now set to 'GENERAL' by default
         
         const document = await manualManagementService.addDocumentToQueue(
           user?.tenant_id || DEV_TENANT_ID, // Pass tenant_id as first parameter
