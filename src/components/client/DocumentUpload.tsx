@@ -1437,13 +1437,17 @@ export default function DocumentUpload() {
           
           <div className="bg-amber-50 border border-amber-300 rounded-lg p-4 mt-4">
             <div className="flex items-start">
-              <AlertCircle className="w-5 h-5 text-amber-600 mr-2 flex-shrink-0" />
+              <FolderOpen className="w-5 h-5 text-amber-600 mr-2 flex-shrink-0" />
               <div>
-                <p className="text-amber-900 font-semibold mb-1">⚠️ Nota Importante</p>
-                <p className="text-amber-800 text-sm">
-                  Actualmente <span className="font-semibold">no se admite la subida de carpetas completas</span>. 
-                  Debe seleccionar los archivos individuales que desea subir. Puede seleccionar múltiples archivos a la vez usando Ctrl/Cmd + Click.
+                <p className="text-amber-900 font-semibold mb-1">📁 Subida de Carpetas Habilitada</p>
+                <p className="text-amber-800 text-sm mb-2">
+                  Puede seleccionar carpetas completas con múltiples archivos. El sistema procesará automáticamente todos los archivos válidos dentro de la carpeta.
                 </p>
+                <div className="text-amber-700 text-xs space-y-1 ml-4">
+                  <div>• ✅ Solo se subirán archivos con formatos válidos (PDF, JPG, PNG)</div>
+                  <div>• ❌ Archivos duplicados se omitirán automáticamente</div>
+                  <div>• 📊 Recibirá un resumen completo del procesamiento</div>
+                </div>
               </div>
             </div>
           </div>
