@@ -1317,7 +1317,7 @@ export default function DocumentUpload() {
       )}
 
       {/* Platform Selection - ONLY SHOW CONFIGURED PLATFORMS */}
-      {selectedEmpresa && selectedObra && selectedCategory && (
+      {selectedEmpresa && selectedObra && (
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
           <h3 className="text-lg font-semibold text-gray-900 mb-2">Plataforma de Destino</h3>
           <p className="text-sm text-gray-600 mb-4">
