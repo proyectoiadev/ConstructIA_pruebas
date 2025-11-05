@@ -889,12 +889,6 @@ export default function DocumentUpload() {
     
     // CRITICAL: Check for duplicates
     const { duplicates, unique } = await checkForDuplicates(validFiles);
-    
-    console.log(`🔍 [DEBUG] Duplicate check results:`);
-    console.log(`  Duplicates: ${duplicates.length}`);
-    duplicates.forEach(f => console.log(`    - ${f.name}`));
-    console.log(`  Unique: ${unique.length}`);
-    unique.forEach(f => console.log(`    + ${f.name}`));
 
     // Build message about folder upload
     let message = `📁 Carpeta procesada:\n\n`;
