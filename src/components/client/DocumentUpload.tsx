@@ -875,8 +875,14 @@ export default function DocumentUpload() {
     const validExtensions = ['.pdf', '.jpg', '.jpeg', '.png'];
     const validFiles = files.filter(file => {
       const extension = `.${file.name.split('.').pop()?.toLowerCase()}`;
-      return validExtensions.includes(extension);
+      const isValid = validExtensions.includes(extension);
+      console.log(`  ${file.name}: extension=${extension}, valid=${isValid}`);
+      return isValid;
     });
+    
+    console.log(`📊 [DEBUG] Filtering results:`);
+    console.log(`  Valid files: ${validFiles.length}`);
+    console.log(`  Skipped files: ${files.length - validFiles.length}`);
 
     if (validFiles.length === 0) {
       showAlert(
