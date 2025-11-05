@@ -1008,8 +1008,6 @@ export default function DocumentUpload() {
     // Get all files including those inside folders
     const allFiles: File[] = [];
     const items = Array.from(event.dataTransfer.items);
-    
-    console.log('📦 [DEBUG] Drop event received:', items.length, 'items');
 
     // Process each item (could be file or folder)
     for (const item of items) {
@@ -1020,11 +1018,6 @@ export default function DocumentUpload() {
         }
       }
     }
-
-    console.log(`📁 [DEBUG] Total files extracted from drop: ${allFiles.length}`);
-    allFiles.forEach((file, index) => {
-      console.log(`  File ${index + 1}: ${file.name} (${file.type}, ${(file.size / 1024).toFixed(2)} KB)`);
-    });
 
     if (allFiles.length === 0) {
       showAlert(
