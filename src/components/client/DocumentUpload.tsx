@@ -1288,31 +1288,62 @@ export default function DocumentUpload() {
         />
       </div>
 
-      {/* Category Information */}
+      {/* Upload Instructions Info */}
       {selectedEmpresa && selectedObra && (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-gray-900">Categoría del Documento</h3>
-            <button
-              onClick={() => setShowInfoModal(true)}
-              className="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center"
-            >
-              <AlertCircle className="w-4 h-4 mr-1" />
-              Ver Categorías Disponibles
-            </button>
+        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg shadow-sm border-2 border-blue-200 p-6">
+          <div className="flex items-start mb-4">
+            <AlertCircle className="w-6 h-6 text-blue-600 mr-3 flex-shrink-0 mt-1" />
+            <div className="flex-1">
+              <h3 className="text-lg font-bold text-blue-900 mb-2">📁 Instrucciones para Subir Documentos</h3>
+              <div className="space-y-3 text-blue-800">
+                <div className="flex items-start">
+                  <span className="font-semibold mr-2">•</span>
+                  <p>
+                    <span className="font-semibold">Organización por Proyecto:</span> Suba todos los documentos relacionados con este proyecto en una misma sesión
+                  </p>
+                </div>
+                <div className="flex items-start">
+                  <span className="font-semibold mr-2">•</span>
+                  <p>
+                    <span className="font-semibold">Sin límite de documentos:</span> Puede subir todos los documentos que necesite según su plan de suscripción
+                  </p>
+                </div>
+                <div className="flex items-start">
+                  <span className="font-semibold mr-2">•</span>
+                  <p>
+                    <span className="font-semibold">Control de espacio:</span> El sistema verifica automáticamente su espacio disponible y plan contratado
+                  </p>
+                </div>
+                <div className="flex items-start">
+                  <span className="font-semibold mr-2">•</span>
+                  <p>
+                    <span className="font-semibold">Categoría automática:</span> Todos los documentos se clasifican como "GENERAL" y pueden ser reclasificados posteriormente
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <div className="flex items-center">
-              <AlertCircle className="w-5 h-5 text-blue-600 mr-2" />
+          
+          <div className="bg-amber-50 border border-amber-300 rounded-lg p-4 mt-4">
+            <div className="flex items-start">
+              <AlertCircle className="w-5 h-5 text-amber-600 mr-2 flex-shrink-0" />
               <div>
-                <p className="text-blue-900 font-medium">Categoría Automática: GENERAL</p>
-                <p className="text-blue-700 text-sm">
-                  Todos los documentos se clasificarán automáticamente como "GENERAL". 
-                  Puede reclasificarlos posteriormente desde la gestión de documentos.
+                <p className="text-amber-900 font-semibold mb-1">⚠️ Nota Importante</p>
+                <p className="text-amber-800 text-sm">
+                  Actualmente <span className="font-semibold">no se admite la subida de carpetas completas</span>. 
+                  Debe seleccionar los archivos individuales que desea subir. Puede seleccionar múltiples archivos a la vez usando Ctrl/Cmd + Click.
                 </p>
               </div>
             </div>
           </div>
+
+          <button
+            onClick={() => setShowInfoModal(true)}
+            className="mt-4 w-full sm:w-auto px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-center justify-center transition-colors"
+          >
+            <FileText className="w-4 h-4 mr-2" />
+            Ver Todas las Categorías Disponibles
+          </button>
         </div>
       )}
 
