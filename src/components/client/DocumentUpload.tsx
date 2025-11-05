@@ -924,9 +924,9 @@ export default function DocumentUpload() {
       return;
     }
 
-    if (!selectedEmpresa || !selectedObra || selectedFiles.length === 0 || !selectedCategory) {
+    if (!selectedEmpresa || !selectedObra || selectedFiles.length === 0) {
       showAlert(
-        'Por favor selecciona empresa, obra, categoría y al menos un archivo antes de continuar.',
+        'Por favor selecciona empresa, obra y al menos un archivo antes de continuar.',
         'Campos Requeridos',
         'warning',
         '📋'
