@@ -955,6 +955,46 @@ export default function DocumentUpload() {
     event.target.value = ''; // Reset input
   };
 
+  // Helper function to recursively read ALL files from folders (handles batching)
+  const readEntry = (entry: any, fileList: File[]): Promise<void> => {
+    return new Promise((resolve, reject) => {
+      if (entry.isFile) {
+        entry.file((file: File) => {
+          fileList.push(file);
+          resolve();
+        }, (error: any) => {
+          console.error('Error reading file:', error);
+          resolve(); // Continue even if one file fails
+        });
+      } else if (entry.isDirectory) {
+        const dirReader = entry.createReader();
+        const readAllEntries = () => {
+          dirReader.readEntries(async (entries: any[]) => {
+            if (entries.length === 0) {
+              // No more entries, done with this directory
+              resolve();
+              return;
+            }
+            
+            // Process all entries in this batch
+            for (const childEntry of entries) {
+              await readEntry(childEntry, fileList);
+            }
+            
+            // Call again to get next batch (directories can have many files)
+            readAllEntries();
+          }, (error: any) => {
+            console.error('Error reading directory:', error);
+            resolve(); // Continue even if directory read fails
+          });
+        };
+        readAllEntries();
+      } else {
+        resolve();
+      }
+    });
+  };
+
   const handleDrop = async (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
 
