@@ -1457,11 +1457,21 @@ export default function DocumentUpload() {
             <div className="flex items-start">
               <FolderOpen className="w-5 h-5 text-amber-600 mr-2 flex-shrink-0" />
               <div>
-                <p className="text-amber-900 font-semibold mb-1">📁 Subida de Carpetas Habilitada</p>
+                <p className="text-amber-900 font-semibold mb-1">📁 Cómo Subir Carpetas Completas</p>
                 <p className="text-amber-800 text-sm mb-2">
                   Puede seleccionar carpetas completas con múltiples archivos. El sistema procesará automáticamente todos los archivos válidos dentro de la carpeta.
                 </p>
-                <div className="text-amber-700 text-xs space-y-1 ml-4">
+                <div className="text-amber-700 text-xs space-y-1 ml-4 mb-2">
+                  <div><span className="font-bold">Método 1 - Botón "Seleccionar Carpeta":</span></div>
+                  <div>  1️⃣ Click en "Seleccionar Carpeta" (botón azul)</div>
+                  <div>  2️⃣ Navegue hasta la carpeta PADRE (ej: Descargas)</div>
+                  <div>  3️⃣ Click UNA VEZ en la carpeta que desea subir</div>
+                  <div>  4️⃣ Click en "Subir" o "Seleccionar Carpeta" (NO entre en la carpeta)</div>
+                  <div className="mt-1"><span className="font-bold">Método 2 - Arrastrar y Soltar (Recomendado):</span></div>
+                  <div>  • Arrastre la carpeta completa desde su explorador de archivos</div>
+                  <div>  • Suéltela en el área de "Arrastra archivos o carpetas aquí"</div>
+                </div>
+                <div className="text-amber-700 text-xs space-y-1 ml-4 mt-2">
                   <div>• ✅ Solo se subirán archivos con formatos válidos (PDF, JPG, PNG)</div>
                   <div>• ❌ Archivos duplicados se omitirán automáticamente</div>
                   <div>• 📊 Recibirá un resumen completo del procesamiento</div>
