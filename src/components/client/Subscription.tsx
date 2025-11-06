@@ -101,7 +101,7 @@ export default function Subscription() {
     }
   };
 
-  const handleUpgradeSuccess = () => {
+  const handleUpgradeSuccess = async () => {
     refreshData();
     loadRealSubscriptionData();
     setShowCheckoutModal(false);
@@ -110,7 +110,7 @@ export default function Subscription() {
     console.log('✅ [Subscription] Payment successful - activating client account');
     
     // Show success message and navigate to dashboard
-    alert('✅ ¡Pago completado! Tu cuenta está ahora activa. Bienvenido a ConstructIA.');
+    await showAlert('¡Pago completado! Tu cuenta está ahora activa. Bienvenido a ConstructIA.', 'success');
     
     // Force refresh of auth context to update subscription status
     window.location.href = '/client/dashboard';
