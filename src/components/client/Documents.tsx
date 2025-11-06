@@ -450,12 +450,52 @@ const Documents: React.FC = () => {
     }
   };
 
-  // Filter documents (now using deduplicated list)
+  // Sort handler
+  const handleSort = (field: string) => {
+    if (sortField === field) {
+      // Toggle direction if same field
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+    } else {
+      // New field, default to ascending
+      setSortField(field);
+      setSortDirection('asc');
+    }
+  };
+
+  // Filter documents with intelligent search across ALL fields
   const filteredDocuments = documentos.filter(doc => {
-    const matchesSearch = doc.original_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         doc.document_type.toLowerCase().includes(searchTerm.toLowerCase());
+    // Search across ALL columns (intelligent search)
+    const searchLower = searchTerm.toLowerCase();
+    const matchesSearch = !searchTerm || (
+      (doc.original_name?.toLowerCase() || '').includes(searchLower) ||
+      (doc.document_type?.toLowerCase() || '').includes(searchLower) ||
+      (doc.company_name?.toLowerCase() || '').includes(searchLower) ||
+      (doc.project_name?.toLowerCase() || '').includes(searchLower) ||
+      (doc.upload_status?.toLowerCase() || '').includes(searchLower) ||
+      (doc.queue_status?.toLowerCase() || '').includes(searchLower) ||
+      (doc.estado?.toLowerCase() || '').includes(searchLower) ||
+      (doc.categoria?.toLowerCase() || '').includes(searchLower)
+    );
+    
     const matchesStatus = statusFilter === 'all' || doc.upload_status === statusFilter;
     return matchesSearch && matchesStatus;
+  }).sort((a, b) => {
+    // Sort logic
+    let aValue: any = a[sortField];
+    let bValue: any = b[sortField];
+
+    // Handle null/undefined
+    if (aValue === null || aValue === undefined) aValue = '';
+    if (bValue === null || bValue === undefined) bValue = '';
+
+    // Convert to lowercase for string comparison
+    if (typeof aValue === 'string') aValue = aValue.toLowerCase();
+    if (typeof bValue === 'string') bValue = bValue.toLowerCase();
+
+    // Compare
+    if (aValue < bValue) return sortDirection === 'asc' ? -1 : 1;
+    if (aValue > bValue) return sortDirection === 'asc' ? 1 : -1;
+    return 0;
   });
 
   if (loading) {
