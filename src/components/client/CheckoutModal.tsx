@@ -250,7 +250,7 @@ export default function CheckoutModal({
       
       // Simulate success (90% success rate)
       if (Math.random() > 0.1) {
-        alert('✅ Pago procesado correctamente. Tu suscripción se ha actualizado.');
+        await showAlert('Pago procesado correctamente. Tu suscripción se ha actualizado.', 'success');
         onUpgradeSuccess();
       } else {
         throw new Error('Error en el procesamiento del pago');
