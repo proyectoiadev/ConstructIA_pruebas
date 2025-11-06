@@ -1071,7 +1071,7 @@ const ClientsManagement: React.FC = () => {
       setShowCredentialsModal(true);
     } catch (error) {
       console.error('Error opening credentials modal:', error);
-      alert('Error al abrir las credenciales del cliente.');
+      await showAlert('Error al abrir las credenciales del cliente.', 'error');
     }
   };
 
