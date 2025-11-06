@@ -337,11 +337,11 @@ export default function ManualManagement() {
 
       if (success) {
         setCurrentSession(null);
-        alert('✅ Sesión finalizada correctamente');
+        await showAlert('✅ Sesión finalizada correctamente', 'success');
       }
     } catch (error) {
       console.error('Error ending session:', error);
-      alert('❌ Error al finalizar sesión');
+      await showAlert('❌ Error al finalizar sesión', 'error');
     }
   };
 
