@@ -48,10 +48,7 @@ const Documents: React.FC = () => {
           // Show notification to user
           if (payload.eventType === 'UPDATE' && payload.new) {
             const newStatus = (payload.new as any).status;
-            const statusText = newStatus === 'uploaded' ? '✅ Documento subido a plataforma' :
-                             newStatus === 'in_progress' ? '🔄 Documento en proceso' :
-                             newStatus === 'error' ? '❌ Error en procesamiento' :
-                             '📄 Estado actualizado';
+            const statusText = getStatusText(newStatus);
             
             const notification = document.createElement('div');
             notification.className = 'fixed top-4 right-4 bg-blue-600 text-white p-4 rounded-lg shadow-lg z-50 max-w-sm';
