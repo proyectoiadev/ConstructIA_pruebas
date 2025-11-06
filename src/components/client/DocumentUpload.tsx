@@ -2064,10 +2064,10 @@ export default function DocumentUpload() {
                 Las siguientes categorías están disponibles para clasificar documentos:
               </p>
               
-              <div className="grid grid-cols-2 gap-2 text-sm">
+              <div className="grid grid-cols-1 gap-2 text-sm">
                 {documentCategories.map(category => (
-                  <div key={category} className="bg-gray-50 px-3 py-2 rounded border">
-                    <span className="font-medium text-gray-900">{category}</span>
+                  <div key={category.value} className="bg-gray-50 px-3 py-2 rounded border hover:bg-gray-100 transition-colors">
+                    <span className="font-medium text-gray-900">{category.label}</span>
                   </div>
                 ))}
               </div>
@@ -2077,9 +2077,10 @@ export default function DocumentUpload() {
               <div className="flex items-start">
                 <AlertCircle className="w-5 h-5 text-blue-600 mr-2 flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-blue-900 font-medium mb-1">Clasificación Automática</p>
+                  <p className="text-blue-900 font-medium mb-1">Selección de Categoría</p>
                   <p className="text-blue-800 text-sm">
                     Selecciona la categoría apropiada antes de subir tus documentos. 
+                    La categoría por defecto es "Otros Documentos" pero puedes cambiarla según necesites.
                     Puede reclasificarlos posteriormente desde la sección de gestión de documentos si es necesario.
                   </p>
                 </div>
