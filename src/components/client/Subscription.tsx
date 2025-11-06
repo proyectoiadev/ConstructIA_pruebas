@@ -119,7 +119,7 @@ export default function Subscription() {
   const handleDownloadInvoices = async () => {
     try {
       if (!client) {
-        alert('❌ Error: No se encontraron datos del cliente');
+        await showAlert('Error: No se encontraron datos del cliente', 'error');
         return;
       }
       
