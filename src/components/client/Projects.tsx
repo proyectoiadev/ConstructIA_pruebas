@@ -4,6 +4,8 @@ import { useClientProjects } from '../../hooks/useClientData';
 import { useAuth } from '../../lib/auth-context';
 import { ClientIsolatedDataService } from '../../lib/client-isolated-data';
 import { useSuspensionStatus } from '../../hooks/useSuspensionStatus';
+import { useModal } from '../../hooks/useModal';
+import ConfirmModal from '../common/ConfirmModal';
 
 interface Project {
   id: string;
