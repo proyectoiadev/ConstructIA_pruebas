@@ -201,7 +201,7 @@ export default function FinancialReport() {
       console.log('✅ Report generated successfully');
     } catch (error) {
       console.error('Error generating report:', error);
-      alert(`Error al generar reporte: ${error instanceof Error ? error.message : 'Error desconocido'}`);
+      await showAlert(`Error al generar reporte: ${error instanceof Error ? error.message : 'Error desconocido'}`, 'error');
     } finally {
       setGeneratingReport(false);
     }
