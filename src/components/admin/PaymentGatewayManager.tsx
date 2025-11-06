@@ -35,6 +35,8 @@ import {
 } from 'lucide-react';
 import { getAllPaymentGateways, updatePaymentGateway } from '../../lib/supabase';
 import type { PaymentGateway } from '../../types';
+import { useModal } from '../../hooks/useModal';
+import ConfirmModal from '../common/ConfirmModal';
 
 interface PaymentGatewayModalProps {
   isOpen: boolean;
