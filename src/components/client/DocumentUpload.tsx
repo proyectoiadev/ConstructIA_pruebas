@@ -1614,7 +1614,7 @@ export default function DocumentUpload() {
                       if (isConfigured) {
                         setSelectedPlatform(platform.id);
                       } else {
-                        alert(
+                        await showAlert(
                           `⚠️ Plataforma ${platform.name} no configurada\n\n` +
                           `No tiene credenciales configuradas para ${platform.name}.\n\n` +
                           `Por favor, configure las credenciales primero antes de seleccionar esta plataforma.`
