@@ -43,6 +43,7 @@ interface EnvironmentCheck {
 }
 
 export default function SupabaseDiagnostics() {
+  const { modalConfig, showAlert, closeModal } = useModal();
   const [diagnostics, setDiagnostics] = useState<EnvironmentCheck | null>(null);
   const [loading, setLoading] = useState(false);
   const [showKeys, setShowKeys] = useState(false);
