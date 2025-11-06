@@ -515,6 +515,7 @@ function PlatformCredentialsStatus({
 
 const ClientsManagement: React.FC = () => {
   const { user } = useAuth();
+  const { modalConfig, showAlert, showConfirm, closeModal } = useModal();
   const [clients, setClients] = useState<Client[]>([]);
   const [filteredClients, setFilteredClients] = useState<Client[]>([]);
   const [loading, setLoading] = useState(true);
