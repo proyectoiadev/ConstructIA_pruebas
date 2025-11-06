@@ -53,6 +53,7 @@ export default function CheckoutModal({
   currentClient, 
   onUpgradeSuccess 
 }: CheckoutModalProps) {
+  const { modalConfig, showAlert, showConfirm, closeModal } = useModal();
   const [selectedPlan, setSelectedPlan] = useState<SubscriptionPlan | null>(null);
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'stripe' | 'sepa'>('stripe');
