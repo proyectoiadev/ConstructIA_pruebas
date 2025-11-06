@@ -1978,9 +1978,9 @@ export default function DocumentUpload() {
                   )}
                 </div>
                 <button
-                  onClick={() => {
+                  onClick={async () => {
                     if (!hasCaeCredentials) {
-                      alert('⚠️ Debe configurar al menos una credencial antes de cerrar');
+                      await showAlert('⚠️ Debe configurar al menos una credencial antes de cerrar', 'warning');
                       return;
                     }
                     setShowCredentialsModal(false);
