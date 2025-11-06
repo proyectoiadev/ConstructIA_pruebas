@@ -973,7 +973,7 @@ const FinancialModule: React.FC = () => {
             throw new Error(`Error updating commission: ${retryError.message}`);
           }
           
-          alert('⚠️ Configuración guardada, pero el logo no pudo ser almacenado.\n\nPor favor ejecuta el script SQL: /app/sql/add-logo-column-payment-gateways.sql');
+          await showAlert('⚠️ Configuración guardada, pero el logo no pudo ser almacenado.\n\nPor favor ejecuta el script SQL: /app/sql/add-logo-column-payment-gateways.sql', 'warning');
         } else {
           throw new Error(`Error updating commission: ${error.message}`);
         }
