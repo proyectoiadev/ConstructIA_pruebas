@@ -976,11 +976,17 @@ const ClientsManagement: React.FC = () => {
     const client = clients.find(c => c.id === clientId);
 
     if (!client) {
-      alert('Error: Cliente no encontrado');
+      await showAlert('Error: Cliente no encontrado', 'error');
       return;
     }
 
-    if (!confirm(`¿Estás seguro de que quieres reactivar a ${client.company_name}?`)) {
+    const confirmed = await showConfirm(
+      `¿Estás seguro de que quieres reactivar a ${client.company_name}?`,
+      'info',
+      'Reactivar',
+      '✅'
+    );
+    if (!confirmed) {
       return;
     }
 
