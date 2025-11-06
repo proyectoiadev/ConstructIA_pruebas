@@ -226,7 +226,7 @@ export default function CheckoutModal({
       const mandate = await createSEPAMandate(mandateData);
       
       if (mandate) {
-        alert('✅ Mandato SEPA actualizado correctamente. Tu suscripción se actualizará en el próximo ciclo de facturación.');
+        await showAlert('Mandato SEPA actualizado correctamente. Tu suscripción se actualizará en el próximo ciclo de facturación.', 'success');
         onUpgradeSuccess();
       } else {
         throw new Error('Error al crear el mandato SEPA');
