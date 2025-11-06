@@ -325,7 +325,7 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
       
     } catch (error) {
       console.error('Error printing report:', error);
-      alert('Error al imprimir el reporte. Intenta descargar el HTML en su lugar.');
+      await showAlert('Error al imprimir el reporte. Intenta descargar el HTML en su lugar.', 'error');
     }
   };
 
