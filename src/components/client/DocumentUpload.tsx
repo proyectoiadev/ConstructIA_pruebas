@@ -2079,7 +2079,7 @@ export default function DocumentUpload() {
                 <div>
                   <p className="text-blue-900 font-medium mb-1">Clasificación Automática</p>
                   <p className="text-blue-800 text-sm">
-                    Por simplicidad, todos los documentos se suben automáticamente con la categoría "OTROS". 
+                    Selecciona la categoría apropiada antes de subir tus documentos. 
                     Puede reclasificarlos posteriormente desde la sección de gestión de documentos si es necesario.
                   </p>
                 </div>
