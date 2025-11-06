@@ -1010,7 +1010,7 @@ const ClientsManagement: React.FC = () => {
 
       if (!result.success) {
         console.error('Error activating client:', result.error);
-        alert(`Error al activar cliente: ${result.error}`);
+        await showAlert(`Error al activar cliente: ${result.error}`, 'error');
         return;
       }
 
