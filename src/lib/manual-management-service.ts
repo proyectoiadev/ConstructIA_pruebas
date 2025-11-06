@@ -242,9 +242,7 @@ export class ManualManagementService {
               confidence: Math.floor(Math.random() * 30) + 70,
               corruption_detected: false,
               integrity_score: 100,
-              status: item.status === 'queued' ? 'pending' : 
-                     item.status === 'in_progress' ? 'uploading' :
-                     item.status === 'uploaded' ? 'uploaded' : 'error',
+              status: item.status, // Use database enum values directly: queued, in_progress, uploaded, error, validated, corrupted
               priority: (item.priority as 'low' | 'normal' | 'high' | 'urgent') || 'normal',
               queue_position: queuePosition++, // Assign FIFO position
               retry_count: 0,
