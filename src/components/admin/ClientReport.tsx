@@ -296,7 +296,7 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
       // Create a new window for printing
       const printWindow = window.open('', '_blank', 'width=800,height=600');
       if (!printWindow) {
-        alert('Por favor permite ventanas emergentes para imprimir el reporte');
+        await showAlert('Por favor permite ventanas emergentes para imprimir el reporte', 'warning');
         return;
       }
 
