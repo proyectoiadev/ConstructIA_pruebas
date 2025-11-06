@@ -9,6 +9,8 @@ import {
   Lock,
   User
 } from 'lucide-react';
+import { useModal } from '../../hooks/useModal';
+import ConfirmModal from '../common/ConfirmModal';
 
 interface ObraliaCredentials {
   username: string;
