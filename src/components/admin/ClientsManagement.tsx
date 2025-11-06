@@ -907,7 +907,7 @@ const ClientsManagement: React.FC = () => {
     const client = clients.find(c => c.id === clientId);
 
     if (!client) {
-      alert('Error: Cliente no encontrado');
+      await showAlert('Error: Cliente no encontrado', 'error');
       return;
     }
 
