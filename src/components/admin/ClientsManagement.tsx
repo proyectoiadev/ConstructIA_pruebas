@@ -945,7 +945,7 @@ const ClientsManagement: React.FC = () => {
 
       if (!result.success) {
         console.error('Error suspending client:', result.error);
-        alert(`Error al suspender cliente: ${result.error}`);
+        await showAlert(`Error al suspender cliente: ${result.error}`, 'error');
         return;
       }
 
