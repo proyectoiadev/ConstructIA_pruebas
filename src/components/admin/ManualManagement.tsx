@@ -490,17 +490,7 @@ export default function ManualManagement() {
     }
   };
 
-  const getStatusText = (status: string) => {
-    switch (status) {
-      case 'pending': return '⏳ Pendiente';
-      case 'uploading': return '🔄 Subiendo';
-      case 'uploaded': return '✅ Subido';
-      case 'validated': return '🎯 Validado';
-      case 'error': return '❌ Error';
-      case 'corrupted': return '⚠️ Corrupto';
-      default: return status;
-    }
-  };
+  // getStatusText now imported from shared utils
 
   const getPriorityText = (priority: string) => {
     switch (priority) {
