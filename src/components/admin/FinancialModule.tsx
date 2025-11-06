@@ -1014,12 +1014,12 @@ const FinancialModule: React.FC = () => {
       }
 
       console.log(`✅ [FinancialModule] Gateway ${newStatus === 'active' ? 'activada' : 'desactivada'}`);
-      alert(`✅ Pasarela ${newStatus === 'active' ? 'activada' : 'desactivada'} correctamente.\n\n${newStatus === 'inactive' ? '⚠️ Esta pasarela ya no aparecerá en el checkout para nuevos clientes.' : '✅ Esta pasarela ahora está disponible en el checkout.'}`);
+      await showAlert(`✅ Pasarela ${newStatus === 'active' ? 'activada' : 'desactivada'} correctamente.\n\n${newStatus === 'inactive' ? '⚠️ Esta pasarela ya no aparecerá en el checkout para nuevos clientes.' : '✅ Esta pasarela ahora está disponible en el checkout.'}`, 'success');
       
       await loadFinancialData();
     } catch (error) {
       console.error('❌ [FinancialModule] Error toggling gateway status:', error);
-      alert('❌ Error al cambiar el estado: ' + (error instanceof Error ? error.message : 'Error desconocido'));
+      await showAlert('❌ Error al cambiar el estado: ' + (error instanceof Error ? error.message : 'Error desconocido'), 'error');
     }
   };
 
