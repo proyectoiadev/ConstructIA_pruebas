@@ -287,7 +287,7 @@ export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
     }
   };
 
-  const printReport = () => {
+  const printReport = async () => {
     try {
       // Get absolute URL for logo
       const logoUrl = `${window.location.origin}/Logo ConstructIA.png`;
