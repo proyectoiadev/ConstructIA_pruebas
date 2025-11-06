@@ -706,11 +706,9 @@ export class ManualManagementService {
     notes?: string
   ): Promise<boolean> {
     try {
+      // Status is already in database enum format (queued, in_progress, uploaded, validated, error, corrupted)
       const updateData: any = {
-        status: newStatus === 'pending' ? 'queued' :
-               newStatus === 'uploading' ? 'in_progress' :
-               newStatus === 'uploaded' ? 'uploaded' :
-               newStatus === 'validated' ? 'validated' : 'error',
+        status: newStatus,
         updated_at: new Date().toISOString()
       };
 
