@@ -39,6 +39,7 @@ interface FinancialMetrics {
 }
 
 export default function FinancialReport() {
+  const { modalConfig, showAlert, showConfirm, closeModal } = useModal();
   const [loading, setLoading] = useState(true);
   const [metrics, setMetrics] = useState<FinancialMetrics | null>(null);
   const [receipts, setReceipts] = useState<any[]>([]);
