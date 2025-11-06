@@ -46,6 +46,7 @@ import PlatformCredentialsModal from './PlatformCredentialsModal';
 import ConfirmModal from '../common/ConfirmModal';
 import { openDocumentInNewTab } from '../../utils/document-helpers';
 import { useModal } from '../../hooks/useModal';
+import { getStatusColor, getStatusText, getStatusIcon, isProcessingStatus } from '../../utils/document-status';
 
 interface QueueStats {
   total: number;
