@@ -673,24 +673,11 @@ const Documents: React.FC = () => {
                     </div>
                   </th>
                   <th 
-                    onClick={() => handleSort('upload_status')}
-                    className="text-left py-3 px-4 font-medium text-gray-900 cursor-pointer hover:bg-gray-100 transition-colors select-none"
-                  >
-                    <div className="flex items-center gap-2">
-                      Estado
-                      {sortField === 'upload_status' ? (
-                        sortDirection === 'asc' ? <ArrowUp className="w-4 h-4" /> : <ArrowDown className="w-4 h-4" />
-                      ) : (
-                        <ArrowUpDown className="w-4 h-4 text-gray-400" />
-                      )}
-                    </div>
-                  </th>
-                  <th 
                     onClick={() => handleSort('queue_status')}
                     className="text-left py-3 px-4 font-medium text-gray-900 cursor-pointer hover:bg-gray-100 transition-colors select-none"
                   >
                     <div className="flex items-center gap-2">
-                      Estado Cola
+                      Estado
                       {sortField === 'queue_status' ? (
                         sortDirection === 'asc' ? <ArrowUp className="w-4 h-4" /> : <ArrowDown className="w-4 h-4" />
                       ) : (
