@@ -1047,7 +1047,7 @@ const ClientsManagement: React.FC = () => {
       // Use tenant_id from client object (now included from getAllClients)
       if (!client.tenant_id) {
         console.error('❌ [ClientsManagement] No tenant_id found for client:', client.id);
-        alert('❌ Error: Este cliente no tiene un tenant asignado. No se pueden gestionar credenciales sin un tenant.');
+        await showAlert('❌ Error: Este cliente no tiene un tenant asignado. No se pueden gestionar credenciales sin un tenant.', 'error');
         return;
       }
 
