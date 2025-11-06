@@ -305,7 +305,7 @@ export default function CheckoutModal({
       }
     } catch (error) {
       console.error('Error processing Bizum payment:', error);
-      alert('❌ Error al procesar el pago con Bizum. Por favor, inténtalo de nuevo.');
+      await showAlert('Error al procesar el pago con Bizum. Por favor, inténtalo de nuevo.', 'error');
     } finally {
       setProcessing(false);
     }
