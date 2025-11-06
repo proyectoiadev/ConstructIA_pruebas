@@ -352,7 +352,7 @@ export default function Projects() {
                 </span>
                 <button 
                   onClick={() => {
-                    alert(`Detalles del Proyecto\n\n${project.name}\n\nEstado: ${project.status}\nProgreso: ${project.progress}%\nUbicación: ${project.location || 'No especificada'}`);
+                    showAlert(`Detalles del Proyecto\n\n${project.name}\n\nEstado: ${project.status}\nProgreso: ${project.progress}%\nUbicación: ${project.location || 'No especificada'}`, 'info');
                   }}
                   className="text-green-600 hover:text-green-700 text-sm font-medium"
                 >
