@@ -960,14 +960,15 @@ const ClientsManagement: React.FC = () => {
           : c
       ));
 
-      alert(
+      await showAlert(
         `✅ Cliente suspendido correctamente\n\n` +
         `Se ha enviado una notificación a ${client.email}\n` +
-        `El cliente solo puede acceder a Configuración y Suscripción.`
+        `El cliente solo puede acceder a Configuración y Suscripción.`,
+        'success'
       );
     } catch (error) {
       console.error('Error suspending client:', error);
-      alert('Error al suspender cliente');
+      await showAlert('Error al suspender cliente', 'error');
     }
   };
 
