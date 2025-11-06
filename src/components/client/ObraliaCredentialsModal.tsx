@@ -28,6 +28,7 @@ export default function ObraliaCredentialsModal({
   onSave, 
   clientName 
 }: ObraliaCredentialsModalProps) {
+  const { modalConfig, showAlert, closeModal } = useModal();
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [credentials, setCredentials] = useState<ObraliaCredentials>({
