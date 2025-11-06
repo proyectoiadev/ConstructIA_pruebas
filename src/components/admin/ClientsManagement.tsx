@@ -60,6 +60,8 @@ import { useAuth } from '../../lib/auth-context';
 import PlatformCredentialsManager from '../client/PlatformCredentialsManager';
 import ClientReport from './ClientReport';
 import { TenantDataService } from '../../lib/tenant-service';
+import { useModal } from '../../hooks/useModal';
+import ConfirmModal from '../common/ConfirmModal';
 
 interface Client {
   id: string;
