@@ -739,7 +739,7 @@ const ClientsManagement: React.FC = () => {
     const client = clients.find(c => c.id === clientId);
 
     if (!client) {
-      alert('Error: Cliente no encontrado');
+      await showAlert('Error: Cliente no encontrado', 'error');
       return;
     }
 
@@ -763,7 +763,8 @@ const ClientsManagement: React.FC = () => {
       `✓ Los registros de auditoría se preservarán\n\n` +
       `¿Estás seguro de que deseas continuar?`;
 
-    if (!confirm(confirmMessage)) {
+    const confirmed = await showConfirm(confirmMessage, 'error', 'Eliminar permanentemente', '⚠️');
+    if (!confirmed) {
       return;
     }
 
