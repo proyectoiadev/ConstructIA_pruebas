@@ -464,7 +464,7 @@ const Documents: React.FC = () => {
       (doc.categoria?.toLowerCase() || '').includes(searchLower)
     );
     
-    const matchesStatus = statusFilter === 'all' || doc.upload_status === statusFilter;
+    const matchesStatus = statusFilter === 'all' || doc.queue_status === statusFilter;
     return matchesSearch && matchesStatus;
   }).sort((a, b) => {
     // Sort logic
