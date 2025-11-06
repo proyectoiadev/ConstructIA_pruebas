@@ -890,7 +890,7 @@ VITE_GEMINI_API_KEY=tu-gemini-api-key-aqui
               console.log('VITE_SUPABASE_URL:', import.meta.env.VITE_SUPABASE_URL);
               console.log('VITE_SUPABASE_ANON_KEY:', import.meta.env.VITE_SUPABASE_ANON_KEY ? 'SET' : 'MISSING');
               console.log('VITE_SUPABASE_SERVICE_ROLE_KEY:', import.meta.env.VITE_SUPABASE_SERVICE_ROLE_KEY ? 'SET' : 'MISSING');
-              alert('Revisa la consola del navegador (F12) para ver los valores de las variables');
+              showAlert('Revisa la consola del navegador (F12) para ver los valores de las variables', 'info');
             }}
             className="flex items-center justify-center p-4 bg-orange-50 hover:bg-orange-100 rounded-lg transition-colors border border-orange-200"
           >
