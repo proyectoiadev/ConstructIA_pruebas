@@ -782,7 +782,7 @@ const ClientsManagement: React.FC = () => {
 
       if (clientFetchError) {
         console.error('❌ [ClientsManagement] Error fetching client data:', clientFetchError);
-        alert(`Error al obtener datos del cliente: ${clientFetchError.message}`);
+        await showAlert(`Error al obtener datos del cliente: ${clientFetchError.message}`, 'error');
         return;
       }
 
