@@ -478,29 +478,7 @@ export default function ManualManagement() {
     setShowCredentialsModal(true);
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'pending': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'uploading': return 'bg-blue-100 text-blue-800 border-blue-200';
-      case 'uploaded': return 'bg-green-100 text-green-800 border-green-200';
-      case 'validated': return 'bg-emerald-100 text-emerald-800 border-emerald-200';
-      case 'error': return 'bg-red-100 text-red-800 border-red-200';
-      case 'corrupted': return 'bg-orange-100 text-orange-800 border-orange-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
-    }
-  };
-
-  const getStatusIcon = (status: string) => {
-    switch (status) {
-      case 'pending': return <Clock className="w-4 h-4" />;
-      case 'uploading': return <Upload className="w-4 h-4" />;
-      case 'uploaded': return <CheckCircle className="w-4 h-4" />;
-      case 'validated': return <CheckCircle className="w-4 h-4" />;
-      case 'error': return <XCircle className="w-4 h-4" />;
-      case 'corrupted': return <AlertTriangle className="w-4 h-4" />;
-      default: return <Clock className="w-4 h-4" />;
-    }
-  };
+  // Status utilities now imported from shared utils
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
