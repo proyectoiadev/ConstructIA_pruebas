@@ -159,7 +159,7 @@ export default function Subscription() {
 
   const handleCancelSubscription = async () => {
     if (!client?.tenant_id) {
-      alert('❌ Error: No se encontró información del tenant');
+      await showAlert('Error: No se encontró información del tenant', 'error');
       return;
     }
     
