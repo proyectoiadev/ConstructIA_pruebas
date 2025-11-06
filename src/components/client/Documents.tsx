@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FileText, Download, Eye, AlertCircle, CheckCircle, Clock, Search, Filter, RefreshCw } from 'lucide-react';
+import { FileText, Download, Eye, AlertCircle, CheckCircle, Clock, Search, Filter, RefreshCw, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 import { fileStorageService } from '../../lib/file-storage-service';
 import { useAuth } from '../../lib/auth-context';
 import { supabaseServiceClient } from '../../lib/supabase-real';
