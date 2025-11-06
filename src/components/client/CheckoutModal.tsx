@@ -298,7 +298,7 @@ export default function CheckoutModal({
       
       // Simulate success (98% success rate for instant payments)
       if (Math.random() > 0.02) {
-        alert('✅ Pago con Bizum procesado instantáneamente. Tu suscripción se ha actualizado.');
+        await showAlert('Pago con Bizum procesado instantáneamente. Tu suscripción se ha actualizado.', 'success');
         onUpgradeSuccess();
       } else {
         throw new Error('Error en el procesamiento del pago con Bizum');
