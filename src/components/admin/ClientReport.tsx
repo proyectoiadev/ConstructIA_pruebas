@@ -52,6 +52,7 @@ interface ClientReportProps {
 
 export default function ClientReport({ isOpen, onClose }: ClientReportProps) {
   const { user } = useAuth();
+  const { modalConfig, showAlert, closeModal } = useModal();
   const [reportData, setReportData] = useState<ClientReportData | null>(null);
   const [loading, setLoading] = useState(false);
   const [generating, setGenerating] = useState(false);
