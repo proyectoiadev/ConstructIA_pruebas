@@ -45,6 +45,7 @@ import { useAuth } from '../../lib/auth-context';
 import PlatformCredentialsModal from './PlatformCredentialsModal';
 import ConfirmModal from '../common/ConfirmModal';
 import { openDocumentInNewTab } from '../../utils/document-helpers';
+import { useModal } from '../../hooks/useModal';
 
 interface QueueStats {
   total: number;
