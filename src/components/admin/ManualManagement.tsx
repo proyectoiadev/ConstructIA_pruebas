@@ -479,6 +479,28 @@ export default function ManualManagement() {
   };
 
   // Status utilities now imported from shared utils
+  
+  // Local function for status icons (returns React components)
+  const getStatusIconComponent = (status: string) => {
+    const normalizedStatus = status?.toLowerCase() || '';
+    
+    // Map to icon components
+    if (['queued', 'pending', 'en_cola'].includes(normalizedStatus)) {
+      return <Clock className="w-4 h-4" />;
+    } else if (['in_progress', 'uploading', 'procesando', 'processing'].includes(normalizedStatus)) {
+      return <Upload className="w-4 h-4" />;
+    } else if (['uploaded', 'subido', 'completed'].includes(normalizedStatus)) {
+      return <CheckCircle className="w-4 h-4" />;
+    } else if (normalizedStatus === 'validated') {
+      return <CheckCircle className="w-4 h-4" />;
+    } else if (normalizedStatus === 'error') {
+      return <XCircle className="w-4 h-4" />;
+    } else if (normalizedStatus === 'corrupted') {
+      return <AlertTriangle className="w-4 h-4" />;
+    } else {
+      return <Clock className="w-4 h-4" />;
+    }
+  };
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
