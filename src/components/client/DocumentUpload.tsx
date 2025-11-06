@@ -1266,14 +1266,14 @@ export default function DocumentUpload() {
           isBlob: selectedFile.file instanceof Blob
         });
         
-        // Category is now set to 'GENERAL' by default
+        // Category is now set to 'OTROS' by default (valid enum value)
         
         const document = await manualManagementService.addDocumentToQueue(
           user?.tenant_id || DEV_TENANT_ID, // Pass tenant_id as first parameter
           selectedEmpresa, // clientId
           selectedObra,    // projectId
           selectedFile.file,
-          'GENERAL', // category - default to GENERAL
+          'OTROS', // category - default to OTROS (valid enum value)
           'normal',        // priority
           selectedPlatform, // platformTarget
           user?.id || DEV_ADMIN_USER_ID // userId
