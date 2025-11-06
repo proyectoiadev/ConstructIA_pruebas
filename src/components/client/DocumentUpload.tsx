@@ -1913,9 +1913,15 @@ export default function DocumentUpload() {
                 </div>
               </div>
               <button
-                onClick={() => {
+                onClick={async () => {
                   if (!hasCaeCredentials) {
-                    if (!confirm('⚠️ Aún no ha configurado ninguna credencial.\n\nSin credenciales CAE no podrá subir documentos.\n\n¿Está seguro que desea cerrar?')) {
+                    const confirmed = await showConfirm(
+                      '⚠️ Aún no ha configurado ninguna credencial.\n\nSin credenciales CAE no podrá subir documentos.\n\n¿Está seguro que desea cerrar?',
+                      'warning',
+                      'Cerrar de todos modos',
+                      '⚠️'
+                    );
+                    if (!confirmed) {
                       return;
                     }
                   }
