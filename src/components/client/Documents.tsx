@@ -575,10 +575,11 @@ const Documents: React.FC = () => {
               className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
               <option value="all">Todos los estados</option>
-              <option value="pending">Pendiente</option>
-              <option value="processing">Procesando</option>
-              <option value="completed">Completado</option>
-              <option value="error">Error</option>
+              {getAllStatuses().map(status => (
+                <option key={status.value} value={status.value}>
+                  {status.icon} {status.label}
+                </option>
+              ))}
             </select>
           </div>
         </div>
