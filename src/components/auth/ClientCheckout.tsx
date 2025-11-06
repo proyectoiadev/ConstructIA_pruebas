@@ -331,7 +331,7 @@ export default function ClientCheckout() {
         } catch (receiptError) {
           console.error('❌ [ClientCheckout] Error creating/updating receipt:', receiptError);
           // Don't fail the entire payment process if receipt creation fails
-          alert('⚠️ Pago exitoso pero hubo un problema generando el recibo. Contacta con soporte.');
+          await showAlert('Pago exitoso pero hubo un problema generando el recibo. Contacta con soporte.', 'warning');
         }
       }
 
@@ -489,7 +489,7 @@ export default function ClientCheckout() {
           } catch (receiptError) {
             console.error('❌ [ClientCheckout] Error creating/updating receipt:', receiptError);
             // Don't fail the entire payment process if receipt creation fails
-            alert('⚠️ Pago exitoso pero hubo un problema generando el recibo. Contacta con soporte.');
+            await showAlert('Pago exitoso pero hubo un problema generando el recibo. Contacta con soporte.', 'warning');
           }
         }
 
