@@ -801,7 +801,7 @@ const ClientsManagement: React.FC = () => {
 
       if (clientDeleteError) {
         console.error('❌ [ClientsManagement] Error deleting client record:', clientDeleteError);
-        alert(`Error al eliminar registro de cliente: ${clientDeleteError.message}`);
+        await showAlert(`Error al eliminar registro de cliente: ${clientDeleteError.message}`, 'error');
         return;
       }
 
