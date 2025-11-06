@@ -700,18 +700,18 @@ export default function PaymentGatewayManager() {
         } as PaymentGateway;
         
         setGateways(prev => [...prev, newGateway]);
-        alert('✅ Pasarela de pago creada correctamente');
+        await showAlert('✅ Pasarela de pago creada correctamente', 'success');
       } else if (modalMode === 'edit' && selectedGateway) {
         setGateways(prev => prev.map(gateway => 
           gateway.id === selectedGateway.id 
             ? { ...gateway, ...gatewayData, updated_at: new Date().toISOString() }
             : gateway
         ));
-        alert('✅ Pasarela de pago actualizada correctamente');
+        await showAlert('✅ Pasarela de pago actualizada correctamente', 'success');
       }
     } catch (error) {
       console.error('Error saving payment gateway:', error);
-      alert('❌ Error al guardar pasarela de pago');
+      await showAlert('❌ Error al guardar pasarela de pago', 'error');
       throw error;
     }
   };
