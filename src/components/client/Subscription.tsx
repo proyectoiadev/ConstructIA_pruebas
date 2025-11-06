@@ -185,7 +185,7 @@ export default function Subscription() {
       }
 
       console.log('✅ [Subscription] Subscription cancelled successfully');
-      alert('✅ Suscripción cancelada correctamente. Tu acceso continuará hasta el final del período actual.');
+      await showAlert('Suscripción cancelada correctamente. Tu acceso continuará hasta el final del período actual.', 'success');
       
       // Force refresh of all data
       await refreshData();
