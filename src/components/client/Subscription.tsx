@@ -149,7 +149,7 @@ export default function Subscription() {
       document.body.removeChild(link);
       URL.revokeObjectURL(link.href);
       
-      alert('✅ Facturas descargadas correctamente');
+      await showAlert('Facturas descargadas correctamente', 'success');
       
     } catch (error) {
       console.error('Error downloading invoices:', error);
