@@ -1610,7 +1610,7 @@ export default function DocumentUpload() {
                   <button
                     key={platform.id}
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
                       if (isConfigured) {
                         setSelectedPlatform(platform.id);
                       } else {
