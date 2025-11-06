@@ -516,7 +516,7 @@ export default function DocumentUpload() {
   const [uploadProgress, setUploadProgress] = useState<{ [fileId: string]: number }>({});
   const [uploadResults, setUploadResults] = useState<{ [fileId: string]: { success: boolean; message: string } }>({});
   const [selectedPlatform, setSelectedPlatform] = useState<string>('nalanda');
-  // Removed selectedCategory - no longer needed
+  const [selectedCategory, setSelectedCategory] = useState<string>('OTROS');
   const [showInfoModal, setShowInfoModal] = useState(false);
   const [hasCaeCredentials, setHasCaeCredentials] = useState<boolean>(false);
   const [checkingCredentials, setCheckingCredentials] = useState<boolean>(true);
