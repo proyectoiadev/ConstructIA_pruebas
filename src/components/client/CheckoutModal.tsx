@@ -22,6 +22,8 @@ import {
 } from 'lucide-react';
 import { getAllPaymentGateways, createSEPAMandate, getSEPAMandates } from '../../lib/supabase';
 import type { PaymentGateway, SEPAMandate, AuthenticatedClient } from '../../types';
+import { useModal } from '../../hooks/useModal';
+import ConfirmModal from '../common/ConfirmModal';
 
 interface SubscriptionPlan {
   id: string;
