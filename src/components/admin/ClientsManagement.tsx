@@ -887,18 +887,19 @@ const ClientsManagement: React.FC = () => {
       setClients(prev => prev.filter(c => c.id !== clientId));
 
       // Success message indicating complete deletion
-      alert(
+      await showAlert(
         `✅ Eliminación completa exitosa\n\n` +
         `📋 Cliente eliminado: ${client.company_name}\n` +
         `👤 Usuario eliminado: ${client.email}\n` +
         `🏢 Tenant eliminado: ${tenantId ? 'Sí' : 'No aplicable'}\n` +
         `🗄️ Datos relacionados: Eliminados (empresas, obras, documentos)\n\n` +
         `Los datos han sido removidos completamente de la base de datos.\n` +
-        `Los registros de auditoría se han preservado.`
+        `Los registros de auditoría se han preservado.`,
+        'success'
       );
     } catch (error) {
       console.error('❌ [ClientsManagement] Fatal exception during deletion:', error);
-      alert(`Error crítico al eliminar cliente: ${error instanceof Error ? error.message : 'Error desconocido'}`);
+      await showAlert(`Error crítico al eliminar cliente: ${error instanceof Error ? error.message : 'Error desconocido'}`, 'error');
     }
   };
 
