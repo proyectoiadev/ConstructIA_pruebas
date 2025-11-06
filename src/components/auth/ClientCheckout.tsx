@@ -53,6 +53,7 @@ export default function ClientCheckout() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, checkSession } = useAuth();
+  const { modalConfig, showAlert, showConfirm, closeModal } = useModal();
   const [selectedPlan, setSelectedPlan] = useState<SubscriptionPlan | null>(null);
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'stripe' | 'sepa'>('stripe');
