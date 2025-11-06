@@ -23,6 +23,8 @@ import {
   Wifi,
   Lock
 } from 'lucide-react';
+import { useModal } from '../../hooks/useModal';
+import ConfirmModal from '../common/ConfirmModal';
 
 interface DiagnosticResult {
   status: 'success' | 'warning' | 'error';
