@@ -983,7 +983,7 @@ export default function ManualManagement() {
                                 </td>
                                 <td className="py-3 px-4">
                                   <div className="flex items-center gap-2">
-                                    {getStatusIcon(doc.status)}
+                                    {getStatusIconComponent(doc.status)}
                                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getStatusColor(doc.status)}`}>
                                       {getStatusText(doc.status)}
                                     </span>
