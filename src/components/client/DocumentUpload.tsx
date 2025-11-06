@@ -1617,7 +1617,8 @@ export default function DocumentUpload() {
                         await showAlert(
                           `⚠️ Plataforma ${platform.name} no configurada\n\n` +
                           `No tiene credenciales configuradas para ${platform.name}.\n\n` +
-                          `Por favor, configure las credenciales primero antes de seleccionar esta plataforma.`
+                          `Por favor, configure las credenciales primero antes de seleccionar esta plataforma.`,
+                          'warning'
                         );
                         setShowCredentialsModal(true);
                       }
