@@ -1025,14 +1025,15 @@ const ClientsManagement: React.FC = () => {
           : c
       ));
 
-      alert(
+      await showAlert(
         `✅ Cliente reactivado correctamente\n\n` +
         `Se ha enviado una notificación a ${client.email}\n` +
-        `El cliente ya puede acceder a todas las funcionalidades.`
+        `El cliente ya puede acceder a todas las funcionalidades.`,
+        'success'
       );
     } catch (error) {
       console.error('Error activating client:', error);
-      alert('Error al activar cliente');
+      await showAlert('Error al activar cliente', 'error');
     }
   };
 
