@@ -349,7 +349,7 @@ export default function ClientCheckout() {
 
     } catch (error) {
       console.error('❌ [ClientCheckout] Payment error:', error);
-      alert('❌ Error al procesar el pago. Por favor, inténtalo de nuevo o contacta con soporte.');
+      await showAlert('Error al procesar el pago. Por favor, inténtalo de nuevo o contacta con soporte.', 'error');
     } finally {
       setProcessing(false);
     }
@@ -510,7 +510,7 @@ export default function ClientCheckout() {
       }
     } catch (error) {
       console.error('❌ [ClientCheckout] Payment error:', error);
-      alert('❌ Error al procesar el pago. Por favor, inténtalo de nuevo o contacta con soporte.');
+      await showAlert('Error al procesar el pago. Por favor, inténtalo de nuevo o contacta con soporte.', 'error');
     } finally {
       setProcessing(false);
     }
