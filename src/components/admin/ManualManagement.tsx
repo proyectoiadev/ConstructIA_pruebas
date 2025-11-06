@@ -1093,17 +1093,17 @@ export default function ManualManagement() {
                                       <Download className="w-4 h-4" />
                                     </button>
                                     
-                                    {doc.status === 'pending' && (
+                                    {doc.status === 'queued' && (
                                       <button
-                                        onClick={() => handleUpdateDocumentStatus(doc.id, 'uploading', doc.platform_target)}
+                                        onClick={() => handleUpdateDocumentStatus(doc.id, 'in_progress', doc.platform_target)}
                                         className="p-1 text-gray-400 hover:text-blue-600 transition-colors"
-                                        title="Marcar como subiendo"
+                                        title="Marcar como procesando"
                                       >
                                         <Upload className="w-4 h-4" />
                                       </button>
                                     )}
                                     
-                                    {doc.status === 'uploading' && (
+                                    {doc.status === 'in_progress' && (
                                       <button
                                         onClick={() => handleUpdateDocumentStatus(doc.id, 'uploaded', doc.platform_target)}
                                         className="p-1 text-gray-400 hover:text-green-600 transition-colors"
