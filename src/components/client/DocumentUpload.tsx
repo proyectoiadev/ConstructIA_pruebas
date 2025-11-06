@@ -547,10 +547,20 @@ export default function DocumentUpload() {
       icon: Building2
     }
   ];
+  // All valid document categories from database enum
   const documentCategories = [
-    'PRL', 'APTITUD_MEDICA', 'DNI', 'ALTA_SS_TC2', 'CONTRATO_LABORAL',
-    'CONTRATO PROFESIONAL', 'SEGURO_RC', 'REA', 'CERTIFICACION_FORMACION_PRL',
-    'EVAL_RIESGOS', 'CERT_MAQUINARIA', 'PLAN_SEGURIDAD'
+    { value: 'PRL', label: 'PRL - Prevención de Riesgos Laborales' },
+    { value: 'APTITUD_MEDICA', label: 'Aptitud Médica' },
+    { value: 'DNI-CIF', label: 'DNI / CIF' },
+    { value: 'ALTA_SS', label: 'Alta Seguridad Social' },
+    { value: 'CONTRATO', label: 'Contrato' },
+    { value: 'SEGURO_RC', label: 'Seguro RC - Responsabilidad Civil' },
+    { value: 'REA', label: 'REA - Registro Empresas Acreditadas' },
+    { value: 'FORMACION_PRL', label: 'Formación PRL' },
+    { value: 'EVAL_RIESGOS', label: 'Evaluación de Riesgos' },
+    { value: 'CERT_MAQUINARIA', label: 'Certificación de Maquinaria' },
+    { value: 'PLAN_SEGURIDAD', label: 'Plan de Seguridad y Salud' },
+    { value: 'OTROS', label: 'Otros Documentos' }
   ];
 
   useEffect(() => {
