@@ -274,7 +274,7 @@ export default function CheckoutModal({
       
       // Simulate success (95% success rate)
       if (Math.random() > 0.05) {
-        alert('✅ Pago con PayPal procesado correctamente. Tu suscripción se ha actualizado.');
+        await showAlert('Pago con PayPal procesado correctamente. Tu suscripción se ha actualizado.', 'success');
         onUpgradeSuccess();
       } else {
         throw new Error('Error en el procesamiento del pago con PayPal');
