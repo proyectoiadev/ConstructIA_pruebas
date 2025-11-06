@@ -184,7 +184,7 @@ export default function CheckoutModal({
 
     // Verify client_record_id is present
     if (!currentClient.client_record_id) {
-      alert('❌ Error: No se pudo identificar el registro del cliente. Por favor, contacta con soporte.');
+      await showAlert('Error: No se pudo identificar el registro del cliente. Por favor, contacta con soporte.', 'error');
       return;
     }
 
