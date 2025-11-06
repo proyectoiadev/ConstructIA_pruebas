@@ -268,7 +268,7 @@ export default function ManualManagement() {
       }
 
       if (!sessionId) {
-        alert('Error al iniciar sesión de procesamiento');
+        await showAlert('Error al iniciar sesión de procesamiento', 'error');
         return;
       }
 
