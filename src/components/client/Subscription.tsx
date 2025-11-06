@@ -163,7 +163,14 @@ export default function Subscription() {
       return;
     }
     
-    if (!confirm('¿Estás seguro de que quieres cancelar tu suscripción? Esta acción no se puede deshacer.')) {
+    const confirmed = await showConfirm(
+      '¿Estás seguro de que quieres cancelar tu suscripción? Esta acción no se puede deshacer.',
+      'danger',
+      'Cancelar Suscripción',
+      '⚠️'
+    );
+    
+    if (!confirmed) {
       return;
     }
 
