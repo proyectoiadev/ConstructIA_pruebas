@@ -136,7 +136,14 @@ export default function FinancialReport() {
   };
 
   const handleGenerateMonthlyReceipts = async () => {
-    if (!confirm('¿Generar recibos mensuales para todas las suscripciones activas?\n\nEsto creará recibos para el mes actual.')) {
+    const confirmed = await showConfirm(
+      '¿Generar recibos mensuales para todas las suscripciones activas?\n\nEsto creará recibos para el mes actual.',
+      'info',
+      'Generar',
+      '📅'
+    );
+    
+    if (!confirmed) {
       return;
     }
 
@@ -144,19 +151,20 @@ export default function FinancialReport() {
       setGeneratingReceipts(true);
       const results = await RecurringReceiptsService.generateMonthlyReceipts();
       
-      alert(
+      await showAlert(
         `✅ Generación de recibos completada:\n\n` +
         `✓ Exitosos: ${results.success}\n` +
         `✗ Fallidos: ${results.failed}\n` +
         `⏭ Omitidos: ${results.skipped}\n\n` +
-        `Ver detalles en la consola.`
+        `Ver detalles en la consola.`,
+        'success'
       );
 
       // Reload data
       await loadFinancialData();
     } catch (error) {
       console.error('Error generating receipts:', error);
-      alert(`Error al generar recibos: ${error instanceof Error ? error.message : 'Error desconocido'}`);
+      await showAlert(`Error al generar recibos: ${error instanceof Error ? error.message : 'Error desconocido'}`, 'error');
     } finally {
       setGeneratingReceipts(false);
       setShowRecurringModal(false);
