@@ -1313,7 +1313,7 @@ export default function DocumentUpload() {
             'documento',
             document.document_id,
             {
-              categoria: 'OTROS',
+              categoria: selectedCategory,
               obra_id: selectedObra,
               filename: selectedFile.file.name,
               real_file_uploaded: true,
