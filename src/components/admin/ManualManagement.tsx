@@ -75,6 +75,7 @@ interface UploadSession {
 
 export default function ManualManagement() {
   const { user } = useAuth();
+  const { modalConfig, showAlert, closeModal } = useModal();
   const [activeTab, setActiveTab] = useState<'queue' | 'clients' | 'sessions' | 'credentials'>('queue');
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
