@@ -193,7 +193,7 @@ export default function Subscription() {
       
     } catch (error) {
       console.error('Error cancelling subscription:', error);
-      alert('❌ Error al cancelar suscripción: ' + (error instanceof Error ? error.message : 'Error desconocido') + '. Por favor, contacta con soporte.');
+      await showAlert('Error al cancelar suscripción: ' + (error instanceof Error ? error.message : 'Error desconocido') + '. Por favor, contacta con soporte.', 'error');
     }
   };
 
