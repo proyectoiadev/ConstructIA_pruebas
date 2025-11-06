@@ -196,7 +196,7 @@ export default function CheckoutModal({
       const missingFields = requiredFields.filter(field => !sepaFormData[field as keyof typeof sepaFormData]);
       
       if (missingFields.length > 0) {
-        alert(`Por favor completa los siguientes campos: ${missingFields.join(', ')}`);
+        await showAlert(`Por favor completa los siguientes campos: ${missingFields.join(', ')}`, 'warning');
         return;
       }
 
