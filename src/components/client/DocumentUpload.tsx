@@ -1935,7 +1935,7 @@ export default function DocumentUpload() {
             {selectedObra && (
               <p>📁 Obra: {selectedObraObj?.nombre_obra}</p>
             )}
-            <p>📄 Categoría: OTROS (automática)</p>
+            <p>📄 Categoría: {documentCategories.find(c => c.value === selectedCategory)?.label || selectedCategory}</p>
             {selectedPlatform && (
               <p>🌐 Plataforma: {platformOptions.find(p => p.id === selectedPlatform)?.name}</p>
             )}
