@@ -153,7 +153,7 @@ export default function Subscription() {
       
     } catch (error) {
       console.error('Error downloading invoices:', error);
-      alert('❌ Error al descargar facturas: ' + (error instanceof Error ? error.message : 'Error desconocido'));
+      await showAlert('Error al descargar facturas: ' + (error instanceof Error ? error.message : 'Error desconocido'), 'error');
     }
   };
 
