@@ -25,6 +25,8 @@ import { getAllTenantDocumentsNoRLS } from '../../lib/supabase';
 import { geminiAI } from '../../lib/gemini';
 import { logAuditoria, DEV_ADMIN_USER_ID, DEV_TENANT_ID } from '../../lib/supabase-real';
 import { useAuth } from '../../lib/auth-context';
+import { useModal } from '../../hooks/useModal';
+import ConfirmModal from '../common/ConfirmModal';
 
 interface ClientReportData {
   totalClients: number;
