@@ -1585,6 +1585,44 @@ export default function DocumentUpload() {
         </div>
       )}
 
+      {/* Document Category Selection */}
+      {selectedEmpresa && selectedObra && (
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+          <h3 className="text-lg font-semibold text-gray-900 mb-2">📁 Categoría del Documento</h3>
+          <p className="text-sm text-gray-600 mb-4">
+            Selecciona la categoría que mejor describe los documentos que vas a subir
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {documentCategories.map((category) => (
+              <button
+                key={category.value}
+                type="button"
+                onClick={() => setSelectedCategory(category.value)}
+                className={`flex items-center p-3 border-2 rounded-lg transition-all text-left ${
+                  selectedCategory === category.value
+                    ? 'border-blue-500 bg-blue-50 shadow-md'
+                    : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+                }`}
+              >
+                <div className="flex-1">
+                  <div className="flex items-center">
+                    {selectedCategory === category.value && (
+                      <CheckCircle className="w-4 h-4 text-blue-600 mr-2" />
+                    )}
+                    <span className={`text-sm font-semibold ${
+                      selectedCategory === category.value ? 'text-blue-900' : 'text-gray-700'
+                    }`}>
+                      {category.label}
+                    </span>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Platform Selection - ONLY SHOW CONFIGURED PLATFORMS */}
       {selectedEmpresa && selectedObra && (
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
