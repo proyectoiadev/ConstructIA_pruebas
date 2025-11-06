@@ -24,6 +24,8 @@ import {
 import { getAllReceipts, getAllClients, calculateDynamicKPIs } from '../../lib/supabase';
 import { RecurringReceiptsService } from '../../lib/recurring-receipts-service';
 import { ReportGeneratorService } from '../../lib/report-generator-service';
+import { useModal } from '../../hooks/useModal';
+import ConfirmModal from '../common/ConfirmModal';
 
 interface FinancialMetrics {
   totalRevenue: number;
