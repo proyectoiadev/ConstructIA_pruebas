@@ -753,28 +753,9 @@ const Documents: React.FC = () => {
                       {formatFileSize(doc.file_size)}
                     </td>
                     <td className="py-3 px-4">
-                      <div className="flex items-center gap-2">
-                        {getStatusIcon(doc.upload_status)}
-                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(doc.upload_status)}`}>
-                          {doc.upload_status === 'pending' ? 'Pendiente' :
-                           doc.upload_status === 'processing' ? 'Procesando' :
-                           doc.upload_status === 'completed' ? 'Completado' :
-                           doc.upload_status === 'error' ? 'Error' : doc.upload_status}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4">
                       {doc.queue_status ? (
-                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                          doc.queue_status === 'uploaded' ? 'bg-green-100 text-green-800' :
-                          doc.queue_status === 'in_progress' ? 'bg-blue-100 text-blue-800' :
-                          doc.queue_status === 'queued' ? 'bg-yellow-100 text-yellow-800' :
-                          'bg-gray-100 text-gray-800'
-                        }`}>
-                          {doc.queue_status === 'uploaded' ? '✅ Subido' :
-                           doc.queue_status === 'in_progress' ? '🔄 Procesando' :
-                           doc.queue_status === 'queued' ? '⏳ En Cola' :
-                           doc.queue_status === 'error' ? '❌ Error' : doc.queue_status}
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getStatusColor(doc.queue_status)}`}>
+                          {getStatusText(doc.queue_status)}
                         </span>
                       ) : (
                         <span className="text-xs text-gray-500">-</span>
