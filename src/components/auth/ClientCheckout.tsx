@@ -500,7 +500,7 @@ export default function ClientCheckout() {
         const paymentMethodText = selectedPaymentMethod === 'stripe' ? 'tarjeta de crédito' :
                                  selectedPaymentMethod === 'sepa' ? 'SEPA' : 'método seleccionado';
 
-        alert(`✅ ¡Pago con ${paymentMethodText} completado! Tu plan ${selectedPlan.name} está activo. Se ha generado tu recibo. Bienvenido a ConstructIA.`);
+        await showAlert(`¡Pago con ${paymentMethodText} completado! Tu plan ${selectedPlan.name} está activo. Se ha generado tu recibo. Bienvenido a ConstructIA.`, 'success');
 
         // CRITICAL: Navigate to client dashboard after successful payment
         navigate('/client/dashboard', { replace: true });
