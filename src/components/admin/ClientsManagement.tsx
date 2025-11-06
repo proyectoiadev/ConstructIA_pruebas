@@ -1576,9 +1576,9 @@ const ClientsManagement: React.FC = () => {
             </div>
           </div>
           <button
-            onClick={() => {
+            onClick={async () => {
               const keys = debugCredentialStorage();
-              alert(`🔍 Debug: Se encontraron ${keys.length} claves de credenciales en localStorage. Revisa la consola para más detalles.`);
+              await showAlert(`🔍 Debug: Se encontraron ${keys.length} claves de credenciales en localStorage. Revisa la consola para más detalles.`, 'info');
             }}
             className="flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm"
             title="Debug: Mostrar todas las credenciales almacenadas"
