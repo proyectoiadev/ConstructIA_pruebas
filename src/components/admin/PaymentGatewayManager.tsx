@@ -717,9 +717,16 @@ export default function PaymentGatewayManager() {
   };
 
   const handleDeleteGateway = async (id: string) => {
-    if (confirm('¿Estás seguro de que quieres eliminar esta pasarela de pago?')) {
+    const confirmed = await showConfirm(
+      '¿Estás seguro de que quieres eliminar esta pasarela de pago?',
+      'warning',
+      'Eliminar',
+      '⚠️'
+    );
+    
+    if (confirmed) {
       setGateways(prev => prev.filter(gateway => gateway.id !== id));
-      alert('✅ Pasarela de pago eliminada correctamente');
+      await showAlert('✅ Pasarela de pago eliminada correctamente', 'success');
     }
   };
 
