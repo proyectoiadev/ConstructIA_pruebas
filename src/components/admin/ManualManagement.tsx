@@ -450,24 +450,25 @@ export default function ManualManagement() {
         await refreshData();
 
         if (newStatus === 'validated') {
-          alert(
+          await showAlert(
             '✅ DOCUMENTO VALIDADO Y ELIMINADO\n\n' +
             'El documento ha sido:\n' +
             '• ✅ Marcado como validado\n' +
             '• 🗑️ Eliminado físicamente del servidor\n' +
             '• 🗑️ Eliminado de la base de datos\n' +
             '• 📝 Registrado en auditoría (visible para admin y cliente)\n\n' +
-            'El archivo es ahora inaccesible para todos los usuarios.'
+            'El archivo es ahora inaccesible para todos los usuarios.',
+            'success'
           );
         } else {
-          alert(`✅ Estado actualizado a: ${newStatus}`);
+          await showAlert(`✅ Estado actualizado a: ${newStatus}`, 'success');
         }
       } else {
-        alert('❌ Error al actualizar estado');
+        await showAlert('❌ Error al actualizar estado', 'error');
       }
     } catch (error) {
       console.error('Error updating document status:', error);
-      alert('❌ Error al actualizar estado');
+      await showAlert('❌ Error al actualizar estado', 'error');
     }
   };
 
