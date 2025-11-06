@@ -63,7 +63,7 @@ export default function ObraliaCredentialsModal({
     } catch (error) {
       console.error('Error saving Obralia credentials:', error);
       // Mostrar mensaje de error sin exponer detalles sensibles
-      alert('Error al guardar las credenciales. Por favor, verifica los datos e inténtalo de nuevo.');
+      await showAlert('Error al guardar las credenciales. Por favor, verifica los datos e inténtalo de nuevo.', 'error');
     } finally {
       setIsSubmitting(false);
     }
