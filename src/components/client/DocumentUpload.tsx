@@ -152,7 +152,7 @@ function HierarchicalSelector({ onSelectionChange, selectedEmpresa, selectedObra
       );
     } catch (error) {
       console.error('Error creating empresa:', error);
-      alert('Error al crear empresa: ' + (error instanceof Error ? error.message : 'Error desconocido'));
+      await showAlert('Error al crear empresa: ' + (error instanceof Error ? error.message : 'Error desconocido'), 'error');
     }
   };
 
