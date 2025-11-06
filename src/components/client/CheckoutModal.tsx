@@ -233,7 +233,7 @@ export default function CheckoutModal({
       }
     } catch (error) {
       console.error('Error updating SEPA mandate:', error);
-      alert('❌ Error al actualizar el mandato SEPA. Por favor, inténtalo de nuevo.');
+      await showAlert('Error al actualizar el mandato SEPA. Por favor, inténtalo de nuevo.', 'error');
     } finally {
       setProcessing(false);
     }
