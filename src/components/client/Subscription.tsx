@@ -7,10 +7,13 @@ import { supabaseServiceClient } from '../../lib/supabase-real';
 import { getAllReceipts, getSEPAMandates } from '../../lib/supabase';
 import CheckoutModal from './CheckoutModal';
 import StorageTokensPurchase from './StorageTokensPurchase';
+import { useModal } from '../../hooks/useModal';
+import ConfirmModal from '../common/ConfirmModal';
 
 export default function Subscription() {
   const navigate = useNavigate();
   const { client, loading, error, refreshData } = useClientData();
+  const { modalConfig, showAlert, showConfirm, closeModal } = useModal();
   const [searchParams, setSearchParams] = useSearchParams();
   const [realSubscriptionData, setRealSubscriptionData] = useState<any>(null);
   const [realPaymentMethod, setRealPaymentMethod] = useState<any>(null);
