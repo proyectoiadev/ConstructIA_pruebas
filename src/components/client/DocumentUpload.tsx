@@ -1531,7 +1531,7 @@ export default function DocumentUpload() {
                 <div className="flex items-start">
                   <span className="font-semibold mr-2">•</span>
                   <p>
-                    <span className="font-semibold">Categoría automática:</span> Todos los documentos se clasifican como "GENERAL" y pueden ser reclasificados posteriormente
+                    <span className="font-semibold">Categoría automática:</span> Todos los documentos se clasifican como "OTROS" y pueden ser reclasificados posteriormente
                   </p>
                 </div>
               </div>
