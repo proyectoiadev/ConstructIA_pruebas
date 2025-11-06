@@ -509,10 +509,10 @@ VITE_GEMINI_API_KEY=tu-gemini-api-key-aqui
 
     try {
       await navigator.clipboard.writeText(template);
-      alert('✅ Template .env copiado al portapapeles');
+      await showAlert('✅ Template .env copiado al portapapeles', 'success');
     } catch (error) {
       console.error('Error copying template:', error);
-      alert('❌ Error al copiar template');
+      await showAlert('❌ Error al copiar template', 'error');
     }
   };
 
