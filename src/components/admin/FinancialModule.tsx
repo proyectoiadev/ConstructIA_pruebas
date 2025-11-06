@@ -979,13 +979,13 @@ const FinancialModule: React.FC = () => {
         }
       } else {
         console.log('✅ [FinancialModule] Commission configuration and logo updated successfully');
-        alert('✅ Configuración de comisiones y logo actualizados correctamente');
+        await showAlert('✅ Configuración de comisiones y logo actualizados correctamente', 'success');
       }
 
       await loadFinancialData();
     } catch (error) {
       console.error('❌ [FinancialModule] Error saving commission:', error);
-      alert('❌ Error al guardar la configuración: ' + (error instanceof Error ? error.message : 'Error desconocido'));
+      await showAlert('❌ Error al guardar la configuración: ' + (error instanceof Error ? error.message : 'Error desconocido'), 'error');
     }
   };
 
