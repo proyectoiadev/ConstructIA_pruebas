@@ -548,6 +548,7 @@ function PaymentGatewayCard({ gateway, onEdit, onView, onDelete, onToggleStatus 
 }
 
 export default function PaymentGatewayManager() {
+  const { modalConfig, showAlert, showConfirm, closeModal } = useModal();
   const [gateways, setGateways] = useState<PaymentGateway[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
