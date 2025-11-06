@@ -31,6 +31,7 @@ interface Company {
 
 export default function Projects() {
   const { user } = useAuth();
+  const { modalConfig, showAlert, closeModal } = useModal();
   const { isSuspended, suspensionReason } = useSuspensionStatus();
   const { projects, loading, error, refreshProjects } = useClientProjects();
   const [companies, setCompanies] = useState<Company[]>([]);
