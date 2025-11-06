@@ -28,6 +28,8 @@ import { supabaseServiceClient } from '../../lib/supabase-real';
 import { useAuth } from '../../lib/auth-context';
 import Logo from '../common/Logo';
 import StripePaymentModal from '../client/StripePaymentModal';
+import { useModal } from '../../hooks/useModal';
+import ConfirmModal from '../common/ConfirmModal';
 import { ReceiptService } from '../../lib/receipt-service';
 import { getActiveGatewayByType } from '../../lib/gateway-helper';
 import type { PaymentGateway } from '../../types';
