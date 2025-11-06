@@ -124,7 +124,7 @@ export default function Subscription() {
       }
       
       if (realBillingHistory.length === 0) {
-        alert('No hay facturas disponibles para descargar');
+        await showAlert('No hay facturas disponibles para descargar', 'warning');
         return;
       }
 
