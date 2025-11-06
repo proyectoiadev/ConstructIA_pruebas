@@ -867,11 +867,11 @@ export default function ManualManagement() {
                                 <div className="flex items-center gap-2">
                                   {(() => {
                                     // Count overdue documents for this date
-                                    // CRITICAL: Include ALL non-completed statuses (pending, uploading, error, corrupted)
+                                    // CRITICAL: Include ALL non-completed statuses (queued, in_progress, error, corrupted)
                                     const overdueCount = groupedByDate[date].filter(doc => {
                                       const hoursInQueue = (Date.now() - new Date(doc.created_at).getTime()) / (1000 * 60 * 60);
-                                      // Alert if >4h and NOT uploaded or validated
-                                      return hoursInQueue > 4 && !['uploaded', 'validated'].includes(doc.status);
+                                      // Alert if >4h and still processing
+                                      return hoursInQueue > 4 && isProcessingStatus(doc.status);
                                     }).length;
 
                                     const hasOverdue = overdueCount > 0;
