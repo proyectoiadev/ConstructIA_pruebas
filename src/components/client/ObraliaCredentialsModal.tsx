@@ -228,6 +228,21 @@ export default function ObraliaCredentialsModal({
           </div>
         </div>
       </div>
+
+      {/* Confirm Modal */}
+      <ConfirmModal
+        isOpen={modalConfig.isOpen}
+        onClose={closeModal}
+        onConfirm={modalConfig.onConfirm}
+        onCancel={modalConfig.onCancel}
+        title={modalConfig.title}
+        message={modalConfig.message}
+        type={modalConfig.type}
+        emoji={modalConfig.emoji}
+        details={modalConfig.details}
+        confirmText={modalConfig.confirmText}
+        cancelText={modalConfig.cancelText}
+      />
     </div>
   );
 }
