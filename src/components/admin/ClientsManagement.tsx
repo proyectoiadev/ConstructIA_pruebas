@@ -985,12 +985,12 @@ const ClientsManagement: React.FC = () => {
 
     try {
       if (!client.tenant_id) {
-        alert('Error: Este cliente no tiene un tenant_id asignado');
+        await showAlert('Error: Este cliente no tiene un tenant_id asignado', 'error');
         return;
       }
 
       if (!user?.id) {
-        alert('Error: No se pudo identificar al administrador');
+        await showAlert('Error: No se pudo identificar al administrador', 'error');
         return;
       }
 
