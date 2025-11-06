@@ -476,6 +476,7 @@ function CommissionEditModal({ isOpen, onClose, gateway, onSave }: CommissionEdi
 
 const FinancialModule: React.FC = () => {
   const navigate = useNavigate();
+  const { modalConfig, showAlert, closeModal } = useModal();
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
