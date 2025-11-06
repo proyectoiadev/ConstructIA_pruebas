@@ -516,9 +516,16 @@ export default function ClientCheckout() {
     }
   };
 
-  const handleSkipCheckout = () => {
+  const handleSkipCheckout = async () => {
     // CRITICAL: Checkout is mandatory - redirect to landing if cancelled
-    if (confirm('⚠️ El checkout es obligatorio para activar tu cuenta. Si cancelas, perderás el registro. ¿Estás seguro?')) {
+    const confirmed = await showConfirm(
+      '⚠️ El checkout es obligatorio para activar tu cuenta. Si cancelas, perderás el registro. ¿Estás seguro?',
+      'warning',
+      'Cancelar Registro',
+      '⚠️'
+    );
+    
+    if (confirmed) {
       console.log('🔒 [ClientCheckout] User cancelled checkout - redirecting to landing');
       navigate('/landing', { replace: true });
     }
