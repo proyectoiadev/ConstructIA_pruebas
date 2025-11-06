@@ -132,13 +132,13 @@ export default function ManualManagement() {
       if (success) {
         setEditingDocument(null);
         await refreshData();
-        alert(`✅ Plataforma actualizada a ${newPlatform}`);
+        await showAlert(`✅ Plataforma actualizada a ${newPlatform}`, 'success');
       } else {
-        alert('❌ Error al actualizar plataforma');
+        await showAlert('❌ Error al actualizar plataforma', 'error');
       }
     } catch (error) {
       console.error('Error updating platform:', error);
-      alert('❌ Error al actualizar plataforma');
+      await showAlert('❌ Error al actualizar plataforma', 'error');
     }
   };
 
