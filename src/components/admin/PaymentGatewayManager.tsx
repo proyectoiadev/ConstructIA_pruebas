@@ -743,7 +743,7 @@ export default function PaymentGatewayManager() {
     
     const gateway = gateways.find(g => g.id === id);
     const newStatus = gateway?.status === 'active' ? 'desactivada' : 'activada';
-    alert(`✅ Pasarela ${newStatus} correctamente`);
+    await showAlert(`✅ Pasarela ${newStatus} correctamente`, 'success');
   };
 
   const filteredGateways = gateways.filter(gateway => {
