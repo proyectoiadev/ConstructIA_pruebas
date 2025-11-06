@@ -281,7 +281,7 @@ export default function CheckoutModal({
       }
     } catch (error) {
       console.error('Error processing PayPal payment:', error);
-      alert('❌ Error al procesar el pago con PayPal. Por favor, inténtalo de nuevo.');
+      await showAlert('Error al procesar el pago con PayPal. Por favor, inténtalo de nuevo.', 'error');
     } finally {
       setProcessing(false);
     }
