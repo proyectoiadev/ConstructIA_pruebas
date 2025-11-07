@@ -1189,16 +1189,13 @@ export default function ManualManagement() {
                                     
                                     <button
                                       onClick={() => {
-                                        const errorReason = prompt(
-                                          '❌ Marcar documento como ERROR\n\n' +
-                                          'El cliente será notificado y deberá volver a subir el documento.\n\n' +
-                                          'Por favor, explique la razón del error:',
-                                          'Documento corrupto o ilegible'
-                                        );
-                                        
-                                        if (errorReason && errorReason.trim()) {
-                                          handleUpdateDocumentStatus(doc.id, 'error', doc.platform_target, errorReason.trim());
-                                        }
+                                        setErrorModal({
+                                          isOpen: true,
+                                          documentId: doc.id,
+                                          documentName: doc.original_name,
+                                          platformTarget: doc.platform_target
+                                        });
+                                        setErrorReason('Documento corrupto o ilegible');
                                       }}
                                       className="p-1 text-gray-400 hover:text-red-600 transition-colors"
                                       title="❌ Marcar como error - Notifica al cliente que debe volver a subir"
