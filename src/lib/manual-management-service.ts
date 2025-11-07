@@ -761,8 +761,12 @@ export class ManualManagementService {
           admin_notes: notes || 'Validado por administrador',
           action: 'DOCUMENT_VALIDATED_AND_DELETED',
           status: 'success',
-          data_retention_policy: 'Documento eliminado según política de retención tras validación exitosa',
-          compliance_note: 'Eliminación automática para cumplimiento de protección de datos'
+          data_retention_policy: 'Documento eliminado según política de retención tras validación exitosa - Cumplimiento LOPD/RGPD',
+          compliance_note: 'Eliminación automática y segura conforme a LOPD (Ley Orgánica de Protección de Datos) y RGPD (Reglamento General de Protección de Datos). Datos personales eliminados permanentemente.',
+          lopd_compliance: true,
+          rgpd_compliance: true,
+          deletion_method: 'Secure permanent deletion',
+          audit_retention: 'Registro de auditoría preservado para cumplimiento legal (Art. 32 RGPD)'
         };
 
         // Log audit entry for admin
