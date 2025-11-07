@@ -1525,6 +1525,98 @@ export default function ManualManagement() {
       )}
 
       {/* Confirm Modal - Centralized */}
+      {/* Error Modal - Custom modal for marking documents as error */}
+      {errorModal.isOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="p-6">
+              <div className="flex items-start mb-4">
+                <div className="flex-shrink-0">
+                  <XCircle className="h-12 w-12 text-red-600" />
+                </div>
+                <div className="ml-4 flex-1">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">
+                    ❌ Marcar Documento como ERROR
+                  </h3>
+                  <p className="text-sm text-gray-600 mb-4">
+                    Documento: <span className="font-semibold">{errorModal.documentName}</span>
+                  </p>
+                </div>
+                <button
+                  onClick={() => {
+                    setErrorModal({ isOpen: false, documentId: '', documentName: '', platformTarget: '' });
+                    setErrorReason('');
+                  }}
+                  className="text-gray-400 hover:text-gray-600"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+
+              <div className="mb-6">
+                <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+                  <p className="text-red-900 font-medium mb-2">⚠️ Esta acción realizará lo siguiente:</p>
+                  <ul className="text-red-800 text-sm space-y-1 ml-4">
+                    <li>• 📧 El cliente será notificado del error</li>
+                    <li>• ❌ El documento se marcará como ERROR en el panel del cliente</li>
+                    <li>• 🗑️ El documento desaparecerá de la cola del administrador</li>
+                    <li>• 📋 Se solicitará al cliente que vuelva a subir el documento</li>
+                    <li>• 📝 Se registrará en auditoría</li>
+                  </ul>
+                </div>
+
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Razón del error <span className="text-red-600">*</span>
+                </label>
+                <textarea
+                  value={errorReason}
+                  onChange={(e) => setErrorReason(e.target.value)}
+                  placeholder="Explique por qué el documento presenta un error..."
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent resize-none"
+                  rows={4}
+                  required
+                />
+                <p className="text-xs text-gray-500 mt-1">
+                  Esta razón será visible para el cliente en la notificación
+                </p>
+              </div>
+
+              <div className="flex gap-3 justify-end">
+                <button
+                  onClick={() => {
+                    setErrorModal({ isOpen: false, documentId: '', documentName: '', platformTarget: '' });
+                    setErrorReason('');
+                  }}
+                  className="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  onClick={async () => {
+                    if (errorReason.trim()) {
+                      await handleUpdateDocumentStatus(
+                        errorModal.documentId,
+                        'error',
+                        errorModal.platformTarget,
+                        errorReason.trim()
+                      );
+                      setErrorModal({ isOpen: false, documentId: '', documentName: '', platformTarget: '' });
+                      setErrorReason('');
+                    } else {
+                      await showAlert('Por favor, proporcione una razón del error', 'warning');
+                    }
+                  }}
+                  className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium"
+                  disabled={!errorReason.trim()}
+                >
+                  Marcar como Error y Notificar Cliente
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       <ConfirmModal
         isOpen={confirmModal.isOpen}
         onClose={() => setConfirmModal(prev => ({ ...prev, isOpen: false }))}
