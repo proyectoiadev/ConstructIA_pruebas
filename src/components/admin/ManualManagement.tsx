@@ -1172,9 +1172,20 @@ export default function ManualManagement() {
                                     )}
                                     
                                     <button
-                                      onClick={() => handleUpdateDocumentStatus(doc.id, 'error', doc.platform_target)}
+                                      onClick={() => {
+                                        const errorReason = prompt(
+                                          '❌ Marcar documento como ERROR\n\n' +
+                                          'El cliente será notificado y deberá volver a subir el documento.\n\n' +
+                                          'Por favor, explique la razón del error:',
+                                          'Documento corrupto o ilegible'
+                                        );
+                                        
+                                        if (errorReason && errorReason.trim()) {
+                                          handleUpdateDocumentStatus(doc.id, 'error', doc.platform_target, errorReason.trim());
+                                        }
+                                      }}
                                       className="p-1 text-gray-400 hover:text-red-600 transition-colors"
-                                      title="Marcar como error"
+                                      title="❌ Marcar como error - Notifica al cliente que debe volver a subir"
                                     >
                                       <XCircle className="w-4 h-4" />
                                     </button>
