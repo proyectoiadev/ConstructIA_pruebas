@@ -452,17 +452,19 @@ export default function ManualManagement() {
 
         if (newStatus === 'validated') {
           await showAlert(
-            '✅ DOCUMENTO VALIDADO Y ELIMINADO\n\n' +
-            'El documento ha sido:\n' +
-            '• ✅ Marcado como validado\n' +
-            '• 🗑️ Eliminado físicamente del servidor\n' +
-            '• 🗑️ Eliminado de la base de datos\n' +
-            '• 📝 Registrado en auditoría (visible para admin y cliente)\n\n' +
-            'El archivo es ahora inaccesible para todos los usuarios.',
+            '✅ DOCUMENTO VALIDADO - Cliente Notificado\n\n' +
+            'Acciones completadas:\n' +
+            '• 📧 Cliente notificado de la validación\n' +
+            '• ✅ Documento marcado como validado\n' +
+            '• 🗑️ Archivo eliminado del servidor (cumplimiento LOPD/RGPD)\n' +
+            '• 🗑️ Registro eliminado de la base de datos\n' +
+            '• 📝 Auditoría preservada para cumplimiento legal\n\n' +
+            '🇪🇸 Eliminación conforme a LOPD y RGPD\n' +
+            'El archivo ya no es accesible para ningún usuario.',
             'success'
           );
         } else {
-          await showAlert(`✅ Estado actualizado a: ${newStatus}`, 'success');
+          await showAlert(`✅ Estado actualizado a: ${getStatusText(newStatus)}`, 'success');
         }
       } else {
         await showAlert('❌ Error al actualizar estado', 'error');
