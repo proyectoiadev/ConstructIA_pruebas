@@ -453,14 +453,17 @@ export default function ManualManagement() {
   const handleUpdateDocumentStatus = async (
     documentId: string,
     newStatus: ManualDocument['status'],
-    targetPlatform?: string
+    targetPlatform?: string,
+    customNotes?: string
   ) => {
     try {
+      const notes = customNotes || `Status updated by admin to ${newStatus} ${targetPlatform ? `for ${targetPlatform}` : ''}`;
+      
       const success = await manualManagementService.updateDocumentStatus(
         documentId,
         newStatus,
         targetPlatform,
-        `Status updated by admin to ${newStatus} ${targetPlatform ? `for ${targetPlatform}` : ''}`
+        notes
       );
 
       if (success) {
@@ -478,6 +481,18 @@ export default function ManualManagement() {
             '🇪🇸 Eliminación conforme a LOPD y RGPD\n' +
             'El archivo ya no es accesible para ningún usuario.',
             'success'
+          );
+        } else if (newStatus === 'error') {
+          await showAlert(
+            '❌ DOCUMENTO MARCADO COMO ERROR - Cliente Notificado\n\n' +
+            'Acciones completadas:\n' +
+            '• 📧 Cliente notificado del error\n' +
+            '• ❌ Documento marcado como ERROR en panel del cliente\n' +
+            '• 🗑️ Documento eliminado de la cola del administrador\n' +
+            '• 📋 Cliente debe volver a subir el documento\n' +
+            '• 📝 Registrado en auditoría\n\n' +
+            `Razón del error: ${customNotes || 'Error al procesar'}`,
+            'warning'
           );
         } else {
           await showAlert(`✅ Estado actualizado a: ${getStatusText(newStatus)}`, 'success');
