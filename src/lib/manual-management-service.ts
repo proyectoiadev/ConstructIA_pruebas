@@ -807,8 +807,8 @@ export class ManualManagementService {
           .insert({
             tenant_id: documento.tenant_id,
             tipo: 'notificacion',
-            titulo: 'Documento Validado y Procesado',
-            contenido: `Su documento "${documento.metadatos?.original_filename || 'documento'}" de categoría ${documento.categoria} ha sido validado exitosamente y subido a la plataforma ${targetPlatform || 'externa'}. Por motivos de seguridad y cumplimiento de protección de datos, el archivo ha sido eliminado de nuestros servidores. Puede consultar el historial completo en el módulo de auditoría.`,
+            titulo: '✅ Documento Validado - Eliminación Segura Completada',
+            contenido: `Su documento "${documento.metadatos?.original_filename || 'documento'}" de categoría ${documento.categoria} ha sido VALIDADO EXITOSAMENTE por el administrador y subido correctamente a la plataforma ${targetPlatform || 'externa'}.\n\n🔒 CUMPLIMIENTO LOPD/RGPD:\nEn cumplimiento de la Ley Orgánica de Protección de Datos (LOPD) y el Reglamento General de Protección de Datos (RGPD), el archivo ha sido ELIMINADO DE FORMA SEGURA de nuestros servidores.\n\n✅ El documento fue procesado correctamente\n🗑️ El archivo original ha sido eliminado\n📝 Los registros de auditoría se mantienen para trazabilidad legal\n\nPuede consultar el historial completo de este documento en el módulo de auditoría. Gracias por su confianza.`,
             prioridad: 'media',
             destinatarios: ['ClienteAdmin', 'Cliente'],
             estado: 'programado'
