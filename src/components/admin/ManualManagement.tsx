@@ -551,7 +551,11 @@ export default function ManualManagement() {
     const matchesPriority = priorityFilter === 'all' || doc.priority === priorityFilter;
     const matchesClient = selectedClient === 'all' || doc.client_id === selectedClient;
     
-    return matchesSearch && matchesStatus && matchesPriority && matchesClient;
+    // CRITICAL: Exclude documents with 'error' status from main queue (they appear in client's error list)
+    // Only show error documents if explicitly filtering by error status
+    const excludeErrors = statusFilter !== 'error' && doc.status === 'error';
+    
+    return matchesSearch && matchesStatus && matchesPriority && matchesClient && !excludeErrors;
   });
 
   const formatFileSize = (bytes: number): string => {
