@@ -911,7 +911,111 @@ export class ManualManagementService {
         return true;
       }
 
-      // For non-validated statuses, proceed with normal update
+      // CRITICAL: If status is 'error', notify client and remove from admin queue
+      if (newStatus === 'error') {
+        console.log('❌ [ERROR] Documento marcado como error - notificando al cliente...');
+
+        const errorTimestamp = new Date().toISOString();
+        
+        // 1. Create audit log for error
+        const auditLogDetails = {
+          document_id: documento.id,
+          original_filename: documento.metadatos?.original_filename || 'unknown',
+          file_path: documento.file,
+          categoria: documento.categoria,
+          entidad_tipo: documento.entidad_tipo,
+          entidad_id: documento.entidad_id,
+          error_timestamp: errorTimestamp,
+          error_reason: notes || 'Error al procesar documento',
+          platform_target: targetPlatform || 'unknown',
+          action: 'DOCUMENT_MARKED_AS_ERROR',
+          status: 'error',
+          client_notification_required: true
+        };
+
+        await logAuditoria(
+          documento.tenant_id,
+          DEV_ADMIN_USER_ID,
+          'DOCUMENT_MARKED_AS_ERROR',
+          'documento',
+          documento.id,
+          auditLogDetails,
+          '127.0.0.1',
+          'ManualManagementService',
+          'warning'
+        );
+
+        // 2. Send notification to client with modal-style message
+        const { error: messageError } = await supabaseServiceClient
+          .from('mensajes')
+          .insert({
+            tenant_id: documento.tenant_id,
+            tipo: 'error',
+            titulo: '❌ Error al Procesar Documento',
+            contenido: `⚠️ ERROR EN DOCUMENTO\n\n` +
+              `Su documento "${documento.metadatos?.original_filename || 'documento'}" de categoría ${documento.categoria} ha presentado un ERROR durante el procesamiento.\n\n` +
+              `📋 Razón: ${notes || 'El documento no pudo ser procesado correctamente'}\n\n` +
+              `❗ ACCIÓN REQUERIDA:\n` +
+              `Por favor, revise el documento y vuélvalo a subir. Asegúrese de que:\n` +
+              `• El archivo no esté corrupto\n` +
+              `• El formato sea correcto\n` +
+              `• La información sea legible\n` +
+              `• El tamaño no exceda los límites\n\n` +
+              `El documento ha sido marcado como ERROR en su panel de documentos. Debe eliminar el documento con error y subir uno nuevo.\n\n` +
+              `Si el problema persiste, contacte con soporte técnico.`,
+            prioridad: 'alta',
+            destinatarios: ['ClienteAdmin', 'Cliente'],
+            estado: 'programado',
+            metadatos: {
+              document_id: documento.id,
+              requires_reupload: true,
+              show_modal: true,
+              modal_type: 'error',
+              action_required: true
+            }
+          });
+
+        if (messageError) {
+          console.warn('⚠️ [MESSAGE] Error creating client error notification:', messageError);
+        } else {
+          console.log('✅ [MESSAGE] Error notification sent to client');
+        }
+
+        // 3. Update queue status to error (will be filtered from admin queue)
+        const { error: updateError } = await supabaseServiceClient
+          .from('manual_upload_queue')
+          .update({
+            status: 'error',
+            nota: notes || 'Error al procesar documento',
+            updated_at: errorTimestamp
+          })
+          .eq('id', queueItemId);
+
+        if (updateError) {
+          console.error('❌ [ERROR] Error updating queue status:', updateError);
+          return false;
+        }
+
+        // 4. Update document status in documentos table to 'rechazado'
+        const { error: docError } = await supabaseServiceClient
+          .from('documentos')
+          .update({
+            estado: 'rechazado',
+            observaciones: notes || 'Error al procesar documento - Requiere volver a subir',
+            updated_at: errorTimestamp
+          })
+          .eq('id', documento.id);
+
+        if (docError) {
+          console.error('❌ [ERROR] Error updating document status:', docError);
+        }
+
+        console.log('✅ [ERROR] Documento marcado como error, cliente notificado');
+        
+        return true;
+      }
+
+      // For non-validated/non-error statuses, proceed with normal update
       // Update the queue status
       const { error } = await supabaseServiceClient
         .from('manual_upload_queue')
