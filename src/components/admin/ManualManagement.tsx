@@ -1140,24 +1140,26 @@ export default function ManualManagement() {
                                         onClick={() => {
                                           setConfirmModal({
                                             isOpen: true,
-                                            title: 'Validar y Eliminar Documento',
-                                            message: 'Al marcar como validado, el archivo será ELIMINADO permanentemente de la base de datos.',
-                                            type: 'danger',
-                                            emoji: '🗑️',
+                                            title: '✅ Validar Documento y Notificar Cliente',
+                                            message: 'Esta acción VALIDARÁ el documento y notificará al cliente. El archivo será eliminado cumpliendo con LOPD/RGPD.',
+                                            type: 'warning',
+                                            emoji: '✅',
                                             details: [
+                                              '📧 Se notificará al cliente que su documento ha sido validado',
                                               '📄 El documento será eliminado de la tabla "documentos"',
                                               '🗄️ El registro se eliminará de la cola de procesamiento',
-                                              '💾 El archivo físico se eliminará del almacenamiento',
-                                              '📋 Solo se preservarán los registros de auditoría',
-                                              '⚠️ Esta acción NO se puede deshacer'
+                                              '💾 El archivo físico se eliminará del almacenamiento de forma segura',
+                                              '📋 Los registros de auditoría se preservarán (cumplimiento LOPD)',
+                                              '🇪🇸 Cumple con LOPD y RGPD - Eliminación segura de datos personales',
+                                              '⚠️ Esta acción es IRREVERSIBLE'
                                             ],
-                                            confirmText: 'Sí, Eliminar',
-                                            cancelText: 'No, Cancelar',
+                                            confirmText: 'Sí, Validar y Eliminar',
+                                            cancelText: 'Cancelar',
                                             onConfirm: () => handleUpdateDocumentStatus(doc.id, 'validated', doc.platform_target)
                                           });
                                         }}
                                         className="p-1 text-gray-400 hover:text-emerald-600 transition-colors"
-                                        title="Marcar como validado (ELIMINARÁ el archivo)"
+                                        title="✅ Validar documento - Notifica al cliente y elimina de forma segura (LOPD)"
                                       >
                                         <Target className="w-4 h-4" />
                                       </button>
