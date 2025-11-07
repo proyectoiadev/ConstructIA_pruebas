@@ -104,6 +104,8 @@ export default function ManualManagement() {
     emoji?: string;
     details?: string[];
     onConfirm: () => void;
+    confirmText?: string;
+    cancelText?: string;
   }>({
     isOpen: false,
     title: '',
@@ -111,6 +113,20 @@ export default function ManualManagement() {
     type: 'warning',
     onConfirm: () => {}
   });
+  
+  const [errorModal, setErrorModal] = useState<{
+    isOpen: boolean;
+    documentId: string;
+    documentName: string;
+    platformTarget: string;
+  }>({
+    isOpen: false,
+    documentId: '',
+    documentName: '',
+    platformTarget: ''
+  });
+  
+  const [errorReason, setErrorReason] = useState('');
 
   const handleEditDocumentPlatform = (docId: string, currentPlatform: string) => {
     setEditingDocument(docId);
