@@ -793,8 +793,11 @@ export class ManualManagementService {
           documento.id,
           {
             ...auditLogDetails,
-            client_message: 'Su documento ha sido validado exitosamente y eliminado de nuestros servidores por seguridad',
-            data_retention_policy: 'Documento eliminado según política de retención de datos después de validación exitosa',
+            client_message: '✅ Su documento ha sido validado exitosamente y eliminado de nuestros servidores de forma segura conforme a LOPD/RGPD',
+            client_notification_sent: true,
+            notification_timestamp: deletionTimestamp,
+            data_retention_policy: 'Documento eliminado según política de retención de datos después de validación exitosa - Cumplimiento LOPD/RGPD',
+            legal_basis: 'Art. 17 RGPD (Derecho de supresión) y Art. 32 RGPD (Seguridad del tratamiento)',
             global_admin_view: true,
             client_tenant_id: documento.tenant_id
           },
