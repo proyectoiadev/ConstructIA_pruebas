@@ -534,6 +534,18 @@ export class ManualManagementService {
         return null;
       }
 
+      // Valid categories that exist in the database enum
+      const validCategories = [
+        'PRL', 'APTITUD_MEDICA', 'DNI-CIF', 'ALTA_SS', 'CONTRATO',
+        'SEGURO_RC', 'REA', 'FORMACION_PRL', 'EVAL_RIESGOS',
+        'CERT_MAQUINARIA', 'PLAN_SEGURIDAD'
+      ];
+      
+      // Use provided category if valid, otherwise default to PRL
+      const safeCategory = validCategories.includes(category) ? category : 'PRL';
+      
+      console.log(`📋 [ManualManagement] Category mapping: ${category} -> ${safeCategory}`);
+
       // Create document record
       const { data: documento, error: docError } = await supabaseServiceClient
         .from('documentos')
@@ -541,7 +553,7 @@ export class ManualManagementService {
           tenant_id: tenantId,
           entidad_tipo: 'obra',
           entidad_id: projectId,
-          categoria: category,
+          categoria: safeCategory,
           file: uploadResult.filePath || '',
           mime: file.type,
           size_bytes: file.size,
@@ -551,7 +563,8 @@ export class ManualManagementService {
           metadatos: {
             original_filename: file.name,
             upload_timestamp: new Date().toISOString(),
-            user_id: userId
+            user_id: userId,
+            original_category_requested: category // Store original category in metadata
           },
           origen: 'usuario'
         })
@@ -560,13 +573,6 @@ export class ManualManagementService {
 
       if (docError) {
         console.error('❌ Error creating document:', docError);
-        
-        // Handle specific enum errors
-        if (docError.message.includes('invalid input value for enum documento_categoria')) {
-          console.error(`❌ [ManualManagement] Invalid document category: ${category}`);
-          return null;
-        }
-        
         console.error(`❌ [ManualManagement] Error creating document: ${docError.message}`);
         return null;
       }
