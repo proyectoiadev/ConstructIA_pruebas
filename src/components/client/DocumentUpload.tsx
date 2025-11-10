@@ -547,7 +547,7 @@ export default function DocumentUpload() {
       icon: Building2
     }
   ];
-  // All valid document categories from database enum
+  // All valid document categories from database enum (verified)
   const documentCategories = [
     { value: 'PRL', label: 'PRL - Prevención de Riesgos Laborales' },
     { value: 'APTITUD_MEDICA', label: 'Aptitud Médica' },
@@ -559,8 +559,7 @@ export default function DocumentUpload() {
     { value: 'FORMACION_PRL', label: 'Formación PRL' },
     { value: 'EVAL_RIESGOS', label: 'Evaluación de Riesgos' },
     { value: 'CERT_MAQUINARIA', label: 'Certificación de Maquinaria' },
-    { value: 'PLAN_SEGURIDAD', label: 'Plan de Seguridad y Salud' },
-    { value: 'OTROS', label: 'Otros Documentos' }
+    { value: 'PLAN_SEGURIDAD', label: 'Plan de Seguridad y Salud' }
   ];
 
   useEffect(() => {
